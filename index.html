@@ -191,7 +191,7 @@
   <header>
     <div class="brand">
       <h1>Tryout & Simulasi CAT CPNS PLP Ahli Pertama</h1>
-      <p>8 Kategori × 50 Soal (400 Soal) • Pembahasan per Soal • LocalStorage & JSON</p>
+      <p id="bankAuditText">8 Kategori × 50 Soal • Audit keunikan aktif</p>
     </div>
     <div class="controls">
       <button id="btnModeLatihan" class="active" onclick="setMode('latihan')">Mode Latihan</button>
@@ -241,7 +241,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'plp_cpns_github_v1';
+    const STORAGE_KEY = 'plp_cpns_github_v2';
     const CATEGORIES = [
       { id: 'SKD_TWK', group: 'SKD', title: 'Wawasan Kebangsaan', desc: 'Nasionalisme, integritas, bela negara, pilar negara, dan bahasa negara.' },
       { id: 'SKD_TIU', group: 'SKD', title: 'Intelegensia Umum', desc: 'Penalaran verbal, numerik, figural, dan logika analitis.' },
@@ -253,350 +253,97 @@
       { id: 'SKB_5', group: 'SKB PLP', title: 'Pengembangan & Green Chem', desc: 'Microscale practicum, substitusi pelarut, dan troubleshooting.' }
     ];
 
-    const TEMPLATES = {
-      SKD_TWK: [
-        ['Dalam rapat kementerian, laporan serapan anggaran ditulis dengan istilah teknis kaku tanpa ringkasan publik. Hal ini paling tepat dikritisi sebagai tantangan terhadap...', 'Nasionalisme dan hak atas transparansi informasi publik', 'Kewenangan teknis unit eselon II', 'Efisiensi format naskah dinas', 'Standar akuntansi akrual', 'Nasionalisme menuntut pelayanan publik yang inklusif dan dapat dipahami warga negara.'],
-        ['Hibah alat riset mensyaratkan pelarangan bahasa Indonesia pada SOP ruang praktik. Sikap paling tepat adalah...', 'Menegosiasikan kesetaraan atribut dan bilingualisme berbasis bahasa Indonesia', 'Menolak seluruh hibah tanpa diskusi', 'Menerima apa adanya demi alat', 'Memindahkan hibah ke unit non-akademik', 'Bahasa Indonesia adalah bahasa negara yang wajib dijaga dalam dokumen resmi.'],
-        ['Atasan meminta penghapusan log akses setelah insiden kebocoran jadwal. Sikap berintegritas adalah...', 'Melaporkan insiden beserta bukti log melalui kanal pengawasan resmi', 'Menghapus log demi nama baik', 'Mengunggah kronologi ke media sosial', 'Mengundurkan diri tanpa berkas', 'Integritas menuntut pelaporan berbasis bukti sesuai mekanisme resmi.']
-      ],
-      SKD_TIU: [
-        ['Jika semua alat ukur terkalibrasi memiliki sertifikat aktif, dan neraca X tidak memiliki sertifikat aktif, maka...', 'Neraca X tidak termasuk alat ukur terkalibrasi bersertifikat aktif', 'Neraca X pasti rusak berat', 'Semua neraca tidak layak pakai', 'Sertifikat tidak berpengaruh pada akurasi', 'Penarikan simpulan logis mengikuti modus tollens.'],
-        ['Deret angka: 3, 6, 12, 24, 48, ... Angka berikutnya adalah...', '96', '72', '84', '108', 'Pola perkalian dua (×2) pada setiap suku.'],
-        ['Larutan stok 100 mL diencerkan menjadi 500 mL. Faktor pengencerannya adalah...', '5×', '0,2×', '4×', '50×', 'Faktor pengenceran = Volume akhir / Volume awal = 500 / 100 = 5.']
-      ],
-      SKD_TKP: [
-        ['Antrean layanan uji sampel membludak menjelang tutup jam kerja. Langkah paling profesional adalah...', 'Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata antrean', 'Menutup loket tepat waktu tanpa penjelasan', 'Meminta pemohon datang bulan depan', 'Mengerjakan sampel kenalan terlebih dahulu', 'Pelayanan publik prima mengutamakan kejelasan informasi dan keadilan antrean.'],
-        ['Rekan kerja berbeda latar budaya mengusulkan metode koordinasi baru yang kurang familiar. Sikap Anda...', 'Menguji coba secara terbuka dan menyepakati indikator keberhasilan bersama', 'Menolak karena tidak lazim di daerah asal', 'Mendiamkan usulan di grup', 'Melaporkan ke HRD sebagai pelanggaran', 'Jejaring kerja dan sosial budaya menuntut keterbukaan berbasis hasil.']
-      ],
-      SKB_1: [
-        ['Sebelum menetapkan RKB semester depan, langkah pertama PLP Ahli Pertama adalah...', 'Audit stok akhir, tanggal kedaluwarsa, dan kondisi fisik bahan di gudang', 'Langsung menyalin RKB tahun lalu', 'Menambah anggaran 50% untuk jaga-jaga', 'Menghapus praktikum berbiaya tinggi', 'RKB berbasis kebutuhan riil dimulai dari inventarisasi akurat.']
-      ],
-      SKB_2: [
-        ['Perbedaan prinsip kalibrasi dan verifikasi alat ukur adalah...', 'Kalibrasi menetapkan hubungan ke standar tertelusur; verifikasi cek kesesuaian spesifikasi', 'Kalibrasi hanya untuk neraca; verifikasi untuk pH meter', 'Keduanya identik dan bisa saling mengganti', 'Verifikasi selalu menerbitkan sertifikat KAN', 'Kalibrasi = ketertelusuran nilai; Verifikasi = uji keberterimaan kriteria.']
-      ],
-      SKB_3: [
-        ['Limbah pelarut terhalogenasi (diklorometana/kloroform) harus dipisahkan dari non-halogenasi karena...', 'Memerlukan penanganan/insinerasi khusus dan memicu gas korosif saat dibakar', 'Warnanya lebih gelap', 'Lebih mudah menguap di suhu ruang', 'Tidak memiliki nilai ekonomis', 'Pencampuran limbah terhalogenasi mempersulit pengolahan B3 dan meningkatkan risiko.']
-      ],
-      SKB_4: [
-        ['Dari 20 spektrofotometer, 4 unit rusak ringan sehingga tidak bisa dipakai. Readiness rate-nya adalah...', '80%', '20%', '84%', '16%', '(20 - 4) / 20 × 100% = 80%.']
-      ],
-      SKB_5: [
-        ['Untuk menerapkan green chemistry pada praktikum titrasi/ekstraksi, langkah paling tepat adalah...', 'Validasi skala mikro atau substitusi pelarut toksik bersama dosen pengampu', 'Menghapus seluruh sesi laboratorium', 'Mengganti gelas ukur dengan plastik', 'Mengurangi waktu pengamatan tanpa uji', 'Inovasi metode praktikum harus menjaga validitas akademik dan keselamatan.']
-      ]
-    };
+    const CONTEXTS = [
+      'unit layanan terpadu daerah',
+      'laboratorium pendidikan regional',
+      'balai pengujian mutu provinsi',
+      'pusat riset terapan kampus',
+      'instalasi kerja sama lintas sektor'
+    ];
 
-    function buildBank() {
-      const bank = {};
-      CATEGORIES.forEach((cat) => {
-        const tpl = TEMPLATES[cat.id] || TEMPLATES.SKB_1;
-        bank[cat.id] = Array.from({ length: 50 }, (_, idx) => {
-          const base = tpl[idx % tpl.length];
-          const [stem, right, d1, d2, d3, rationale] = base;
-          const opts = [right, d1, d2, d3];
-          const shift = idx % 4;
-          const rotated = opts.map((_, i) => opts[(i + shift) % 4]);
-          const answerIndex = (4 - shift) % 4;
-          return {
-            id: `${cat.id}_${idx + 1}`,
-            no: idx + 1,
-            cat: cat.id,
-            question: `[${cat.id} #${idx + 1}] ${stem}`,
-            options: rotated,
-            answerIndex,
-            rationale
-          };
-        });
-      });
-      return bank;
-    }
+    function buildUniqueCategoryQuestions(catId) {
+      const seenStems = new Set();
+      const items = [];
 
-    const BANK = buildBank();
-    const defaultState = () => ({
-      activeCat: 'SKD_TWK',
-      batchFilter: 'all',
-      answers: {},
-      openExplain: {},
-      catSession: null
-    });
+      for (let n = 1; n <= 50; n++) {
+        const ctx = CONTEXTS[(n * 3 + catId.length) % CONTEXTS.length];
+        let qObj;
 
-    let state = loadState();
-    let timerInterval = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-    }
-
-    function setMode(mode) {
-      document.getElementById('btnModeLatihan').classList.toggle('active', mode === 'latihan');
-      document.getElementById('btnModeCat').classList.toggle('active', mode === 'cat');
-      document.getElementById('latihanView').classList.toggle('hidden', mode !== 'latihan');
-      document.getElementById('catView').classList.toggle('hidden', mode !== 'cat');
-      if (mode === 'cat') renderCat();
-    }
-
-    function renderSidebar() {
-      const sb = document.getElementById('sidebar');
-      const groups = ['SKD', 'SKB PLP'];
-      let html = '';
-      groups.forEach((g) => {
-        html += `<div class="sidebar-title">${g} (50 Soal)</div>`;
-        CATEGORIES.filter((c) => c.group === g).forEach((c) => {
-          const qs = BANK[c.id];
-          const done = qs.filter((q) => state.answers[q.id] !== undefined).length;
-          const active = state.activeCat === c.id ? 'active' : '';
-          html += `<button class="cat-btn ${active}" onclick="selectCat('${c.id}')">
-            <span>${c.id}<br><small style="font-weight:400;opacity:.8">${c.title}</small></span>
-            <span class="badge">${done}/50</span>
-          </button>`;
-        });
-      });
-      sb.innerHTML = html;
-    }
-
-    function selectCat(catId) {
-      state.activeCat = catId;
-      state.batchFilter = 'all';
-      saveState();
-      renderAll();
-    }
-
-    function renderLatihan() {
-      const cat = CATEGORIES.find((c) => c.id === state.activeCat);
-      const qs = BANK[cat.id];
-      const answered = qs.filter((q) => state.answers[q.id] !== undefined);
-      const correct = answered.filter((q) => state.answers[q.id] === q.answerIndex).length;
-      const wrong = answered.length - correct;
-
-      document.getElementById('catHeader').innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <div>
-            <span class="badge">${cat.id} • 50/50 Siap</span>
-            <h2 style="margin:6px 0 2px;font-size:20px;">${cat.title}</h2>
-            <p style="margin:0;color:var(--muted);font-size:13px;">${cat.desc}</p>
-          </div>
-        </div>`;
-
-      document.getElementById('statsGrid').innerHTML = `
-        <div class="stat"><strong>${answered.length}/50</strong><span>Terjawab</span></div>
-        <div class="stat"><strong style="color:var(--ok)">${correct}</strong><span>Benar</span></div>
-        <div class="stat"><strong style="color:var(--err)">${wrong}</strong><span>Salah</span></div>`;
-
-      const batches = [
-        ['all', 'Semua (1–50)'],
-        ['1', 'Batch 1 (1–10)'],
-        ['2', 'Batch 2 (11–20)'],
-        ['3', 'Batch 3 (21–30)'],
-        ['4', 'Batch 4 (31–40)'],
-        ['5', 'Batch 5 (41–50)']
-      ];
-      document.getElementById('batchFilters').innerHTML = batches.map(([val, label]) =>
-        `<button class="${state.batchFilter === val ? 'active' : ''}" onclick="setBatch('${val}')">${label}</button>`
-      ).join('');
-
-      const filtered = qs.filter((q) => {
-        if (state.batchFilter === 'all') return true;
-        const b = Math.ceil(q.no / 10);
-        return String(b) === state.batchFilter;
-      });
-
-      const letters = ['A', 'B', 'C', 'D'];
-      document.getElementById('questionsList').innerHTML = filtered.map((q) => {
-        const picked = state.answers[q.id];
-        const isOpen = !!state.openExplain[q.id];
-        const optsHtml = q.options.map((opt, i) => {
-          let cls = 'opt';
-          if (picked !== undefined) {
-            if (i === q.answerIndex) cls += ' correct';
-            else if (i === picked) cls += ' wrong';
+        if (catId === 'SKD_TWK') {
+          const mode = n % 5;
+          if (mode === 1) {
+            qObj = {
+              question: `Pada agenda evaluasi ${ctx} (kasus #${n}), dokumen anggaran memuat istilah teknis tanpa ringkasan warga. Hal ini paling tepat dikritisi sebagai tantangan terhadap...`,
+              options: [
+                'Nasionalisme dan hak atas transparansi informasi publik',
+                'Kewenangan teknis unit eselon II',
+                'Efisiensi format naskah dinas',
+                'Standar akuntansi akrual'
+              ],
+              answerIndex: 0,
+              rationale: 'Nasionalisme menuntut kebijakan dan pelaporan publik yang inklusif serta mudah dipahami warga negara.'
+            };
+          } else if (mode === 2) {
+            qObj = {
+              question: `Dalam perjanjian kerja sama di ${ctx} (kasus #${n}), mitra mensyaratkan penghapusan bahasa Indonesia pada SOP resmi. Sikap paling tepat adalah...`,
+              options: [
+                'Menolak penghapusan dan menegosiasikan bilingualisme berbasis bahasa Indonesia',
+                'Menerima apa adanya demi percepatan serah terima',
+                'Menghapus seluruh dokumen berbahasa Indonesia',
+                'Memindahkan kegiatan ke entitas swasta tanpa izin'
+              ],
+              answerIndex: 0,
+              rationale: 'Bahasa Indonesia adalah bahasa negara yang wajib dijaga kedudukannya dalam dokumen resmi.'
+            };
+          } else if (mode === 3) {
+            qObj = {
+              question: `Setelah audit internal di ${ctx} (kasus #${n}), muncul permintaan menghapus catatan penyimpangan jadwal. Sikap berintegritas adalah...`,
+              options: [
+                'Melaporkan penyimpangan beserta bukti melalui kanal pengawasan resmi',
+                'Menghapus catatan agar reputasi unit tetap aman',
+                'Membagikan kronologi mentah ke media sosial',
+                'Mengabaikan permintaan tanpa dokumentasi'
+              ],
+              answerIndex: 0,
+              rationale: 'Integritas aparatur diwujudkan melalui pelaporan berbasis bukti sesuai mekanisme resmi.'
+            };
+          } else if (mode === 4) {
+            qObj = {
+              question: `Menjelang peringatan hari nasional di ${ctx} (kasus #${n}), panitia mengusulkan penghilangan simbol persatuan demi efisiensi. Prinsip Bhinneka Tunggal Ika mengarahkan...`,
+              options: [
+                'Mempertahankan simbol persatuan nasional sambil menghormati keberagaman peserta',
+                'Menghapus seluruh rangkaian upacara kenegaraan',
+                'Menyeragamkan atribut adat satu daerah saja',
+                'Menyerahkan seluruh simbolik kepada sponsor'
+              ],
+              answerIndex: 0,
+              rationale: 'Bhinneka Tunggal Ika menyatukan komitmen kebangsaan dengan penghargaan atas keberagaman.'
+            };
+          } else {
+            qObj = {
+              question: `Sebuah regulasi turunan di ${ctx} (kasus #${n}) berpotensi menghambat akses layanan dasar kelompok rentan. Langkah konstitusional yang tepat adalah...`,
+              options: [
+                'Menguji kesesuaian aturan terhadap UUD 1945 melalui jalur keberatan resmi',
+                'Menghentikan layanan publik bagi kelompok tersebut',
+                'Menunggu keluhan viral sebelum bertindak',
+                'Mengabaikan asas kepastian hukum'
+              ],
+              answerIndex: 0,
+              rationale: 'Negara hukum menempatkan UUD 1945 sebagai acuan perlindungan hak warga negara.'
+            };
           }
-          return `<button class="${cls}" onclick="pickAnswer('${q.id}', ${i})">
-            <strong>${letters[i]}.</strong> <span>${opt}</span>
-          </button>`;
-        }).join('');
-
-        return `<article class="q-card">
-          <div class="q-head">
-            <span><strong>No. ${q.no}</strong> • ${q.cat}</span>
-            <span>${picked === undefined ? 'Belum dijawab' : (picked === q.answerIndex ? 'Benar' : 'Perlu review')}</span>
-          </div>
-          <p class="q-text">${q.question}</p>
-          ${optsHtml}
-          <div class="q-actions">
-            <button onclick="toggleExplain('${q.id}')">${isOpen ? 'Sembunyikan Pembahasan' : 'Lihat Jawaban & Pembahasan'}</button>
-          </div>
-          <div class="explain ${isOpen ? 'open' : ''}">
-            <strong>Jawaban Benar: ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}</strong>
-            <p style="margin:6px 0 0;">${q.rationale}</p>
-          </div>
-        </article>`;
-      }).join('');
-    }
-
-    function setBatch(val) {
-      state.batchFilter = val;
-      saveState();
-      renderLatihan();
-    }
-
-    function pickAnswer(qId, idx) {
-      state.answers[qId] = idx;
-      saveState();
-      renderSidebar();
-      renderLatihan();
-    }
-
-    function toggleExplain(qId) {
-      state.openExplain[qId] = !state.openExplain[qId];
-      saveState();
-      renderLatihan();
-    }
-
-    function startCat() {
-      const pkg = document.getElementById('catPackage').value;
-      let pool = [];
-      let seconds = 45 * 60;
-      if (pkg === 'skd_50') {
-        pool = [...BANK.SKD_TWK.slice(0, 17), ...BANK.SKD_TIU.slice(0, 17), ...BANK.SKD_TKP.slice(0, 16)];
-      } else if (pkg === 'skb_50') {
-        pool = ['SKB_1','SKB_2','SKB_3','SKB_4','SKB_5'].flatMap((k) => BANK[k].slice(0, 10));
-      } else {
-        pool = [...BANK.SKD_TWK.slice(0, 20), ...BANK.SKD_TIU.slice(0, 20), ...BANK.SKD_TKP.slice(0, 20), ...BANK.SKB_1.slice(0, 20), ...BANK.SKB_3.slice(0, 20)];
-        seconds = 90 * 60;
-      }
-      state.catSession = {
-        pkg,
-        index: 0,
-        secondsLeft: seconds,
-        answers: {},
-        doubt: {},
-        questions: pool
-      };
-      saveState();
-      startTimer();
-      renderCat();
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (!state.catSession) return;
-        state.catSession.secondsLeft -= 1;
-        if (state.catSession.secondsLeft <= 0) {
-          state.catSession.secondsLeft = 0;
-          finishCat();
-          return;
-        }
-        updateTimerLabel();
-      }, 1000);
-    }
-
-    function updateTimerLabel() {
-      const el = document.getElementById('catTimer');
-      if (!state.catSession) { el.textContent = 'Waktu tersisa: --:--'; return; }
-      const s = state.catSession.secondsLeft;
-      const m = String(Math.floor(s / 60)).padStart(2, '0');
-      const sec = String(s % 60).padStart(2, '0');
-      el.textContent = `Waktu tersisa: ${m}:${sec}`;
-    }
-
-    function renderCat() {
-      updateTimerLabel();
-      const s = state.catSession;
-      const nav = document.getElementById('catNav');
-      const box = document.getElementById('catQuestionBox');
-      const res = document.getElementById('catResultBox');
-      res.innerHTML = '';
-      if (!s) {
-        nav.innerHTML = '';
-        box.innerHTML = '<p style="color:var(--muted)">Klik <strong>Mulai Simulasi</strong> untuk memulai.</p>';
-        return;
-      }
-      nav.innerHTML = s.questions.map((q, i) => {
-        const cls = ['nav-btn'];
-        if (s.doubt[q.id]) cls.push('doubt');
-        else if (s.answers[q.id] !== undefined) cls.push('answered');
-        return `<button class="${cls.join(' ')}" onclick="jumpCat(${i})">${i + 1}</button>`;
-      }).join('');
-
-      const q = s.questions[s.index];
-      const letters = ['A', 'B', 'C', 'D'];
-      box.innerHTML = `<article class="q-card">
-        <div class="q-head"><span>Soal ${s.index + 1} / ${s.questions.length}</span><span>${q.cat}</span></div>
-        <p class="q-text">${q.question}</p>
-        ${q.options.map((opt, i) => `<button class="opt ${s.answers[q.id] === i ? 'active' : ''}" onclick="pickCat('${q.id}', ${i})">
-          <strong>${letters[i]}.</strong> <span>${opt}</span>
-        </button>`).join('')}
-        <div class="q-actions">
-          <button onclick="toggleDoubt('${q.id}')">${s.doubt[q.id] ? 'Hapus Ragu-ragu' : 'Tandai Ragu-ragu'}</button>
-          <button onclick="jumpCat(${Math.max(0, s.index - 1)})">Sebelumnya</button>
-          <button onclick="jumpCat(${Math.min(s.questions.length - 1, s.index + 1)})">Berikutnya</button>
-        </div>
-      </article>`;
-    }
-
-    function jumpCat(i) { state.catSession.index = i; saveState(); renderCat(); }
-    function pickCat(qId, i) { state.catSession.answers[qId] = i; saveState(); renderCat(); }
-    function toggleDoubt(qId) { state.catSession.doubt[qId] = !state.catSession.doubt[qId]; saveState(); renderCat(); }
-
-    function finishCat() {
-      clearInterval(timerInterval);
-      const s = state.catSession;
-      if (!s) return;
-      let correct = 0;
-      s.questions.forEach((q) => { if (s.answers[q.id] === q.answerIndex) correct += 1; });
-      const pct = ((correct / s.questions.length) * 100).toFixed(1);
-      document.getElementById('catResultBox').innerHTML = `
-        <div class="q-card" style="background:var(--primary-soft)">
-          <h3 style="margin:0 0 6px;">Hasil Simulasi CAT</h3>
-          <p style="margin:0;">Skor benar: <strong>${correct} / ${s.questions.length}</strong> (${pct}%)</p>
-        </div>`;
-    }
-
-    function exportProgress() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'progres_tryout_plp_cpns.json';
-      a.click();
-    }
-
-    function importProgress(ev) {
-      const file = ev.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          state = { ...defaultState(), ...JSON.parse(String(reader.result)) };
-          saveState();
-          renderAll();
-        } catch { alert('File JSON tidak valid.'); }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetAll() {
-      clearInterval(timerInterval);
-      state = defaultState();
-      saveState();
-      renderAll();
-      renderCat();
-    }
-
-    function renderAll() {
-      renderSidebar();
-      renderLatihan();
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+        } else if (catId === 'SKD_TIU') {
+          const mode = n % 5;
+          if (mode === 1) {
+            const start = 2 + (n % 5);
+            const ratio = 2;
+            const seq = [start, start * ratio, start * ratio ** 2, start * ratio ** 3, start * ratio ** 4];
+            const ans = start * ratio ** 5;
+            qObj = {
+              question: `Deret geometri (set #${n}): ${seq.join(', ')}, ... Suku berikutnya adalah...`,
+              options: [String(ans), String(ans + ratio * 4), String(ans - ratio * 2), String(start * ratio ** 6)],
+              answerIndex: 0,
+              rationale: `Setiap suku dikalikan rasio ${ratio}, sehingga suku berikutnya adalah ${ans}.`
+            };
+          } else if (mode === 2) {
+            const vAwal = 2
