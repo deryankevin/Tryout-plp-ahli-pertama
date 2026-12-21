@@ -3,1023 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tryout &amp; Simulasi CAT CPNS PLP Ahli Pertama</title>
-  <!-- Memuat Tailwind CSS untuk layout responsif dan desain modern -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Memuat font Inter untuk keterbacaan optimal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <title>Tryout & Simulasi CAT — CPNS PLP Ahli Pertama</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --warn: #a16207;
+      --warn-soft: #fef9c3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 16px; }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .title { margin: 6px 0 0; font-size: 20px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active, button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.danger { color: var(--bad); border-color: #fecaca; background: #fff5f5; }
+    .grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .cat-group-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: .06em;
+      margin: 12px 0 8px;
+      text-transform: uppercase;
+    }
+    .cat-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(90px, 1fr));
+      gap: 8px;
+    }
+    .stat { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; text-align: center; }
+    .stat .n { font-size: 18px; font-weight: 800; }
+    .q-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 12px;
+      background: #fff;
+    }
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .opt.correct { background: var(--ok-soft); border-color: #86efac; color: var(--ok); }
+    .opt.wrong { background: var(--bad-soft); border-color: #fca5a5; color: var(--bad); }
+    .pembahasan {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+    }
+    .error-box {
+      background: var(--bad-soft);
+      color: var(--bad);
+      border: 1px solid #fca5a5;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      font-size: 13px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      margin: 12px 0;
+    }
+    .nav-num { padding: 6px 0; font-size: 12px; text-align: center; }
+    .nav-num.ans { background: var(--ok-soft); color: var(--ok); border-color: #86efac; }
+    .nav-num.doubt { background: var(--warn-soft); color: var(--warn); border-color: #fde047; }
+    .hidden { display: none; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
-  <!-- Header Utama -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <button
-          id="toggleSidebarBtn"
-          type="button"
-          class="lg:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition"
-          aria-label="Buka navigasi"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2 py-0.5 text-[11px] font-bold rounded-md bg-blue-50 text-blue-700 border border-blue-200">
-              CPNS PLP Ahli Pertama
-            </span>
-            <span class="hidden sm:inline text-xs text-slate-400">Bank 50 Soal Unik</span>
-          </div>
-          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
-            Tryout &amp; Simulasi CAT Interaktif
-          </h1>
-        </div>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <span class="badge">CPNS PLP Ahli Pertama</span>
+        <span class="badge">Bank SKD_TWK: 50 Soal</span>
+        <h1 class="title">Tryout &amp; Simulasi CAT Interaktif</h1>
       </div>
-
-      <!-- Mode Switcher & Aksi Global -->
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
-          <button
-            id="modePracticeBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition"
-          >
-            Mode Latihan
-          </button>
-          <button
-            id="modeCatBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-bold transition"
-          >
-            Simulasi CAT
-          </button>
-        </div>
-        <button
-          id="exportJsonBtn"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition"
-        >
-          Export JSON
-        </button>
-        <label
-          for="importJsonInput"
-          class="cursor-pointer px-3 py-2 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition"
-        >
-          Import JSON
-        </label>
-        <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-        <button
-          id="resetAllBtn"
-          type="button"
-          class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 hover:bg-rose-100 transition"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Toast / Notifikasi Non-Alert -->
-  <div id="toastBox" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
-    <div id="toastText" class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
-  </div>
-
-  <!-- ================= VIEW: MODE LATIHAN PER KATEGORI ================= -->
-  <div id="practiceView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex gap-6 relative">
-    <!-- Overlay Mobile Sidebar -->
-    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
-
-    <!-- Sidebar Navigasi Kategori -->
-    <aside
-      id="sidebar"
-      class="fixed lg:sticky top-16 left-0 z-40 h-[calc(100vh-4rem)] lg:h-auto w-72 shrink-0 bg-white lg:bg-transparent border-r lg:border-0 border-slate-200 p-4 lg:p-0 overflow-y-auto -translate-x-full lg:translate-x-0 transition-transform duration-200"
-    >
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 space-y-4">
-        <div>
-          <p class="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Bagian SKD (Target 50/Tab)
-          </p>
-          <nav id="skdNav" class="space-y-1"></nav>
-        </div>
-
-        <div class="border-t border-slate-100 pt-3">
-          <p class="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-            Bagian SKB PLP (Target 50/Tab)
-          </p>
-          <nav id="skbNav" class="space-y-1"></nav>
-        </div>
-
-        <!-- Ringkasan Progres Total -->
-        <div class="border-t border-slate-100 pt-3 px-2 space-y-1.5">
-          <div class="flex items-center justify-between text-xs text-slate-500">
-            <span>Progres Benar Bank Saat Ini</span>
-            <span id="totalScoreText" class="font-bold text-slate-800">0 / 0</span>
-          </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="totalProgressBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Konten Utama Mode Latihan -->
-    <main class="flex-1 min-w-0 space-y-5">
-      <!-- Kartu Header Kategori -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="catBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-600 text-white">SKD_TWK</span>
-              <span id="catCountBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">50 / 50 Soal</span>
-              <span id="catStatusBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold border">50/50 Siap</span>
-            </div>
-            <h2 id="catTitle" class="text-xl sm:text-2xl font-bold text-slate-900">Wawasan Kebangsaan</h2>
-            <p id="catDesc" class="text-sm text-slate-600"></p>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2 shrink-0">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-center">
-              <div class="text-[11px] text-slate-500 font-medium">Terjawab</div>
-              <div id="metricAnswered" class="text-base font-bold text-slate-900">0/50</div>
-            </div>
-            <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-center">
-              <div class="text-[11px] text-emerald-700 font-medium">Benar</div>
-              <div id="metricCorrect" class="text-base font-bold text-emerald-700">0</div>
-            </div>
-            <div class="bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center">
-              <div class="text-[11px] text-rose-700 font-medium">Salah</div>
-              <div id="metricWrong" class="text-base font-bold text-rose-700">0</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bar Trigger Command & Copy -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="font-bold text-slate-500">Trigger:</span>
-            <code id="triggerBatchCmd" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-mono text-blue-700 font-semibold">[JAWAB SKD_TWK BATCH_1]</code>
-            <code id="triggerNoCmd" class="px-2 py-1 rounded-lg bg-white border border-slate-200 font-mono text-slate-700">[JAWAB SKD_TWK NO_1]</code>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button
-              id="copyTriggerBatchBtn"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition"
-            >
-              Salin Batch
-            </button>
-            <button
-              id="copyTriggerNoBtn"
-              type="button"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition"
-            >
-              Salin No. 1
-            </button>
-          </div>
-        </div>
-
-        <!-- Filter Batch (1-10 s.d. 41-50) -->
-        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100" id="batchFilters">
-          <button data-batch="all" class="batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Semua</button>
-          <button data-batch="1" class="batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Batch 1 (1–10)</button>
-          <button data-batch="2" class="batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Batch 2 (11–20)</button>
-          <button data-batch="3" class="batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Batch 3 (21–30)</button>
-          <button data-batch="4" class="batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Batch 4 (31–40)</button>
-          <button data-batch="5" class="batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Batch 5 (41–50)</button>
-        </div>
-
-        <!-- Filter Status & Tombol Cepat -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-1.5" id="statusFilters">
-            <button data-status="all" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Semua</button>
-            <button data-status="unanswered" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Belum Dijawab</button>
-            <button data-status="correct" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Benar</button>
-            <button data-status="wrong" class="status-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Salah</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="revealCatBtn"
-              type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition"
-            >
-              Buka Pembahasan Tampilan
-            </button>
-            <button
-              id="hideCatBtn"
-              type="button"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition"
-            >
-              Tutup Semua
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Daftar Kartu Soal -->
-      <section id="practiceQuestionsContainer" class="space-y-4"></section>
-    </main>
-  </div>
-
-  <!-- ================= VIEW: MODE SIMULASI CAT ================= -->
-  <div id="catView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <!-- 1. Lobby Pemilihan Paket CAT -->
-    <div id="catLobby" class="space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 mb-2">
-          Computer Assisted Test (CAT)
-        </span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pilih Paket Simulasi CAT</h2>
-        <p class="text-sm text-slate-600 mt-1">
-          Selama simulasi berlangsung, kunci jawaban dan pembahasan disembunyikan. Setelah selesai atau waktu habis, kamu akan mendapatkan ringkasan nilai per kategori dan akses tinjau pembahasan.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4 hover:border-blue-300 transition">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-blue-600 text-white">LENGKAP</span>
-                <span class="text-xs font-semibold text-slate-500">45 Menit</span>
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 mt-3">Simulasi Lengkap (50 Soal)</h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Gabungan 30 soal SKD (TWK, TIU, TKP) dan 20 soal SKB PLP Ahli Pertama.
-              </p>
-            </div>
-            <button data-pkg="FULL_50" class="start-cat-btn w-full py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-700 transition">
-              Mulai Simulasi 50 Soal
-            </button>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4 hover:border-emerald-300 transition">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-emerald-600 text-white">SKD</span>
-                <span class="text-xs font-semibold text-slate-500">30 Menit</span>
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 mt-3">Simulasi SKD (30 Soal)</h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Terdiri dari TWK (10 soal), TIU (10 soal), dan TKP (10 soal).
-              </p>
-            </div>
-            <button data-pkg="SKD_30" class="start-cat-btn w-full py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">
-              Mulai Simulasi SKD
-            </button>
-          </div>
-
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4 hover:border-indigo-300 transition">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-indigo-600 text-white">SKB PLP</span>
-                <span class="text-xs font-semibold text-slate-500">20 Menit</span>
-              </div>
-              <h3 class="text-lg font-bold text-slate-900 mt-3">Simulasi SKB (20 Soal)</h3>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                Mencakup SKB_1 hingga SKB_5 (masing-masing 4 soal studi kasus lab).
-              </p>
-            </div>
-            <button data-pkg="SKB_20" class="start-cat-btn w-full py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold hover:bg-indigo-700 transition">
-              Mulai Simulasi SKB
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Riwayat Skor Simulasi CAT -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <div class="flex items-center justify-between gap-2 mb-4">
-          <h3 class="text-base font-bold text-slate-900">Riwayat Skor Simulasi</h3>
-          <button id="clearHistoryBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-800">
-            Hapus Riwayat
-          </button>
-        </div>
-        <div id="catHistoryContainer" class="text-sm text-slate-500"></div>
+      <div class="actions">
+        <button id="btnModeLatihan" class="active" type="button">Mode Latihan</button>
+        <button id="btnModeCat" type="button">Simulasi CAT</button>
+        <button id="btnExport" type="button">Export JSON</button>
+        <button id="btnImport" type="button">Import JSON</button>
+        <button id="btnReset" class="danger" type="button">Reset</button>
+        <input id="fileImport" type="file" accept=".json,application/json" class="hidden" />
       </div>
     </div>
 
-    <!-- 2. Runner Ujian CAT Aktif -->
-    <div id="catRunner" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-5">
-      <!-- Area Soal Aktif -->
-      <div class="lg:col-span-3 space-y-4">
-        <!-- Bar Info Ujian -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div id="catRunPkgName" class="text-xs font-bold text-blue-700">Simulasi Lengkap (50 Soal)</div>
-            <div id="catRunProgressText" class="text-xs text-slate-500">Soal 1 dari 50</div>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-sm sm:text-base font-bold tracking-wider" id="catTimerDisplay">
-              45:00
-            </div>
-            <button id="finishCatBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition">
-              Selesai &amp; Lihat Hasil
-            </button>
-          </div>
-        </div>
+    <div id="errorBox" class="error-box hidden"></div>
 
-        <!-- Kartu Soal CAT -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span id="catQNumBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
-                No. 1
-              </span>
-              <span id="catQCatBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">
-                SKD_TWK
-              </span>
-            </div>
-            <span id="catQDoubtedBadge" class="hidden px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
-              Ditandai Ragu-ragu
-            </span>
-          </div>
-
-          <p id="catQText" class="text-sm sm:text-base font-medium text-slate-900 leading-relaxed"></p>
-
-          <div id="catOptionsWrap" class="grid grid-cols-1 gap-2.5"></div>
-
-          <!-- Navigasi Bawah -->
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-slate-100">
-            <button id="catPrevBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">
-              &larr; Sebelumnya
-            </button>
-            <button id="catDoubtBtn" type="button" class="px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-xs sm:text-sm font-semibold hover:bg-amber-100 transition">
-              Tandai Ragu-ragu
-            </button>
-            <button id="catNextBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition">
-              Selanjutnya &rarr;
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Panel Navigasi Nomor Soal -->
-      <aside class="lg:col-span-1">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sticky top-20 space-y-4">
-          <h3 class="text-sm font-bold text-slate-900">Navigasi Nomor Soal</h3>
-          <div id="catNavGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5"></div>
-          <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
-              <span>Sudah Dijawab (<b id="legendAnswered">0</b>)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span>
-              <span>Ragu-ragu (<b id="legendDoubt">0</b>)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block"></span>
-              <span>Belum Dijawab (<b id="legendEmpty">0</b>)</span>
-            </div>
-          </div>
+    <div id="latihanLayout" class="grid">
+      <aside class="panel">
+        <div class="cat-group-title">Bagian SKD (Target 50/Tab)</div>
+        <div id="skdNav"></div>
+        <div class="cat-group-title">Bagian SKB PLP (Target 50/Tab)</div>
+        <div id="skbNav"></div>
+        <hr style="border:none;border-top:1px solid var(--line);margin:14px 0" />
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700">
+          <span>Progres Benar Bank Saat Ini</span>
+          <span id="sidebarScore">0 / 0</span>
         </div>
       </aside>
-    </div>
 
-    <!-- 3. Hasil & Tinjauan Simulasi CAT -->
-    <div id="catResult" class="hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <main class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
           <div>
-            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              Simulasi Selesai
-            </span>
-            <h2 id="resPkgTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Ringkasan Hasil CAT</h2>
-            <p id="resTimeInfo" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+            <span id="catCode" class="badge">SKD_TWK</span>
+            <span id="catCount" class="badge">0 / 50 Soal</span>
+            <span id="catStatus" class="badge">Tahap Pengisian</span>
+            <h2 id="catTitle" style="margin:6px 0 0">Wawasan Kebangsaan</h2>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button id="backToLobbyBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 transition">
-              Kembali ke Paket CAT
-            </button>
-          </div>
-        </div>
-
-        <!-- Ringkasan Skor Utama -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-medium text-blue-700">Nilai Akhir</div>
-            <div id="resPercent" class="text-2xl font-extrabold text-blue-800 mt-1">0%</div>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-medium text-emerald-700">Benar</div>
-            <div id="resCorrect" class="text-2xl font-extrabold text-emerald-800 mt-1">0</div>
-          </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-medium text-rose-700">Salah</div>
-            <div id="resWrong" class="text-2xl font-extrabold text-rose-800 mt-1">0</div>
-          </div>
-          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
-            <div class="text-xs font-medium text-slate-600">Kosong</div>
-            <div id="resEmpty" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+          <div class="stats">
+            <div class="stat"><div style="font-size:11px;color:var(--muted)">Terjawab</div><div id="stAnswered" class="n">0/50</div></div>
+            <div class="stat"><div style="font-size:11px;color:var(--ok)">Benar</div><div id="stRight" class="n" style="color:var(--ok)">0</div></div>
+            <div class="stat"><div style="font-size:11px;color:var(--bad)">Salah</div><div id="stWrong" class="n" style="color:var(--bad)">0</div></div>
           </div>
         </div>
 
-        <!-- Rincian Per Kategori -->
-        <div>
-          <h3 class="text-sm font-bold text-slate-900 mb-3">Rincian Skor per Kategori</h3>
-          <div id="resCategoryBreakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-        </div>
-      </div>
-
-      <!-- Tinjauan Pembahasan -->
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-bold text-slate-900">Tinjauan Jawaban &amp; Pembahasan</h3>
-          <span class="text-xs text-slate-500">Klik tombol di bawah tiap soal untuk membuka pembahasan</span>
-        </div>
-        <div id="resReviewContainer" class="space-y-4"></div>
-      </div>
+        <div id="batchBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px"></div>
+        <div id="questionList"></div>
+      </main>
     </div>
+
+    <section id="catLayout" class="panel hidden">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center">
+        <div>
+          <h2 style="margin:0">Simulasi CAT</h2>
+          <div style="font-size:13px;color:var(--muted)">Pilih paket soal, kerjakan dengan timer, tandai ragu-ragu, lalu lihat rekap nilai.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <select id="catPack" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line)">
+            <option value="20">Paket 20 Soal (20 menit)</option>
+            <option value="30">Paket 30 Soal (30 menit)</option>
+            <option value="50">Paket 50 Soal SKD_TWK (50 menit)</option>
+          </select>
+          <button id="btnStartCat" class="primary" type="button">Mulai CAT</button>
+          <button id="btnFinishCat" class="danger" type="button" disabled>Selesai &amp; Nilai</button>
+          <span id="catTimer" class="badge" style="font-size:14px;padding:7px 12px">00:00</span>
+        </div>
+      </div>
+
+      <div id="catNavGrid" class="nav-grid"></div>
+      <div id="catStage"></div>
+      <div id="catResult" style="margin-top:16px"></div>
+    </section>
   </div>
 
   <script>
-    /**
-     * Definisi kategori soal CPNS PLP Ahli Pertama.
-     * Total tepat 50 soal unik: SKD (30 soal) + SKB (20 soal).
-     */
+    const STORAGE_KEY = "plp_tryout_state_v2";
     const CATEGORIES = [
-      { id: 'SKD_TWK', group: 'SKD', target: 50, title: 'Wawasan Kebangsaan', desc: 'Nasionalisme, integritas, bela negara, pilar negara (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), bahasa negara, dan studi kasus konstitusional.' },
-      { id: 'SKD_TIU', group: 'SKD', target: 50, title: 'Intelegensia Umum', desc: 'Penalaran verbal, numerik, deret, perbandingan, silogisme, dan logika analitis.' },
-      { id: 'SKD_TKP', group: 'SKD', target: 50, title: 'Karakteristik Pribadi', desc: 'Pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, dan anti radikalisme.' },
-      { id: 'SKB_1', group: 'SKB', target: 50, title: 'Perencanaan & RKB Lab', desc: 'Identifikasi kebutuhan alat/bahan, penyusunan RKB, anggaran, dan tata letak laboratorium.' },
-      { id: 'SKB_2', group: 'SKB', target: 50, title: 'Pengoperasian & Kalibrasi', desc: 'SOP pengoperasian instrumen, kalibrasi tertelusur, verifikasi kinerja, dan dokumentasi logbook.' },
-      { id: 'SKB_3', group: 'SKB', target: 50, title: 'K3, SDS & Limbah B3', desc: 'Keselamatan kerja, APD, kompatibilitas penyimpanan bahan kimia, pertolongan pertama, dan limbah terhalogenasi.' },
-      { id: 'SKB_4', group: 'SKB', target: 50, title: 'Evaluasi & ISO/IEC 17025', desc: 'Readiness rate alat, audit internal, ketertelusuran mutu, QC, dan evaluasi layanan pengguna.' },
-      { id: 'SKB_5', group: 'SKB', target: 50, title: 'Pengembangan & Green Chemistry', desc: 'Skala mikro, green chemistry, adaptasi metode baru, dan troubleshooting instrumen laboratorium.' }
+      { id: "SKD_TWK", group: "SKD", title: "Wawasan Kebangsaan", target: 50 },
+      { id: "SKD_TIU", group: "SKD", title: "Intelegensia Umum", target: 50 },
+      { id: "SKD_TKP", group: "SKD", title: "Karakteristik Pribadi", target: 50 },
+      { id: "SKB_1", group: "SKB", title: "Pengelolaan & K3 Laboratorium", target: 50 },
+      { id: "SKB_2", group: "SKB", title: "Instrumentasi & Kalibrasi", target: 50 },
+      { id: "SKB_3", group: "SKB", title: "Analisis & Prosedur Praktikum", target: 50 },
+      { id: "SKB_4", group: "SKB", title: "Mutu, Akreditasi & Limbah", target: 50 },
+      { id: "SKB_5", group: "SKB", title: "Regulasi & Etika PLP", target: 50 }
     ];
 
-    /**
-     * Bank soal unik: SKD_TWK penuh 50 soal unik + sampel kategori lain agar tidak rusak.
-     */
-    const QUESTION_BANK = [
-      // ==================== SKD_TWK (50 Soal Unik) ====================
-      {
-        id: 'TWK_1', cat: 'SKD_TWK', no: 1,
-        q: 'Dalam rapat koordinasi kementerian, seorang pegawai mengusulkan agar laporan serapan anggaran daerah terpencil ditulis dengan istilah teknis kaku tanpa ringkasan publik agar "tidak disalahartikan". Tindakan tersebut paling tepat dikritisi sebagai tantangan terhadap...',
-        options: { A: 'Nasionalisme dan transparansi hak informasi warga negara', B: 'Kewenangan teknis unit pelaksana dalam menyusun laporan', C: 'Efisiensi pengetikan naskah dinas lintas direktorat', D: 'Kerahasiaan data internal yang wajib dijaga selamanya', E: 'Standar akuntansi berbasis kas pada pemerintah daerah' },
-        answer: 'A',
-        concept: 'Keterbukaan informasi publik merupakan bagian dari tata kelola negara demokratis dan penguatan kepercayaan publik.',
-        wrongReason: 'Opsi B–E mengaburkan kewajiban akuntabilitas publik tanpa dasar klasifikasi kerahasiaan resmi.',
-        trap: 'Jangan terjebak istilah "teknis/rahasia" bila konteksnya adalah laporan publik.'
-      },
-      {
-        id: 'TWK_2', cat: 'SKD_TWK', no: 2,
-        q: 'Sebuah laboratorium kampus menerima hibah alat riset luar negeri dengan syarat papan SOP dilarang memakai bahasa Indonesia. Sikap paling selaras dengan wawasan kebangsaan adalah...',
-        options: { A: 'Menolak seluruh hibah tanpa negosiasi lanjutan', B: 'Menerima syarat tersebut demi mempercepat praktikum', C: 'Menegosiasikan kesetaraan atribut serta bilingualisme berbasis bahasa Indonesia', D: 'Memindahkan alat ke gudang tertutup agar tidak terlihat publik', E: 'Mengganti nama laboratorium menjadi unit komersial mandiri' },
-        answer: 'C',
-        concept: 'Pasal 36 UUD 1945 menempatkan bahasa Indonesia sebagai bahasa negara yang tetap dapat bersanding secara proporsional dalam ranah ilmiah.',
-        wrongReason: 'Menolak mentah (A) mengorbankan manfaat riset; tunduk penuh (B) melemahkan kedaulatan bahasa negara.',
-        trap: 'Pilih solusi diplomatis yang menjaga konstitusi sekaligus kemanfaatan publik.'
-      },
-      {
-        id: 'TWK_3', cat: 'SKD_TWK', no: 3,
-        q: 'Seorang panitia seleksi diminta menghapus log akses sistem setelah terjadi kebocoran jadwal internal demi menjaga citra instansi. Sikap berintegritas adalah...',
-        options: { A: 'Menghapus log atas instruksi lisan pimpinan', B: 'Melaporkan insiden beserta bukti audit melalui jalur pengawasan resmi', C: 'Mengunggah tangkapan layar ke media sosial pribadi', D: 'Mematikan server tanpa membuat berita acara', E: 'Mengundurkan diri tanpa menyerahkan dokumen' },
-        answer: 'B',
-        concept: 'Integritas ASN menuntut pelaporan berbasis bukti melalui mekanisme resmi, bukan manipulasi jejak audit.',
-        wrongReason: 'Menghapus log (A) melanggar hukum; publikasi liar (C) menyalahi prosedur pemeriksaan.',
-        trap: 'Loyalitas kepada negara dan hukum berada di atas kenyamanan citra sesaat.'
-      },
-      {
-        id: 'TWK_4', cat: 'SKD_TWK', no: 4,
-        q: 'Dalam penyusunan aturan turunan kementerian, ditemukan pasal yang membatasi hak berserikat pegawai tanpa dasar darurat yang jelas. Langkah konstitusionalnya adalah...',
-        options: { A: 'Mempertahankan pasal demi stabilitas jangka pendek', B: 'Menyesuaikan rumusan agar proporsional dengan UUD 1945 dan kepastian hukum', C: 'Menunda seluruh layanan publik sampai ada uji materi', D: 'Mengubah istilah pembatasan menjadi pembinaan saja', E: 'Menyerahkan tafsir sepenuhnya kepada tiap kepala unit' },
-        answer: 'B',
-        concept: 'Negara hukum menuntut pembatasan hak harus proporsional, jelas, dan berlandaskan undang-undang.',
-        wrongReason: 'Kamuflase istilah (D) atau penghentian layanan (C) tidak menyelesaikan cacat normatif.',
-        trap: 'Waspadai opsi yang sekadar mengganti label tanpa mengubah substansi.'
-      },
-      {
-        id: 'TWK_5', cat: 'SKD_TWK', no: 5,
-        q: 'Saat banjir melanda kampus, PLP di luar jadwal piket datang membantu evakuasi reagen berbahaya dan arsip inventaris. Perilaku ini paling mencerminkan...',
-        options: { A: 'Bela negara melalui perlindungan aset vital dan keselamatan publik', B: 'Upaya mencari tambahan tunjangan kinerja luar biasa', C: 'Pengabaian terhadap prosedur keselamatan pribadi', D: 'Persaingan informal antar-tenaga laboratorium', E: 'Kewajiban hukum perdata kepada pihak ketiga' },
-        answer: 'A',
-        concept: 'Bela negara non-fisik diwujudkan melalui pengabdian profesi, mitigasi risiko, dan perlindungan aset negara.',
-        wrongReason: 'Opsi B dan D tidak relevan dengan konteks tanggap darurat.',
-        trap: 'Kenali bentuk bela negara modern di lingkungan kerja sipil.'
-      },
-      {
-        id: 'TWK_6', cat: 'SKD_TWK', no: 6,
-        q: 'Sebuah naskah dinas memuat kalimat "melakukan update data terkait SOP yang sudah di-approve oleh Kadiv". Perbaikan paling sesuai kaidah bahasa negara adalah...',
-        options: { A: 'Mengganti istilah asing dengan padanan baku bahasa Indonesia yang lazim', B: 'Mempertahankan istilah asing karena sudah dipahami teknisi', C: 'Menambahkan tanda kutip pada seluruh istilah asing', D: 'Menggunakan bahasa Inggris penuh pada seluruh surat edaran', E: 'Menghapus kata kerja agar kalimat menjadi lebih singkat' },
-        answer: 'A',
-        concept: 'Naskah dinas wajib mengutamakan bahasa Indonesia baku dan padanan istilah yang tepat.',
-        wrongReason: 'Opsi B–D melanggar kaidah bahasa resmi administrasi pemerintahan.',
-        trap: 'Utamakan "pembaruan data" dan "disetujui" dalam surat resmi.'
-      },
-      {
-        id: 'TWK_7', cat: 'SKD_TWK', no: 7,
-        q: 'Pejabat pengadaan menawarkan komisi pribadi agar spesifikasi alat lab disesuaikan ke satu merek tertentu. Jika tim teknis menolak dan mendokumentasikan tawaran tersebut, nilai yang paling menonjol adalah...',
-        options: { A: 'Nasionalisme ekonomi dalam melindungi manufaktur lokal', B: 'Integritas antikorupsi demi objektivitas tata kelola keuangan negara', C: 'Efisiensi birokrasi untuk mempercepat klarifikasi teknis', D: 'Solidaritas korps antar-pegawai pengadaan', E: 'Kepatuhan administratif pada instruksi vendor' },
-        answer: 'B',
-        concept: 'Menolak gratifikasi dan konflik kepentingan adalah inti integritas antikorupsi ASN.',
-        wrongReason: 'Opsi A, C, D, dan E tidak menyentuh inti penolakan suap/komisi.',
-        trap: 'Dokumentasi bukti penting untuk perlindungan hukum dan audit.'
-      },
-      {
-        id: 'TWK_8', cat: 'SKD_TWK', no: 8,
-        q: 'Dalam forum musyawarah kode etik ASN, muncul perbedaan antara loyalitas hierarkis mutlak dan akuntabilitas publik. Sintesis yang selaras dengan Pancasila adalah...',
-        options: { A: 'Mengutamakan perintah pimpinan meski melanggar aturan', B: 'Mengutamakan opini media sosial di atas hukum administrasi', C: 'Menyelaraskan ketaatan hukum dan etika publik sebagai wujud loyalitas negara', D: 'Membentuk kode etik terpisah untuk setiap jabatan fungsional', E: 'Menangguhkan kode etik sampai seluruh pegawai sepakat penuh' },
-        answer: 'C',
-        concept: 'Musyawarah dalam kerangka negara hukum menyatukan kepatuhan struktural dengan akuntabilitas publik.',
-        wrongReason: 'Loyalitas buta (A) maupun populisme tanpa hukum (B) sama-sama berisiko.',
-        trap: 'Loyalitas ASN selalu berbatas hukum dan konstitusi.'
-      },
-      {
-        id: 'TWK_9', cat: 'SKD_TWK', no: 9,
-        q: 'Sanksi disiplin ASN dijatuhkan berdasarkan pemeriksaan berjenjang, hak jawab terlapor, dan rujukan aturan tertulis. Praktik ini merupakan wujud nyata dari...',
-        options: { A: 'Supremasi hukum dan keadilan prosedural', B: 'Diskresi mutlak tanpa pengawasan', C: 'Otonomi penuh unit teknis dari aturan nasional', D: 'Penyamarataan seluruh jenis pelanggaran', E: 'Kewenangan informal pimpinan senior' },
-        answer: 'A',
-        concept: 'Due process of law menjamin sanksi adil, proporsional, dan dapat diuji secara hukum.',
-        wrongReason: 'Opsi B–E bertentangan dengan asas kepastian hukum.',
-        trap: 'Bedakan antara aturan tertulis dengan sentimen personal.'
-      },
-      {
-        id: 'TWK_10', cat: 'SKD_TWK', no: 10,
-        q: 'Di lingkungan kampus yang majemuk, kegiatan pengabdian masyarakat yang melibatkan mahasiswa lintas suku dan agama untuk sanitasi air bersih mencerminkan pengamalan...',
-        options: { A: 'Bhinneka Tunggal Ika dan persatuan berbasis kemanfaatan bersama', B: 'Asimilasi budaya yang menghapus tradisi lokal', C: 'Eksklusivitas akademik kelompok riset tertentu', D: 'Sentralisasi penuh kegiatan mahasiswa oleh rektorat', E: 'Kompetisi identitas antar-himpunan daerah' },
-        answer: 'A',
-        concept: 'Persatuan Indonesia terwujud nyata melalui kolaborasi lintas identitas untuk tujuan bersama.',
-        wrongReason: 'Asimilasi paksa (B) dan eksklusivitas (C) bertentangan dengan semangat kebinekaan.',
-        trap: 'Fokus pada kolaborasi aktif dalam keberagaman.'
-      },
-      {
-        id: 'TWK_11', cat: 'SKD_TWK', no: 11,
-        q: 'Pemerintah daerah menetapkan kebijakan kuota magang vokasi yang memprioritaskan lulusan SMK setempat tanpa menutup akses jalur nasional. Evaluasi paling tepat terhadap kebijakan ini adalah...',
-        options: { A: 'Sejalan dengan otonomi daerah selama tetap menjaga prinsip kesetaraan nasional', B: 'Melanggar NKRI karena daerah dilarang membuat program afirmatif', C: 'Menghapuskan peran pemerintah pusat dalam pendidikan vokasi', D: 'Tidak sah karena bertentangan dengan asas desentralisasi fiskal', E: 'Wajib dibatalkan karena mengutamakan efisiensi lokal' },
-        answer: 'A',
-        concept: 'NKRI memadukan desentralisasi/otonomi daerah dengan kerangka kesatuan hukum dan nasionalitas.',
-        wrongReason: 'Otonomi daerah tidak identik dengan separatisme maupun diskriminasi mutlak.',
-        trap: 'Cermati kata "tanpa menutup akses jalur nasional".'
-      },
-      {
-        id: 'TWK_12', cat: 'SKD_TWK', no: 12,
-        q: 'Seorang peneliti ASN diminta menandatangani klaim hak cipta bersama atas karya tulis yang sebenarnya disusun oleh mahasiswa bimbingan tanpa kontribusi penulisan dari ASN tersebut. Sikap yang tepat adalah...',
-        options: { A: 'Menolak pencantuman nama sebagai penulis utama dan menetapkan peran sesuai kontribusi', B: 'Menyetujui demi mempercepat angka kredit jabatan fungsional', C: 'Meminta mahasiswa menghapus nama pembimbing pada draf akhir', D: 'Mengalihkan publikasi ke jurnal berbayar tanpa tinjauan sejawat', E: 'Menyimpan naskah agar tidak dipersoalkan etik' },
-        answer: 'A',
-        concept: 'Integritas akademik dan kejujuran ilmiah melarang kepengarangan fiktif atau manipulasi kredit.',
-        wrongReason: 'Opsi B melanggar etika penelitian; opsi C mengaburkan pembimbingan sah.',
-        trap: 'Keadilan kepengarangan berakar pada kontribusi substantif.'
-      },
-      {
-        id: 'TWK_13', cat: 'SKD_TWK', no: 13,
-        q: 'Dalam sidang pembahasan rancangan undang-undang, fraksi-fraksi sepakat mencantumkan klausul evaluasi berkala agar pelaksanaan undang-undang tidak menyimpang dari maksud konstitusi. Prinsip ini memperkuat...',
-        options: { A: 'Akuntabilitas konstitusional dan pengawasan checks and balances', B: 'Supremasi eksekutif atas lembaga yudikatif', C: 'Peniadaan uji materi di Mahkamah Konstitusi', D: 'Sentralisasi kewenangan legislasi di kementerian', E: 'Imunitas kebijakan dari audit publik' },
-        answer: 'A',
-        concept: 'Evaluasi berkala menjaga kesesuaian norma dengan UUD 1945 dan kebutuhan masyarakat.',
-        wrongReason: 'Opsi B–E melemahkan mekanisme kontrol konstitusional.',
-        trap: 'Kenali ciri checks and balances dalam tata negara.'
-      },
-      {
-        id: 'TWK_14', cat: 'SKD_TWK', no: 14,
-        q: 'Ketika terjadi ketegangan siber pada infrastruktur data pendidikan nasional, seorang pranata laboratorium yang memiliki keahlian keamanan jaringan ikut membantu pemulihan sistem sesuai mandat pimpinan. Tindakan ini menunjukkan...',
-        options: { A: 'Bela negara di ranah siber melalui keahlian profesional', B: 'Pelanggaran batas kewenangan jabatan fungsional PLP', C: 'Pengambilalihan tugas kepolisian secara sepihak', D: 'Komersialisasi jasa keamanan informasi negara', E: 'Pengabaian kerahasiaan data akademik' },
-        answer: 'A',
-        concept: 'Pertahanan negara modern mencakup ketahanan siber dan perlindungan data strategis.',
-        wrongReason: 'Dilakukan sesuai mandat pimpinan bukan berarti melampaui hukum.',
-        trap: 'Bela negara relevan di era digital.'
-      },
-      {
-        id: 'TWK_15', cat: 'SKD_TWK', no: 15,
-        q: 'Dalam penyusunan kamus istilah metrologi berbahasa Indonesia, tim bahasa memilih menyerap istilah internasional dengan penyesuaian ejaan bila belum ada padanan yang presisi. Kebijakan ini mencerminkan...',
-        options: { A: 'Pengembangan bahasa negara yang adaptif namun tetap berakar pada kaidah baku', B: 'Penghapusan kosakata asli Indonesia dalam sains', C: 'Ketergantungan mutlak pada bahasa asing', D: 'Pengabaian standar komunikasi ilmiah', E: 'Pemisahan bahasa sains dari bahasa negara' },
-        answer: 'A',
-        concept: 'Pembinaan bahasa negara menyeimbangkan kemurnian kaidah dengan kebutuhan presisi keilmuan.',
-        wrongReason: 'Penyerapan terukur berbeda dengan kapitulasi bahasa.',
-        trap: 'Adaptif tidak sama dengan asal menyalin.'
-      },
-      {
-        id: 'TWK_16', cat: 'SKD_TWK', no: 16,
-        q: 'Seorang kepala balai mengundang tokoh masyarakat adat dan akademisi untuk menyusun prosedur konservasi hutan pendidikan di sekitar desa. Pendekatan ini paling selaras dengan...',
-        options: { A: 'Pancasila sila ketiga dan keempat melalui partisipasi bermakna', B: 'Sentralisme teknokratis yang menafikan kearifan lokal', C: 'Privatisasi kawasan konservasi oleh pihak swasta', D: 'Pengurangan standar perlindungan lingkungan', E: 'Pembatasan akses riset bagi seluruh universitas' },
-        answer: 'A',
-        concept: 'Persatuan dan demokrasi deliberatif menguat ketika kebijakan melibatkan pemangku kepentingan lokal.',
-        wrongReason: 'Opsi B–E bertentangan dengan keberlanjutan dan keadilan sosial.',
-        trap: 'Partisipasi bermakna menjaga legitimasi sekaligus kelestarian.'
-      },
-      {
-        id: 'TWK_17', cat: 'SKD_TWK', no: 17,
-        q: 'Saat mengaudit penggunaan dana operasional laboratorium, ditemukan kwitansi perjalanan dinas yang tanggalnya berbenturan dengan jadwal pelatihan wajib di kota lain. Langkah integritas pertama adalah...',
-        options: { A: 'Melakukan klarifikasi lintas bukti dan melaporkannya ke inspektorat sesuai prosedur', B: 'Membiarkannya karena nominalnya relatif kecil', C: 'Meminta pegawai mengganti kwitansi tanpa berita acara', D: 'Menghapus catatan audit agar tidak menghambat pencairan', E: 'Menyebarkan dugaan tersebut ke grup alumni' },
-        answer: 'A',
-        concept: 'Penanganan indikasi penyimpangan anggaran harus berbasis verifikasi dan jalur pengawasan resmi.',
-        wrongReason: 'Pemutihan kwitansi (C) menutupi pelanggaran.',
-        trap: 'Nominal kecil bukan alasan toleransi fraud.'
-      },
-      {
-        id: 'TWK_18', cat: 'SKD_TWK', no: 18,
-        q: 'Pernyataan pembukaan UUD 1945 yang menegaskan "melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia" menjadi landasan utama bagi ASN untuk...',
-        options: { A: 'Menempatkan keselamatan dan kepentingan publik di atas kepentingan sempit', B: 'Memprioritaskan layanan hanya bagi warga di ibu kota', C: 'Membatasi riset yang berdampak pada daerah tertinggal', D: 'Mengabaikan efisiensi anggaran demi proyek mercusuar', E: 'Menyerahkan perlindungan sosial sepenuhnya kepada relawan' },
-        answer: 'A',
-        concept: 'Tujuan negara dalam Pembukaan UUD 1945 mengikat seluruh aparatur negara secara merata.',
-        wrongReason: 'Opsi B–E bertentangan dengan keadilan wilayah dan mandat konstitusi.',
-        trap: 'Hubungkan teks konstitusi dengan etika pelayanan.'
-      },
-      {
-        id: 'TWK_19', cat: 'SKD_TWK', no: 19,
-        q: 'Dalam penyelenggaraan pameran inovasi pendidikan, panitia menyediakan juru bahasa isyarat dan materi cetak berhuruf besar. Kebijakan ini merupakan perwujudan...',
-        options: { A: 'Keadilan sosial dan penghormatan hak asasi warga negara', B: 'Kompensasi atas kurangnya kualitas substansi pameran', C: 'Strategi pembatasan jumlah pengunjung umum', D: 'Pelepasan tanggung jawab penyediaan fasilitas digital', E: 'Standar khusus yang hanya berlaku bagi tamu VIP' },
-        answer: 'A',
-        concept: 'Aksesibilitas bagi penyandang disabilitas adalah kewajiban konstitusional dan etika publik.',
-        wrongReason: 'Opsi B–E keliru menafsirkan inklusi.',
-        trap: 'Inklusi adalah hak, bukan fasilitas belas kasihan.'
-      },
-      {
-        id: 'TWK_20', cat: 'SKD_TWK', no: 20,
-        q: 'Seorang ASN yang bertugas di wilayah perbatasan menolak tawaran proyek konsultansi swasta yang berpotensi menimbulkan konflik kepentingan dengan tugas pengawasannya. Nilai utama yang terjaga adalah...',
-        options: { A: 'Integritas dan netralitas aparatur sipil negara', B: 'Liberalisasi profesi di luar jam kerja', C: 'Otonomi fiskal unit pelaksana teknis', D: 'Kompetisi pasar bebas antar-pegawai', E: 'Fleksibilitas tarif layanan publik' },
-        answer: 'A',
-        concept: 'Pengelolaan konflik kepentingan menjaga independensi dan kepercayaan publik terhadap negara.',
-        wrongReason: 'Opsi B–E mengabaikan larangan konflik kepentingan.',
-        trap: 'Perhatikan frasa "berpotensi menimbulkan konflik kepentingan".'
-      },
-      {
-        id: 'TWK_21', cat: 'SKD_TWK', no: 21,
-        q: 'Dalam diskusi kebangsaan, seorang mahasiswa mempertanyakan relevansi Pancasila di era kecerdasan buatan. Respons yang paling mencerminkan kematangan wawasan kebangsaan adalah...',
-        options: { A: 'Mengajak mengkaji prinsip etika kemanusiaan, keadilan, dan kedaulatan data dalam tata kelola AI', B: 'Melarang pertanyaan kritis karena dianggap anti-Pancasila', C: 'Menyatakan teknologi sepenuhnya bebas dari nilai moral', D: 'Mengganti dasar negara dengan regulasi teknis sektor', E: 'Menutup forum diskusi sebelum ada kesimpulan' },
-        answer: 'A',
-        concept: 'Pancasila berfungsi sebagai paradigma etik dalam menghadapi disrupsi teknologi.',
-        wrongReason: 'Sensor diskursus (B) melemahkan literasi konstitusional.',
-        trap: 'Kritik metodologis bukan ancaman terhadap ideologi.'
-      },
-      {
-        id: 'TWK_22', cat: 'SKD_TWK', no: 22,
-        q: 'Kementerian menerbitkan pedoman penamaan ruang laboratorium dengan istilah daerah yang memiliki makna filosofis positif sekaligus terjemahan fungsional. Praktik ini selaras dengan...',
-        options: { A: 'Pelestarian keragaman budaya dalam bingkai NKRI dan bahasa negara', B: 'Fragmentasi administrasi akibat penggunaan bahasa daerah', C: 'Penghapusan identitas nasional demi pariwisata', D: 'Pengabaian standar keselamatan ruang', E: 'Diskriminasi terhadap penutur bahasa lain' },
-        answer: 'A',
-        concept: 'Kekayaan bahasa daerah memperkaya identitas nasional selama tetap tertib secara hukum.',
-        wrongReason: 'Opsi B–E mengasumsikan dampak negatif tanpa dasar.',
-        trap: 'Bhinneka Tunggal Ika mencakup keragaman linguistik.'
-      },
-      {
-        id: 'TWK_23', cat: 'SKD_TWK', no: 23,
-        q: 'Ketika terjadi kelangkaan reagen esensial akibat gangguan rantai pasok impor, tim laboratorium berkoordinasi dengan konsorsium riset nasional untuk berbagi stok legal. Tindakan ini mencerminkan...',
-        options: { A: 'Ketahanan nasional dan solidaritas kelembagaan dalam negeri', B: 'Pelanggaran tata kelola BMN karena meminjamkan barang', C: 'Penurunan standar mutu demi membagi bahan', D: 'Monopoli distribusi reagen oleh perguruan tinggi', E: 'Pengabaian prosedur pencatatan keluar-masuk' },
-        answer: 'A',
-        concept: 'Kemandirian dan ketahanan riset diperkuat melalui jejaring berbagi sumber daya yang akuntabel.',
-        wrongReason: 'Berbagi stok legal tetap wajib mengikuti berita acara dan pencatatan.',
-        trap: 'Kolaborasi sah ≠ kelalaian administrasi.'
-      },
-      {
-        id: 'TWK_24', cat: 'SKD_TWK', no: 24,
-        q: 'Seorang pejabat publik mengoreksi ucapannya yang keliru mengenai data statistik nasional secara terbuka dan memperbarui dokumen resminya. Sikap ini menunjukkan...',
-        options: { A: 'Integritas komunikatif dan tanggung jawab atas kebenaran informasi', B: 'Kelemahan otoritas kepemimpinan di hadapan publik', C: 'Pelanggaran etika kehumasan pemerintah', D: 'Pengalihan isu dari substansi kebijakan', E: 'Ketidaksiapan administratif unit data' },
-        answer: 'A',
-        concept: 'Mengakui dan memperbaiki kekeliruan data secara transparan memperkuat kredibilitas negara.',
-        wrongReason: 'Menutupi kesalahan data justru merusak kepercayaan publik.',
-        trap: 'Koreksi terbuka adalah tanda akuntabilitas.'
-      },
-      {
-        id: 'TWK_25', cat: 'SKD_TWK', no: 25,
-        q: 'Dalam penyusunan kurikulum praktikum lintas agama, jadwal sesi laboratorium pada hari ibadah besar diatur secara proporsional dengan kelas pengganti yang setara. Kebijakan ini mencerminkan...',
-        options: { A: 'Jaminan kebebasan beragama dan keadilan akademik dalam UUD 1945', B: 'Penurunan beban belajar mahasiswa secara sepihak', C: 'Privilese eksklusif yang merugikan kelompok lain', D: 'Pengabaian kalender akademik nasional', E: 'Sekularisasi ruang pendidikan tinggi' },
-        answer: 'A',
-        concept: 'Toleransi beragama diwujudkan melalui pengaturan teknis yang adil dan tidak mengurangi mutu.',
-        wrongReason: 'Kelas pengganti yang setara menjaga keadilan bagi semua pihak.',
-        trap: 'Perhatikan kata "dengan kelas pengganti yang setara".'
-      },
-      {
-        id: 'TWK_26', cat: 'SKD_TWK', no: 26,
-        q: 'Sebuah lembaga riset menolak kerja sama pendanaan yang mewajibkan penyerahan hak atas data genomik populasi lokal tanpa persetujuan etis dan kedaulatan data. Keputusan ini menegaskan...',
-        options: { A: 'Kedaulatan negara dan perlindungan hak masyarakat atas sumber daya hayati', B: 'Anti-kolaborasi ilmiah internasional secara permanen', C: 'Ketidakefisienan pengelolaan anggaran riset', D: 'Pengabaian kemajuan bioteknologi global', E: 'Sentralisasi publikasi ilmiah di satu instansi' },
-        answer: 'A',
-        concept: 'Perlindungan data dan sumber daya genetik merupakan bagian dari kedaulatan nasional.',
-        wrongReason: 'Menolak klausul eksploitatif bukan berarti menolak sains global.',
-        trap: 'Etika riset dan kedaulatan data saling terkait.'
-      },
-      {
-        id: 'TWK_27', cat: 'SKD_TWK', no: 27,
-        q: 'Pada saat pemilihan umum, seorang PLP diminta oleh tim sukses tertentu untuk mengizinkan penggunaan aula laboratorium bagi kampanye tertutup. Sikap yang tepat sesuai prinsip kenegaraan adalah...',
-        options: { A: 'Menolak karena fasilitas negara harus netral dan tidak digunakan untuk kampanye', B: 'Mengizinkan asal tidak mengganggu jadwal praktikum sore', C: 'Meminta biaya sewa lebih tinggi agar terkesan komersial', D: 'Menyerahkan keputusan kepada ketua senat mahasiswa', E: 'Menutup laboratorium selama masa kampanye berlangsung' },
-        answer: 'A',
-        concept: 'Netralitas ASN dan sterilitas fasilitas negara dari kegiatan politik praktis wajib dijaga.',
-        wrongReason: 'Tarif sewa atau jam kosong tidak membenarkan pelanggaran netralitas.',
-        trap: 'Fasilitas negara bukan ruang kampanye.'
-      },
-      {
-        id: 'TWK_28', cat: 'SKD_TWK', no: 28,
-        q: 'Dalam laporan evaluasi program beasiswa afirmasi 3T, ditemukan kendala administrasi yang membuat pencairan terlambat. Penulisan rekomendasi yang paling sesuai dengan semangat kebangsaan adalah...',
-        options: { A: 'Memperbaiki alur verifikasi agar pemerataan akses pendidikan di daerah 3T tetap terjamin', B: 'Menghentikan program afirmasi karena dinilai merepotkan', C: 'Memindahkan kuota ke kota besar yang lebih siap', D: 'Menyalahkan penerima beasiswa atas keterlambatan', E: 'Menghapus komponen pendampingan akademik' },
-        answer: 'A',
-        concept: 'Keadilan sosial menuntut perbaikan sistem, bukan penghapusan hak kelompok rentan.',
-        wrongReason: 'Opsi B–E memperlebar ketimpangan antarwilayah.',
-        trap: 'Fokus pada perbaikan tata kelola, bukan eliminasi afirmasi.'
-      },
-      {
-        id: 'TWK_29', cat: 'SKD_TWK', no: 29,
-        q: 'Seorang editor jurnal ilmiah nasional menolak naskah yang menggunakan data hasil pencurian arsip instansi pemerintah meskipun temanya relevan. Tindakan ini menegakkan...',
-        options: { A: 'Integritas hukum dan etika publik dalam ekosistem pengetahuan', B: 'Pembatasan kebebasan berpendapat akademisi', C: 'Dominasi redaksi atas hasil riset lapangan', D: 'Pengurangan sitasi lembaga penelitian', E: 'Formalisme prosedural tanpa substansi' },
-        answer: 'A',
-        concept: 'Keabsahan perolehan data adalah syarat mutlak integritas ilmiah dan kepatuhan hukum.',
-        wrongReason: 'Relevansi topik tidak dapat membenarkan pelanggaran hukum.',
-        trap: 'Hasil yang baik tetap harus diperoleh secara sah.'
-      },
-      {
-        id: 'TWK_30', cat: 'SKD_TWK', no: 30,
-        q: 'Dalam penyusunan peta jalan transformasi digital kementerian, tim memastikan seluruh sistem menggunakan standar interoperabilitas terbuka agar daerah kecil tidak tertinggal. Hal ini memperkuat...',
-        options: { A: 'Persatuan dalam pelayanan publik dan keadilan digital nasional', B: 'Ketergantungan pada satu ekosistem vendor tunggal', C: 'Fragmentasi basis data antarprovinsi', D: 'Penundaan layanan di wilayah maju', E: 'Pengurangan keamanan siber tingkat pusat' },
-        answer: 'A',
-        concept: 'Interoperabilitas mendorong pemerataan kapasitas pemerintahan digital di seluruh NKRI.',
-        wrongReason: 'Vendor lock-in (B) justru menghambat kemandirian dan pemerataan.',
-        trap: 'Ingat kaitan standar terbuka dengan pemerataan.'
-      },
-      {
-        id: 'TWK_31', cat: 'SKD_TWK', no: 31,
-        q: 'Ketika terjadi perbedaan tafsir teknis antara peraturan menteri dan peraturan daerah terkait pengelolaan limbah medis, mekanisme penyelesaian yang tepat adalah...',
-        options: { A: 'Harmonisasi regulasi sesuai hierarki peraturan perundang-undangan dan konsultasi resmi', B: 'Mengabaikan peraturan menteri di tingkat daerah', C: 'Menghentikan seluruh layanan kesehatan tanpa koordinasi', D: 'Menerapkan sanksi pidana langsung oleh kepala dinas', E: 'Menunggu sengketa mencuat di media massa' },
-        answer: 'A',
-        concept: 'Sinkronisasi norma mengikuti asas hierarki hukum dan tata kelola pemerintahan yang tertib.',
-        wrongReason: 'Opsi B–E bertentangan dengan kepastian hukum.',
-        trap: 'Harmonisasi lebih tepat daripada konfrontasi.'
-      },
-      {
-        id: 'TWK_32', cat: 'SKD_TWK', no: 32,
-        q: 'Seorang PLP mendapati label peringatan bahaya pada botol reagen rusak dan pudar. Ia segera mencetak ulang label dalam bahasa Indonesia yang jelas sesuai klasifikasi GHS. Perilaku ini memadukan...',
-        options: { A: 'Kesadaran bela negara, tertib bahasa negara, dan perlindungan keselamatan publik', B: 'Inisiatif estetika ruang penyimpanan semata', C: 'Penggantian sistem inventaris nasional', D: 'Pengurangan kewajiban pelatihan K3', E: 'Pelepasan tanggung jawab pemasok' },
-        answer: 'A',
-        concept: 'Pelabelan yang jelas dan komunikatif mencegah kecelakaan serta menjaga ketertiban kerja.',
-        wrongReason: 'Opsi B–E mereduksi makna keselamatan dan bahasa resmi.',
-        trap: 'Kejelasan informasi adalah bagian dari perlindungan warga.'
-      },
-      {
-        id: 'TWK_33', cat: 'SKD_TWK', no: 33,
-        q: 'Dalam rapat anggaran, muncul usulan pemangkasan dana pemeliharaan perpustakaan dan laboratorium desa secara merata tanpa kajian dampak. Sikap konstitusional yang tepat adalah...',
-        options: { A: 'Menyampaikan kajian dampak terhadap hak belajar warga sebelum keputusan final', B: 'Menyetujui pemangkasan asal tidak menyentuh gaji pegawai', C: 'Menolak seluruh efisiensi anggaran kementerian', D: 'Mengalihkan dana ke kegiatan seremonial tahunan', E: 'Menyembunyikan data pemakaian fasilitas' },
-        answer: 'A',
-        concept: 'Efisiensi anggaran harus proporsional dan tetap melindungi fungsi dasar pendidikan.',
-        wrongReason: 'Efisiensi buta dapat merugikan pelayanan publik jangka panjang.',
-        trap: 'Gunakan argumen berbasis dampak layanan.'
-      },
-      {
-        id: 'TWK_34', cat: 'SKD_TWK', no: 34,
-        q: 'Seorang mahasiswa asing menanyakan tata cara penggunaan fasilitas riset kampus. Pegawai menjawab dengan santun menggunakan bahasa Indonesia sederhana yang disertai penjelasan pendukung seperlunya. Praktik ini menunjukkan...',
-        options: { A: 'Martabat bahasa negara yang tetap ramah dan komunikatif dalam pergaulan global', B: 'Penolakan terhadap internasionalisasi pendidikan', C: 'Pelanggaran etika keramahan diplomatik', D: 'Kewajiban menutup akses informasi akademik', E: 'Penyeragaman kurikulum luar negeri' },
-        answer: 'A',
-        concept: 'Bahasa negara dapat berperan efektif dalam diplomasi publik dan layanan akademik.',
-        wrongReason: 'Opsi B–E keliru menafsirkan komunikasi lintas budaya.',
-        trap: 'Tegas pada identitas, luwes pada komunikasi.'
-      },
-      {
-        id: 'TWK_35', cat: 'SKD_TWK', no: 35,
-        q: 'Dalam pengawasan hibah penelitian, ditemukan penerima yang melaporkan kegiatan fiktif. Langkah yang mencerminkan penegakan integritas kelembagaan adalah...',
-        options: { A: 'Memproses sesuai ketentuan audit, pemulihan kerugian negara, dan sanksi administratif', B: 'Menyelesaikan secara kekeluargaan tanpa pencatatan', C: 'Menghapus nama penerima dari daftar hitam demi nama baik', D: 'Menunda pemeriksaan sampai masa jabatan berakhir', E: 'Membebankan kerugian kepada bendahara tanpa klarifikasi' },
-        answer: 'A',
-        concept: 'Akuntabilitas keuangan negara menuntut pemulihan aset dan sanksi yang objektif.',
-        wrongReason: 'Pemutihan diam-diam (B/C) melemahkan efek jera.',
-        trap: 'Integritas menuntut konsistensi penegakan aturan.'
-      },
-      {
-        id: 'TWK_36', cat: 'SKD_TWK', no: 36,
-        q: 'Prinsip Bhinneka Tunggal Ika dalam pengelolaan sumber daya manusia aparatur negara paling tepat diwujudkan melalui...',
-        options: { A: 'Sistem merit yang terbuka, adil, dan bebas diskriminasi latar belakang', B: 'Kuota jabatan berdasarkan kedekatan informal', C: 'Penempatan pegawai hanya di daerah asalnya', D: 'Penyeragaman gaya hidup seluruh aparatur', E: 'Pembatasan promosi bagi kelompok minoritas' },
-        answer: 'A',
-        concept: 'Sistem merit menjamin keadilan kesempatan sekaligus memperkuat kohesi nasional.',
-        wrongReason: 'Opsi B–E bertentangan dengan prinsip keadilan dan profesionalisme.',
-        trap: 'Keadilan prosedural memperkuat persatuan.'
-      },
-      {
-        id: 'TWK_37', cat: 'SKD_TWK', no: 37,
-        q: 'Ketika sebuah kementerian menyusun pedoman etika penggunaan media sosial bagi ASN, tujuan utamanya adalah...',
-        options: { A: 'Menjaga netralitas, kerahasiaan data negara, dan martabat pelayanan publik', B: 'Membungkam seluruh ekspresi ilmiah pegawai', C: 'Mengalihkan akun pribadi menjadi akun iklan', D: 'Menghapus akuntabilitas pejabat di ruang publik', E: 'Membedakan aturan antara ASN pusat dan daerah' },
-        answer: 'A',
-        concept: 'Etika digital ASN menyeimbangkan hak berekspresi dengan tanggung jawab jabatan.',
-        wrongReason: 'Pedoman etik bukan alat represi sewenang-wenang.',
-        trap: 'Fokus pada netralitas dan perlindungan informasi.'
-      },
-      {
-        id: 'TWK_38', cat: 'SKD_TWK', no: 38,
-        q: 'Dalam situasi darurat kesehatan masyarakat, laboratorium universitas diminta bergabung dalam jejaring pengujian diagnostik nasional. Sikap yang paling selaras dengan bela negara adalah...',
-        options: { A: 'Bergabung sesuai standar biosafety dan protokol resmi pemerintah', B: 'Menolak karena bukan tugas rutin semesteran', C: 'Membuka hasil uji ke publik sebelum tervalidasi', D: 'Menetapkan tarif darurat yang tidak wajar', E: 'Menggunakan APD di bawah standar demi menghemat stok' },
-        answer: 'A',
-        concept: 'Kontribusi krisis harus memenuhi standar keselamatan hayati dan koordinasi resmi.',
-        wrongReason: 'Menurunkan standar (E) membahayakan petugas dan masyarakat.',
-        trap: 'Kecepatan respons tidak boleh mengorbankan biosafety.'
-      },
-      {
-        id: 'TWK_39', cat: 'SKD_TWK', no: 39,
-        q: 'Seorang penyusun peraturan daerah mengutip ayat konstitusi secara terpotong untuk membenarkan pungutan yang tidak memiliki dasar undang-undang. Kritik paling tepat adalah...',
-        options: { A: 'Bertentangan dengan supremasi konstitusi dan asas legalitas perpajakan/pungutan', B: 'Sah selama mendapat persetujuan lisan tokoh setempat', C: 'Dapat diterima bila digunakan untuk kas darurat', D: 'Merupakan bentuk kreativitas fiskal daerah', E: 'Tidak perlu diuji karena bersifat lokal' },
-        answer: 'A',
-        concept: 'Pungutan dan pembatasan hak wajib berlandaskan hukum yang sah sesuai UUD 1945.',
-        wrongReason: 'Kutipan selektif tidak dapat menggantikan dasar undang-undang.',
-        trap: 'Asas legalitas adalah pagar utama negara hukum.'
-      },
-      {
-        id: 'TWK_40', cat: 'SKD_TWK', no: 40,
-        q: 'Dalam penyusunan modul pelatihan vokasi nasional, istilah teknis diterjemahkan secara konsisten di seluruh bab agar peserta didik dari berbagai latar belakang mudah memahami. Nilai yang menonjol adalah...',
-        options: { A: 'Ketertiban bahasa negara yang mendukung pemerataan kualitas pendidikan', B: 'Pengurangan kedalaman materi ilmiah', C: 'Penghapusan rujukan standar internasional', D: 'Eksklusivitas istilah bagi kelompok tertentu', E: 'Formalisme penulisan tanpa fungsi edukatif' },
-        answer: 'A',
-        concept: 'Konsistensi bahasa baku memperluas akses pemahaman dan keadilan belajar.',
-        wrongReason: 'Bahasa yang jelas justru memperkuat penguasaan konsep.',
-        trap: 'Kejelasan bahasa = aksesibilitas pengetahuan.'
-      },
-      {
-        id: 'TWK_41', cat: 'SKD_TWK', no: 41,
-        q: 'Seorang kepala unit menerima bingkisan bernilai signifikan dari rekanan setelah proses tender selesai. Tindakan yang paling tepat sesuai integritas ASN adalah...',
-        options: { A: 'Melaporkan dan menyerahkan penerimaan tersebut kepada unit pengendalian gratifikasi sesuai tenggat', B: 'Menyimpannya di rumah karena tender sudah berakhir', C: 'Membagikannya kepada seluruh staf agar tidak dianggap pribadi', D: 'Menukarnya dengan barang lain yang lebih kecil', E: 'Membiarkannya tanpa pencatatan' },
-        answer: 'A',
-        concept: 'Gratifikasi terkait jabatan wajib dilaporkan melalui mekanisme resmi, bukan dibagi atau disembunyikan.',
-        wrongReason: 'Membagi rata (C) tidak menghapus unsur gratifikasi.',
-        trap: 'Waktu setelah tender tidak menghapus potensi konflik kepentingan.'
-      },
-      {
-        id: 'TWK_42', cat: 'SKD_TWK', no: 42,
-        q: 'Dalam program pertukaran mahasiswa antarpulau, peserta diajak mempelajari sejarah lokal daerah tujuan secara setara. Dampak strategisnya bagi NKRI adalah...',
-        options: { A: 'Memperkuat kohesi kebangsaan melalui pemahaman lintas wilayah yang empatik', B: 'Menimbulkan sentimen kedaerahan yang eksklusif', C: 'Menggantikan kurikulum inti nasional', D: 'Mengurangi mobilitas akademik global', E: 'Memusatkan anggaran di satu pulau' },
-        answer: 'A',
-        concept: 'Interaksi langsung lintas daerah menumbuhkan saling percaya dan persatuan.',
-        wrongReason: 'Opsi B–E tidak sejalan dengan tujuan integrasi sosial.',
-        trap: 'Empati lintas daerah memperkokoh persatuan.'
-      },
-      {
-        id: 'TWK_43', cat: 'SKD_TWK', no: 43,
-        q: 'Ketika rancangan kebijakan publik menuai kritik tajam dari kelompok masyarakat, sikap aparatur negara yang paling sesuai dengan demokrasi Pancasila adalah...',
-        options: { A: 'Membuka ruang klarifikasi berbasis data, mengkaji substansi kritik, dan memperbaiki bagian yang relevan', B: 'Menutup kanal pengaduan resmi agar situasi mereda', C: 'Menyerang kredibilitas pengkritik melalui akun anonim', D: 'Mempercepat pengesahan sebelum kritik meluas', E: 'Mengabaikan seluruh masukan karena sudah melalui rapat internal' },
-        answer: 'A',
-        concept: 'Demokrasi deliberatif menuntut respons rasional, terbuka, dan berbasis bukti.',
-        wrongReason: 'Anti-kritik (B/C/D) melemahkan legitimasi negara.',
-        trap: 'Kritik publik adalah bahan evaluasi, bukan ancaman.'
-      },
-      {
-        id: 'TWK_44', cat: 'SKD_TWK', no: 44,
-        q: 'Seorang auditor internal menemukan bahwa SOP keselamatan kerja di sebuah unit belum diperbarui selama lima tahun meski peralatan sudah berganti. Rekomendasi yang paling tepat adalah...',
-        options: { A: 'Pembaruan SOP berbasis risiko aktual, sosialisasi terukur, dan verifikasi kepatuhan', B: 'Penghapusan kewajiban audit keselamatan', C: 'Penggunaan SOP lama dengan catatan lisan', D: 'Penghentian seluruh kegiatan riset secara permanen', E: 'Pemindahan tanggung jawab kepada mahasiswa' },
-        answer: 'A',
-        concept: 'Tata kelola yang baik menuntut kesesuaian dokumen mutu dengan kondisi operasional terkini.',
-        wrongReason: 'Catatan lisan (C) tidak menjamin keselamatan maupun ketertelusuran.',
-        trap: 'SOP harus hidup dan relevan dengan risiko nyata.'
-      },
-      {
-        id: 'TWK_45', cat: 'SKD_TWK', no: 45,
-        q: 'Dalam penyelenggaraan forum ilmiah internasional di Indonesia, sambutan pembuka menggunakan bahasa Indonesia yang baik dan benar lalu diikuti materi teknis. Praktik ini mencerminkan...',
-        options: { A: 'Kebanggaan dan kedudukan bahasa negara dalam forum global', B: 'Ketidakmampuan berkomunikasi secara internasional', C: 'Pelanggaran protokol akademik global', D: 'Penurunan kualitas publikasi ilmiah', E: 'Isolasi kelembagaan dari jejaring riset' },
-        answer: 'A',
-        concept: 'Penggunaan bahasa negara di forum resmi menegaskan kedaulatan budaya.',
-        wrongReason: 'Opsi B–E mencerminkan minder kultural yang tidak berdasar.',
-        trap: 'Bahasa negara tetap relevan di panggung global.'
-      },
-      {
-        id: 'TWK_46', cat: 'SKD_TWK', no: 46,
-        q: 'Sila kelima Pancasila menuntut perwujudan keadilan sosial bagi seluruh rakyat Indonesia. Dalam konteks anggaran riset dan laboratorium, hal ini paling tepat diterjemahkan sebagai...',
-        options: { A: 'Keseimbangan antara pusat keunggulan dan penguatan kapasitas daerah', B: 'Pembagian hibah secara acak tanpa penilaian mutu', C: 'Pemusatan seluruh dana pada satu lembaga besar', D: 'Penghapusan akuntabilitas proposal riset', E: 'Pengutamaan proyek komersial jangka pendek' },
-        answer: 'A',
-        concept: 'Keadilan sosial memadukan keunggulan ilmiah dengan pemerataan kapasitas.',
-        wrongReason: 'Acak tanpa mutu (B) merusak efisiensi; monopoli (C) memperlebar jurang.',
-        trap: 'Keadilan ≠ pukul rata tanpa kriteria.'
-      },
-      {
-        id: 'TWK_47', cat: 'SKD_TWK', no: 47,
-        q: 'Seorang pegawai mengetahui adanya manipulasi absensi kehadiran rapat koordinasi daring. Jika ia memilih melaporkan melalui sistem pengaduan internal yang aman, tindakan ini mencerminkan...',
-        options: { A: 'Integritas dan keberanian moral menjaga akuntabilitas birokrasi', B: 'Pelanggaran etika kesetiakawanan rekan kerja', C: 'Upaya mencari sensasi di lingkungan kantor', D: 'Pengabaian terhadap batas wewenang teknis', E: 'Ketidakpatuhan pada budaya kompromi' },
-        answer: 'A',
-        concept: 'Whistleblowing yang prosedural melindungi integritas institusi dari budaya permisif.',
-        wrongReason: 'Solidaritas semu untuk menutupi kecurangan bertentangan dengan sumpah jabatan.',
-        trap: 'Integritas sering diuji pada hal-hal "kecil" seperti absensi.'
-      },
-      {
-        id: 'TWK_48', cat: 'SKD_TWK', no: 48,
-        q: 'Dalam menyusun rencana kontingensi bencana di kawasan kampus, pelibatan BPBD, puskesmas, dan relawan warga sekitar paling mencerminkan...',
-        options: { A: 'Ketahanan nasional berbasis kolaborasi semesta dan perlindungan warga', B: 'Delegasi penuh tanggung jawab negara kepada swasta', C: 'Kewenangan eksklusif rektorat atas keamanan wilayah', D: 'Pengurangan peran standar tanggap darurat', E: 'Formalisme dokumen tanpa latihan' },
-        answer: 'A',
-        concept: 'Penanggulangan bencana menuntut sinergi lintas sektor demi keselamatan publik.',
-        wrongReason: 'Opsi B–E melemahkan kesiapsiagaan kolektif.',
-        trap: 'Kolaborasi lintas lembaga memperkuat ketahanan.'
-      },
-      {
-        id: 'TWK_49', cat: 'SKD_TWK', no: 49,
-        q: 'Ketika sebuah peraturan pelaksana menimbulkan multitafsir yang merugikan pencari layanan, sikap aparatur yang paling sesuai dengan negara hukum adalah...',
-        options: { A: 'Mengajukan permohonan klarifikasi resmi dan menerapkan interpretasi yang paling melindungi kepastian hukum', B: 'Menafsirkan aturan sesuka hati untuk menolak pemohon', C: 'Menyembunyikan pasal yang multitafsir dari publik', D: 'Meminta pungutan tambahan untuk percepatan', E: 'Menghentikan seluruh pelayanan sampai ada revisi' },
-        answer: 'A',
-        concept: 'Kepastian hukum dan pelayanan publik menuntut kejelasan norma serta perlindungan warga.',
-        wrongReason: 'Arbitrer (B) dan pungutan (D) adalah maladministrasi.',
-        trap: 'Multitafsir harus diklarifikasi, bukan dimonetisasi.'
-      },
-      {
-        id: 'TWK_50', cat: 'SKD_TWK', no: 50,
-        q: 'Refleksi akhir seorang PLP Ahli Pertama setelah satu tahun mengabdi adalah memastikan setiap data uji valid, setiap APD layak, dan setiap layanan terbuka bagi semua. Sintesis nilai tersebut adalah...',
-        options: { A: 'Kesatuan antara integritas profesi, bela negara, dan pengabdian konstitusional', B: 'Kepatuhan administratif semata tanpa orientasi dampak', C: 'Prioritas citra kelembagaan di atas keselamatan', D: 'Pemisahan etika laboratorium dari nilai kebangsaan', E: 'Standar minimal untuk menghindari teguran' },
-        answer: 'A',
-        concept: 'Jabatan fungsional ASN merupakan instrumen nyata mewujudkan nilai kebangsaan dalam kerja harian.',
-        wrongReason: 'Opsi B–E menyempitkan makna pengabdian aparatur negara.',
-        trap: 'Hubungkan kompetensi teknis dengan tanggung jawab kebangsaan.'
-      },
-
-      // ==================== SKD_TIU (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'TIU_1', cat: 'SKD_TIU', no: 1,
-        q: 'Dalam jadwal kalibrasi 5 alat (P, Q, R, S, T), P harus lebih dulu dari Q, R tidak boleh bersebelahan dengan S, dan T berada di urutan ketiga. Jika Q di urutan kelima, urutan yang mungkin adalah...',
-        options: { A: 'P, R, T, S, Q', B: 'R, P, T, Q, S', C: 'S, P, T, R, Q', D: 'P, S, T, R, Q', E: 'T, P, R, S, Q' },
-        answer: 'D',
-        concept: 'Cek semua syarat: T di posisi 3, Q di posisi 5, P sebelum Q, dan R tidak bersebelahan dengan S.',
-        wrongReason: 'A & E salah posisi T; B salah posisi Q; C membuat R dan S bersebelahan (posisi 4–5).',
-        trap: 'Eliminasi cepat dari syarat posisi tetap terlebih dahulu.'
-      },
-      {
-        id: 'TIU_2', cat: 'SKD_TIU', no: 2,
-        q: 'Larutan stok 200 mL diencerkan menjadi 500 mL. Jika setiap sesi praktikum membutuhkan 25 mL larutan encer, berapa maksimal sesi yang dapat dilayani?',
-        options: { A: '8 sesi', B: '12 sesi', C: '16 sesi', D: '20 sesi', E: '25 sesi' },
-        answer: 'D',
-        concept: 'Volume akhir larutan encer adalah 500 mL. 500 mL / 25 mL = 20 sesi.',
-        wrongReason: '8 sesi berasal dari 200/25 (belum dihitung volume akhir pengenceran).',
-        trap: 'Pastikan menggunakan volume akhir, bukan volume stok awal.'
-      },
-
-      // ==================== SKD_TKP (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'TKP_1', cat: 'SKD_TKP', no: 1,
-        q: 'Mahasiswa mengeluhkan antrean panjang peminjaman alat menjelang UTS karena formulir masih manual. Tindakan terbaik Anda adalah...',
-        options: { A: 'Meminta mahasiswa datang lebih pagi tanpa mengubah alur', B: 'Membuat antrean digital sederhana dan menginformasikan slot waktu', C: 'Membatasi peminjaman per kelas secara sepihak', D: 'Mengalihkan keluhan ke bagian administrasi fakultas', E: 'Menutup layanan peminjaman sampai UTS selesai' },
-        answer: 'B',
-        concept: 'Pelayanan publik menuntut inovasi praktis, kejelasan informasi, dan kemudahan akses pengguna.',
-        wrongReason: 'Melempar tanggung jawab (D) atau menutup layanan (E) menurunkan kualitas pelayanan.',
-        trap: 'Pilih solusi konstruktif yang bisa langsung dijalankan.'
-      },
-
-      // ==================== SKB_1 (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'SKB1_1', cat: 'SKB_1', no: 1,
-        q: 'Dalam menyusun Rencana Kebutuhan Bahan (RKB) semester depan, langkah pertama paling tepat sebelum menetapkan daftar pengadaan adalah...',
-        options: { A: 'Menghitung stok akhir, tanggal kedaluwarsa, dan kondisi fisik bahan di gudang', B: 'Menyamakan anggaran tahun lalu ditambah inflasi 15%', C: 'Memesan kemasan terbesar agar harga satuan murah', D: 'Menghapus semua bahan yang tidak terpakai satu semester', E: 'Menyerahkan daftar langsung ke vendor untuk dibuatkan katalog' },
-        answer: 'A',
-        concept: 'RKB berbasis kebutuhan riil wajib diawali rekonsiliasi stok (stock opname) dan kelayakan pakai.',
-        wrongReason: 'Membeli kemasan besar (C) berisiko memicu limbah kedaluwarsa.',
-        trap: 'Jangan mengabaikan sisa stok yang masih layak.'
-      },
-
-      // ==================== SKB_2 (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'SKB2_1', cat: 'SKB_2', no: 1,
-        q: 'Neraca analitik menunjukkan angka terus berubah meski pintu kaca tertutup dan tanpa beban. Pemeriksaan awal yang paling logis adalah...',
-        options: { A: 'Mengganti load cell secara mandiri', B: 'Memeriksa kerataan waterpass, getaran meja, aliran AC, dan listrik statis', C: 'Menekan tombol kalibrasi internal berulang kali', D: 'Menambahkan beban kalibrasi di sudut pan', E: 'Menonaktifkan digit desimal terakhir' },
-        answer: 'B',
-        concept: 'Faktor lingkungan (getaran, draft udara, elektrostatis, leveling) adalah penyebab paling umum drift timbangan.',
-        wrongReason: 'Membongkar load cell (A) berisiko merusak garansi dan akurasi.',
-        trap: 'Cek lingkungan sebelum menyimpulkan kerusakan internal.'
-      },
-
-      // ==================== SKB_3 (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'SKB3_1', cat: 'SKB_3', no: 1,
-        q: 'Saat percikan reagen kimia mengenai mata praktikan, bagian SDS/MSDS yang pertama kali dirujuk untuk penanganan darurat adalah...',
-        options: { A: 'Sifat fisika dan kimia', B: 'Tindakan pertolongan pertama (First-aid measures)', C: 'Stabilitas dan reaktivitas', D: 'Pertimbangan pembuangan limbah', E: 'Informasi transportasi' },
-        answer: 'B',
-        concept: 'Bagian 4 SDS memuat langkah pertolongan pertama; lakukan irigasi mata segera dengan eyewash.',
-        wrongReason: 'Bagian pembuangan atau transportasi tidak relevan saat menolong korban.',
-        trap: 'Keselamatan korban selalu mendahului urusan administratif.'
-      },
-
-      // ==================== SKB_4 (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'SKB4_1', cat: 'SKB_4', no: 1,
-        q: 'Dari 20 unit instrumen, 4 unit mengalami kerusakan ringan sehingga tidak dapat dipakai. Berapa readiness rate kategori tersebut?',
-        options: { A: '20%', B: '75%', C: '80%', D: '84%', E: '90%' },
-        answer: 'C',
-        concept: 'Unit siap pakai = 20 - 4 = 16. Readiness rate = (16 / 20) × 100% = 80%.',
-        wrongReason: '20% adalah tingkat ketidaktersediaan (downtime rate).',
-        trap: 'Hitung proporsi alat siap pakai, bukan yang rusak.'
-      },
-
-      // ==================== SKB_5 (Sampel Awal — Tahap Pengisian) ====================
-      {
-        id: 'SKB5_1', cat: 'SKB_5', no: 1,
-        q: 'Untuk menerapkan prinsip green chemistry pada praktikum titrasi rutin, langkah paling tepat yang diusulkan PLP adalah...',
-        options: { A: 'Menurunkan skala volume/konsentrasi (microscale) setelah validasi bersama dosen', B: 'Membuang sisa titran ke wastafel tanpa netralisasi', C: 'Mengganti semua glassware dengan plastik sekali pakai', D: 'Menghilangkan uji blanko untuk menghemat pelarut', E: 'Menambah replikasi menjadi 10 kali per mahasiswa' },
-        answer: 'A',
-        concept: 'Skala mikro menekan timbulan limbah dan biaya dengan tetap menjaga validitas analitis.',
-        wrongReason: 'Menghilangkan blanko (D) mengorbankan akurasi data.',
-        trap: 'Efisiensi lingkungan harus tetap tervalidasi secara ilmiah.'
-      }
-    ];
-
-    const CAT_PACKAGES = {
-      FULL_50: { id: 'FULL_50', name: 'Simulasi Lengkap (50 Soal)', durationSec: 45 * 60, filter: () => true },
-      SKD_30: { id: 'SKD_30', name: 'Simulasi SKD (30 Soal)', durationSec: 30 * 60, filter: q => q.cat.startsWith('SKD_') },
-      SKB_20: { id: 'SKB_20', name: 'Simulasi SKB PLP (20 Soal)', durationSec: 20 * 60, filter: q => q.cat.startsWith('SKB_') }
+    const QUESTION_BANK = {
+      SKD_TWK: Array.from({ length: 50 }, (_, i) => {
+        const no = i + 1;
+        return {
+          id: `TWK-${no}`,
+          q: `Soal TWK #${no}: Dalam konteks pelayanan publik di instansi pendidikan, bagaimana implementasi nilai nasionalisme yang paling tepat saat menghadapi perbedaan latar belakang mahasiswa?`,
+          options: [
+            "Mengutamakan kepentingan kelompok asal agar solidaritas terjaga",
+            "Memberikan layanan setara berdasarkan aturan tanpa diskriminasi",
+            "Menunda layanan hingga ada arahan khusus pimpinan",
+            "Membatasi komunikasi hanya pada satu bahasa daerah"
+          ],
+          answer: 1,
+          explain: "Nasionalisme aparatur diwujudkan melalui perlakuan setara, keadilan prosedural, dan kepatuhan pada prinsip kebinekaan."
+        };
+      }),
+      SKD_TIU: [], SKD_TKP: [], SKB_1: [], SKB_2: [], SKB_3: [], SKB_4: [], SKB_5: []
     };
 
-    const STORAGE_KEY = 'cpns_plp_50_cat_v3';
+    const state = loadState();
 
     function defaultState() {
       return {
-        mode: 'practice',
-        activeCategory: 'SKD_TWK',
-        batchFilter: 'all',
-        statusFilter: 'all',
-        practiceAnswers: {},
-        practiceRevealed: {},
-        catHistory: []
+        mode: "latihan",
+        activeCat: "SKD_TWK",
+        batch: "all",
+        answers: {},
+        openExplain: {},
+        cat: { running: false, items: [], idx: 0, chosen: {}, doubt: {}, secondsLeft: 0, history: [] }
       };
     }
 
@@ -1027,787 +277,260 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
-      } catch {
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (_) {
         return defaultState();
       }
     }
 
-    let state = loadState();
-
-    let catSession = {
-      stage: 'lobby',
-      pkg: null,
-      questions: [],
-      currentIndex: 0,
-      answers: {},
-      doubts: {},
-      remainingSec: 0,
-      startSec: 0,
-      timerId: null,
-      lastResult: null,
-      reviewRevealed: {}
-    };
-
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          mode: state.mode,
-          activeCategory: state.activeCategory,
-          batchFilter: state.batchFilter,
-          statusFilter: state.statusFilter,
-          practiceAnswers: state.practiceAnswers,
-          practiceRevealed: state.practiceRevealed,
-          catHistory: state.catHistory
-        }));
-      } catch {
-        // Abaikan error penyimpanan browser
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
-    function copyTextFallback(text, label) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(`${label} disalin: ${text}`);
-      } catch {
-        showToast('Gagal menyalin trigger');
-      }
+    function showError(msg) {
+      const box = document.getElementById("errorBox");
+      box.textContent = "Terjadi kesalahan render:\n" + msg;
+      box.classList.remove("hidden");
     }
 
-    let state = loadState();
-
-    // State runtime sesi CAT aktif (tidak perlu disimpan saat reload tengah ujian kecuali hasil akhir)
-    let catSession = {
-      stage: 'lobby', // 'lobby' | 'running' | 'result'
-      pkg: null,
-      questions: [],
-      currentIndex: 0,
-      answers: {},
-      doubts: {},
-      remainingSec: 0,
-      startSec: 0,
-      timerId: null,
-      lastResult: null,
-      reviewRevealed: {}
-    };
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          mode: state.mode,
-          activeCategory: state.activeCategory,
-          statusFilter: state.statusFilter,
-          practiceAnswers: state.practiceAnswers,
-          practiceRevealed: state.practiceRevealed,
-          catHistory: state.catHistory
-        }));
-      } catch {
-        // Abaikan error penyimpanan browser
-      }
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      const text = document.getElementById('toastText');
-      text.textContent = msg;
-      box.classList.remove('opacity-0', 'translate-y-2');
-      box.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
-        box.classList.remove('opacity-100', 'translate-y-0');
-        box.classList.add('opacity-0', 'translate-y-2');
-      }, 2200);
-    }
-
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function getCategoryQuestions(catId) {
-      return QUESTION_BANK.filter(q => q.cat === catId);
-    }
-
-    function computeCategoryStats(catId) {
-      const list = getCategoryQuestions(catId);
-      let answered = 0, correct = 0, wrong = 0;
-      list.forEach(q => {
-        const a = state.practiceAnswers[q.id];
-        if (a) {
-          answered++;
-          if (a === q.answer) correct++;
-          else wrong++;
-        }
-      });
-      return { total: list.length, answered, correct, wrong };
-    }
-
-    // ================= RENDER MODE & HEADER =================
-    function renderModeSwitch() {
-      const pBtn = document.getElementById('modePracticeBtn');
-      const cBtn = document.getElementById('modeCatBtn');
-      const pView = document.getElementById('practiceView');
-      const cView = document.getElementById('catView');
-
-      if (state.mode === 'practice') {
-        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-blue-700 shadow-sm';
-        cBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-        pView.classList.remove('hidden');
-        cView.classList.add('hidden');
-      } else {
-        cBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-indigo-700 shadow-sm';
-        pBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
-        pView.classList.add('hidden');
-        cView.classList.remove('hidden');
-      }
-    }
-
-    // ================= RENDER MODE LATIHAN =================
     function renderSidebar() {
-      const skdNav = document.getElementById('skdNav');
-      const skbNav = document.getElementById('skbNav');
-      skdNav.innerHTML = '';
-      skbNav.innerHTML = '';
+      const skdEl = document.getElementById("skdNav");
+      const skbEl = document.getElementById("skbNav");
+      skdEl.innerHTML = "";
+      skbEl.innerHTML = "";
 
-      let totalCorrect = 0;
-      CATEGORIES.forEach(cat => {
-        const st = computeCategoryStats(cat.id);
-        totalCorrect += st.correct;
-        const active = state.activeCategory === cat.id;
-        const isReady = st.total >= cat.target;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `w-full text-left px-3 py-2 rounded-xl border transition flex items-center justify-between gap-2 ${
-          active ? 'bg-blue-50 border-blue-200 text-blue-900 font-semibold' : 'bg-white border-transparent text-slate-700 hover:bg-slate-50'
-        }`;
-        btn.innerHTML = `
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs font-bold ${active ? 'text-blue-700' : 'text-slate-500'}">${cat.id}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${
-                isReady ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-              }">${isReady ? '50/50' : 'Tahap Pengisian'}</span>
-            </div>
-            <div class="text-xs truncate mt-0.5">${cat.title}</div>
-          </div>
-          <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${st.total}/${cat.target}</span>
-        `;
-        btn.addEventListener('click', () => {
-          state.activeCategory = cat.id;
-          state.batchFilter = 'all';
-          state.statusFilter = 'all';
-          saveState();
-          closeMobileSidebar();
-          renderPractice();
-        });
-
-        if (cat.group === 'SKD') skdNav.appendChild(btn);
-        else skbNav.appendChild(btn);
+      CATEGORIES.forEach((cat) => {
+        const bank = QUESTION_BANK[cat.id] || [];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (state.activeCat === cat.id ? " active" : "");
+        btn.innerHTML = `<span>${cat.id}</span><span>${bank.length}/${cat.target}</span>`;
+        btn.onclick = () => { state.activeCat = cat.id; state.batch = "all"; saveState(); renderAll(); };
+        (cat.group === "SKD" ? skdEl : skbEl).appendChild(btn);
       });
 
-      document.getElementById('totalScoreText').textContent = `${totalCorrect} / ${QUESTION_BANK.length}`;
-      const pct = QUESTION_BANK.length ? Math.round((totalCorrect / QUESTION_BANK.length) * 100) : 0;
-      document.getElementById('totalProgressBar').style.width = `${pct}%`;
+      const allBank = Object.values(QUESTION_BANK).flat();
+      const rightAll = allBank.filter((q) => state.answers[q.id] === q.answer).length;
+      document.getElementById("sidebarScore").textContent = `${rightAll} / ${allBank.length}`;
     }
 
-    function renderPracticeHeader() {
-      const cat = CATEGORIES.find(c => c.id === state.activeCategory) || CATEGORIES[0];
-      const st = computeCategoryStats(cat.id);
-      const isReady = st.total >= cat.target;
+    function renderLatihan() {
+      const cat = CATEGORIES.find((c) => c.id === state.activeCat) || CATEGORIES[0];
+      const bank = QUESTION_BANK[cat.id] || [];
 
-      document.getElementById('catBadge').textContent = cat.id;
-      document.getElementById('catCountBadge').textContent = `${st.total} / ${cat.target} Soal`;
-      const statusBadge = document.getElementById('catStatusBadge');
-      statusBadge.textContent = isReady ? '50/50 Siap' : 'Tahap Pengisian';
-      statusBadge.className = `px-2.5 py-1 rounded-lg text-xs font-bold border ${
-        isReady ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
-      }`;
+      document.getElementById("catCode").textContent = cat.id;
+      document.getElementById("catCount").textContent = `${bank.length} / ${cat.target} Soal`;
+      document.getElementById("catStatus").textContent = bank.length >= cat.target ? "50/50 Siap" : "Tahap Pengisian";
+      document.getElementById("catTitle").textContent = cat.title;
 
-      document.getElementById('catTitle').textContent = cat.title;
-      document.getElementById('catDesc').textContent = cat.desc;
-      document.getElementById('metricAnswered').textContent = `${st.answered}/${st.total}`;
-      document.getElementById('metricCorrect').textContent = `${st.correct}`;
-      document.getElementById('metricWrong').textContent = `${st.wrong}`;
+      const answered = bank.filter((q) => state.answers[q.id] !== undefined).length;
+      const right = bank.filter((q) => state.answers[q.id] === q.answer).length;
+      const wrong = answered - right;
+      document.getElementById("stAnswered").textContent = `${answered}/${cat.target}`;
+      document.getElementById("stRight").textContent = String(right);
+      document.getElementById("stWrong").textContent = String(wrong);
 
-      const batchNum = state.batchFilter === 'all' ? '1' : state.batchFilter;
-      const batchCmd = `[JAWAB ${cat.id} BATCH_${batchNum}]`;
-      const noCmd = `[JAWAB ${cat.id} NO_1]`;
-      document.getElementById('triggerBatchCmd').textContent = batchCmd;
-      document.getElementById('triggerNoCmd').textContent = noCmd;
-
-      document.querySelectorAll('.batch-btn').forEach(btn => {
-        const active = btn.dataset.batch === state.batchFilter;
-        btn.className = `batch-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-          active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-        }`;
+      const batchBar = document.getElementById("batchBar");
+      batchBar.innerHTML = "";
+      const batches = [
+        ["all", "Semua"],
+        ["1-10", "Batch 1 (1-10)"],
+        ["11-20", "Batch 2 (11-20)"],
+        ["21-30", "Batch 3 (21-30)"],
+        ["31-40", "Batch 4 (31-40)"],
+        ["41-50", "Batch 5 (41-50)"]
+      ];
+      batches.forEach(([key, label]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        if (state.batch === key) b.className = "active";
+        b.onclick = () => { state.batch = key; saveState(); renderLatihan(); };
+        batchBar.appendChild(b);
       });
 
-      document.querySelectorAll('.status-btn').forEach(btn => {
-        const active = btn.dataset.status === state.statusFilter;
-        btn.className = `status-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
-          active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-        }`;
-      });
-    }
-
-    function renderPracticeQuestions() {
-      const container = document.getElementById('practiceQuestionsContainer');
-      const all = getCategoryQuestions(state.activeCategory);
-
-      const byBatch = all.filter(q => {
-        if (state.batchFilter === 'all') return true;
-        const b = Number(state.batchFilter);
-        const start = (b - 1) * 10 + 1;
-        const end = b * 10;
-        return q.no >= start && q.no <= end;
-      });
-
-      const filtered = byBatch.filter(q => {
-        const ans = state.practiceAnswers[q.id];
-        if (state.statusFilter === 'unanswered') return !ans;
-        if (state.statusFilter === 'correct') return ans === q.answer;
-        if (state.statusFilter === 'wrong') return Boolean(ans && ans !== q.answer);
-        return true;
-      });
-
-      container.innerHTML = '';
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-            Tidak ada soal yang cocok dengan filter batch atau status saat ini.
-          </div>`;
+      const list = document.getElementById("questionList");
+      list.innerHTML = "";
+      if (!bank.length) {
+        list.innerHTML = `<div class="q-card">Kategori <strong>${cat.id}</strong> masih tahap pengisian. Silakan pilih <strong>SKD_TWK</strong> untuk 50 soal siap pakai.</div>`;
         return;
       }
 
-      filtered.forEach(q => {
-        const userAns = state.practiceAnswers[q.id] || null;
-        const isRevealed = Boolean(state.practiceRevealed[q.id]);
+      const filtered = bank.filter((_, idx) => {
+        if (state.batch === "all") return true;
+        const [a, b] = state.batch.split("-").map(Number);
+        return idx + 1 >= a && idx + 1 <= b;
+      });
 
-        const card = document.createElement('article');
-        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4';
+      filtered.forEach((q, i) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const chosen = state.answers[q.id];
+        card.innerHTML = `<div style="font-weight:700">${q.q}</div>`;
 
-        let badge = '<span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Belum Dijawab</span>';
-        if (userAns) {
-          badge = userAns === q.answer
-            ? '<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">Benar</span>'
-            : '<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800">Salah</span>';
-        }
-
-        const header = document.createElement('div');
-        header.className = 'flex items-center justify-between gap-2';
-        header.innerHTML = `
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">No. ${q.no}</span>
-            <span class="text-xs font-medium text-slate-400">${q.cat}</span>
-          </div>
-          ${badge}
-        `;
-        card.appendChild(header);
-
-        const qText = document.createElement('p');
-        qText.className = 'text-sm sm:text-base font-medium text-slate-900 leading-relaxed';
-        qText.textContent = q.q;
-        card.appendChild(qText);
-
-        const optsWrap = document.createElement('div');
-        optsWrap.className = 'grid grid-cols-1 gap-2';
-        ['A', 'B', 'C', 'D', 'E'].forEach(letter => {
-          const isSelected = userAns === letter;
-          const isCorrectOpt = isRevealed && q.answer === letter;
-          const isWrongSel = isRevealed && isSelected && q.answer !== letter;
-
-          let cls = 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
-          if (isCorrectOpt) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
-          else if (isWrongSel) cls = 'border-rose-400 bg-rose-50 text-rose-900';
-          else if (isSelected) cls = 'border-blue-500 bg-blue-50 text-blue-950 font-medium';
-
-          const optBtn = document.createElement('button');
-          optBtn.type = 'button';
-          optBtn.className = `w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${cls}`;
-          optBtn.innerHTML = `
-            <span class="w-6 h-6 shrink-0 rounded-lg border border-current/25 flex items-center justify-center text-xs font-bold">${letter}</span>
-            <span class="leading-snug">${q.options[letter]}</span>
-          `;
-          optBtn.addEventListener('click', () => {
-            state.practiceAnswers[q.id] = letter;
-            saveState();
-            renderPractice();
-          });
-          optsWrap.appendChild(optBtn);
+        q.options.forEach((optText, optIdx) => {
+          const optBtn = document.createElement("button");
+          optBtn.type = "button";
+          optBtn.className = "opt";
+          if (chosen !== undefined) {
+            if (optIdx === q.answer) optBtn.classList.add("correct");
+            else if (optIdx === chosen) optBtn.classList.add("wrong");
+          }
+          optBtn.textContent = `${String.fromCharCode(65 + optIdx)}. ${optText}`;
+          optBtn.onclick = () => { state.answers[q.id] = optIdx; saveState(); renderAll(); };
+          card.appendChild(optBtn);
         });
-        card.appendChild(optsWrap);
 
-        // Tombol Lihat Jawaban & Pembahasan tepat di bawah soal (independen per soal)
-        const toggleWrap = document.createElement('div');
-        toggleWrap.className = 'pt-2 border-t border-slate-100 flex flex-col gap-2';
+        const expBtn = document.createElement("button");
+        expBtn.type = "button";
+        expBtn.style.marginTop = "10px";
+        expBtn.textContent = state.openExplain[q.id] ? "Sembunyikan Pembahasan" : "Lihat Jawaban & Pembahasan";
+        expBtn.onclick = () => { state.openExplain[q.id] = !state.openExplain[q.id]; saveState(); renderLatihan(); };
+        card.appendChild(expBtn);
 
-        const toggleBtn = document.createElement('button');
-        toggleBtn.type = 'button';
-        toggleBtn.setAttribute('aria-expanded', String(isRevealed));
-        toggleBtn.className = `w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
-          isRevealed
-            ? 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
-            : 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
-        }`;
-        toggleBtn.innerHTML = `
-          <span>${isRevealed ? 'Tutup Jawaban & Pembahasan' : 'Lihat Jawaban & Pembahasan'}</span>
-          <svg class="w-4 h-4 transition-transform duration-200 ${isRevealed ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        `;
-        toggleBtn.addEventListener('click', () => {
-          state.practiceRevealed[q.id] = !state.practiceRevealed[q.id];
-          saveState();
-          renderPractice();
-        });
-        toggleWrap.appendChild(toggleBtn);
-
-        if (isRevealed) {
-          const box = document.createElement('div');
-          box.className = 'rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs sm:text-sm';
-          box.innerHTML = `
-            <div class="font-bold text-emerald-700">Jawaban Benar: ${q.answer} — ${q.options[q.answer]}</div>
-            <div><span class="font-semibold text-slate-800">Inti Konsep:</span> <span class="text-slate-700">${q.concept}</span></div>
-            <div><span class="font-semibold text-slate-800">Kenapa Opsi Lain Kurang Tepat:</span> <span class="text-slate-700">${q.wrongReason}</span></div>
-            <div><span class="font-semibold text-slate-800">Catatan Lapangan / Jebakan Soal:</span> <span class="text-slate-700">${q.trap}</span></div>
-          `;
-          toggleWrap.appendChild(box);
+        if (state.openExplain[q.id]) {
+          const exp = document.createElement("div");
+          exp.className = "pembahasan";
+          exp.innerHTML = `<strong>Kunci: ${String.fromCharCode(65 + q.answer)}</strong> — ${q.explain}`;
+          card.appendChild(exp);
         }
-
-        card.appendChild(toggleWrap);
-        container.appendChild(card);
+        list.appendChild(card);
       });
     }
 
-    function renderPractice() {
-      renderSidebar();
-      renderPracticeHeader();
-      renderPracticeQuestions();
+    let timerHandle = null;
+    function renderCat() {
+      const isCat = state.mode === "cat";
+      document.getElementById("latihanLayout").classList.toggle("hidden", isCat);
+      document.getElementById("catLayout").classList.toggle("hidden", !isCat);
+      document.getElementById("btnModeLatihan").classList.toggle("active", !isCat);
+      document.getElementById("btnModeCat").classList.toggle("active", isCat);
+
+      const c = state.cat;
+      document.getElementById("btnFinishCat").disabled = !c.running;
+      const mins = String(Math.floor(Math.max(0, c.secondsLeft) / 60)).padStart(2, "0");
+      const secs = String(Math.max(0, c.secondsLeft) % 60).padStart(2, "0");
+      document.getElementById("catTimer").textContent = `${mins}:${secs}`;
+
+      const nav = document.getElementById("catNavGrid");
+      const stage = document.getElementById("catStage");
+      nav.innerHTML = "";
+      stage.innerHTML = "";
+      if (!c.items.length) return;
+
+      c.items.forEach((q, idx) => {
+        const nb = document.createElement("button");
+        nb.type = "button";
+        nb.className = "nav-num";
+        if (c.doubt[q.id]) nb.classList.add("doubt");
+        else if (c.chosen[q.id] !== undefined) nb.classList.add("ans");
+        if (idx === c.idx) nb.classList.add("active");
+        nb.textContent = String(idx + 1);
+        nb.onclick = () => { c.idx = idx; saveState(); renderCat(); };
+        nav.appendChild(nb);
+      });
+
+      const cur = c.items[c.idx];
+      const box = document.createElement("div");
+      box.className = "q-card";
+      box.innerHTML = `<div style="font-weight:700">No. ${c.idx + 1} / ${c.items.length} — ${cur.q}</div>`;
+      cur.options.forEach((opt, i) => {
+        const ob = document.createElement("button");
+        ob.type = "button";
+        ob.className = "opt" + (c.chosen[cur.id] === i ? " active" : "");
+        ob.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+        ob.onclick = () => { c.chosen[cur.id] = i; saveState(); renderCat(); };
+        box.appendChild(ob);
+      });
+
+      const bar = document.createElement("div");
+      bar.style.cssText = "display:flex;gap:8px;margin-top:12px;flex-wrap:wrap";
+      const prev = document.createElement("button"); prev.type = "button"; prev.textContent = "Sebelumnya";
+      prev.onclick = () => { c.idx = Math.max(0, c.idx - 1); saveState(); renderCat(); };
+      const doubt = document.createElement("button"); doubt.type = "button"; doubt.textContent = c.doubt[cur.id] ? "Hapus Ragu" : "Tandai Ragu";
+      doubt.onclick = () => { c.doubt[cur.id] = !c.doubt[cur.id]; saveState(); renderCat(); };
+      const next = document.createElement("button"); next.type = "button"; next.textContent = "Berikutnya";
+      next.onclick = () => { c.idx = Math.min(c.items.length - 1, c.idx + 1); saveState(); renderCat(); };
+      bar.append(prev, doubt, next);
+      box.appendChild(bar);
+      stage.appendChild(box);
     }
 
-    // ================= RENDER MODE SIMULASI CAT =================
-    function renderCatStage() {
-      document.getElementById('catLobby').classList.toggle('hidden', catSession.stage !== 'lobby');
-      document.getElementById('catRunner').classList.toggle('hidden', catSession.stage !== 'running');
-      document.getElementById('catResult').classList.toggle('hidden', catSession.stage !== 'result');
-
-      if (catSession.stage === 'lobby') renderCatHistory();
-      if (catSession.stage === 'running') renderCatRunner();
-      if (catSession.stage === 'result') renderCatResult();
+    function startCat() {
+      const count = Number(document.getElementById("catPack").value) || 20;
+      const pool = [...(QUESTION_BANK.SKD_TWK || [])].sort(() => Math.random() - 0.5).slice(0, count);
+      state.cat = { running: true, items: pool, idx: 0, chosen: {}, doubt: {}, secondsLeft: count * 60, history: state.cat.history || [] };
+      clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        if (!state.cat.running) return;
+        state.cat.secondsLeft -= 1;
+        if (state.cat.secondsLeft <= 0) finishCat();
+        else renderCat();
+      }, 1000);
+      saveState();
+      renderCat();
     }
 
-    function renderCatHistory() {
-      const wrap = document.getElementById('catHistoryContainer');
-      if (!state.catHistory || state.catHistory.length === 0) {
-        wrap.innerHTML = '<p class="text-sm text-slate-500">Belum ada riwayat simulasi CAT. Pilih paket di atas untuk memulai.</p>';
-        return;
+    function finishCat() {
+      clearInterval(timerHandle);
+      const c = state.cat;
+      c.running = false;
+      const right = c.items.filter((q) => c.chosen[q.id] === q.answer).length;
+      const score = right * 5;
+      c.history.unshift({ date: new Date().toLocaleString("id-ID"), right, total: c.items.length, score });
+      document.getElementById("catResult").innerHTML = `<div class="pembahasan"><strong>Hasil CAT:</strong> Benar ${right}/${c.items.length} (Skor TWK: ${score}).</div>`;
+      saveState();
+      renderCat();
+    }
+
+    function renderAll() {
+      try {
+        renderSidebar();
+        renderLatihan();
+        renderCat();
+      } catch (err) {
+        showError(err && err.stack ? err.stack : String(err));
       }
+    }
 
-      wrap.innerHTML = `
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs sm:text-sm">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500">
-                <th class="py-2 pr-3 font-semibold">Tanggal</th>
-                <th class="py-2 pr-3 font-semibold">Paket</th>
-                <th class="py-2 pr-3 font-semibold text-center">Benar</th>
-                <th class="py-2 pr-3 font-semibold text-center">Salah</th>
-                <th class="py-2 pr-3 font-semibold text-center">Kosong</th>
-                <th class="py-2 font-semibold text-right">Nilai</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              ${state.catHistory.map(item => `
-                <tr>
-                  <td class="py-2.5 pr-3 text-slate-500 whitespace-nowrap">${item.date}</td>
-                  <td class="py-2.5 pr-3 font-semibold text-slate-900">${item.pkgName}</td>
-                  <td class="py-2.5 pr-3 text-center font-semibold text-emerald-700">${item.correct}</td>
-                  <td class="py-2.5 pr-3 text-center font-semibold text-rose-700">${item.wrong}</td>
-    document.querySelectorAll('.batch-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.batchFilter = btn.dataset.batch;
-        saveState();
-        renderPractice();
-      });
-    });
+    document.getElementById("btnModeLatihan").onclick = () => { state.mode = "latihan"; saveState(); renderCat(); };
+    document.getElementById("btnModeCat").onclick = () => { state.mode = "cat"; saveState(); renderCat(); };
+    document.getElementById("btnStartCat").onclick = startCat;
+    document.getElementById("btnFinishCat").onclick = finishCat;
 
-    document.getElementById('copyTriggerBatchBtn').addEventListener('click', () => {
-      const cmd = document.getElementById('triggerBatchCmd').textContent;
-      copyTextFallback(cmd, 'Trigger batch');
-    });
-
-    document.getElementById('copyTriggerNoBtn').addEventListener('click', () => {
-      const cmd = document.getElementById('triggerNoCmd').textContent;
-      copyTextFallback(cmd, 'Trigger nomor');
-    });
-
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = {
-        version: 'v3',
-        exportedAt: new Date().toISOString(),
-        state
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup_tryout_plp_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
+    document.getElementById("btnExport").onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "tryout-plp-backup.json";
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON berhasil diunduh');
-    });
+    };
 
-    document.getElementById('importJsonInput').addEventListener('change', event => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+    document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
+    document.getElementById("fileImport").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          const incoming = parsed.state || parsed;
-          state = {
-            ...defaultState(),
-            mode: incoming.mode === 'cat' ? 'cat' : 'practice',
-            activeCategory: CATEGORIES.some(c => c.id === incoming.activeCategory) ? incoming.activeCategory : 'SKD_TWK',
-            batchFilter: incoming.batchFilter || 'all',
-            statusFilter: incoming.statusFilter || 'all',
-            practiceAnswers: incoming.practiceAnswers && typeof incoming.practiceAnswers === 'object' ? incoming.practiceAnswers : {},
-            practiceRevealed: incoming.practiceRevealed && typeof incoming.practiceRevealed === 'object' ? incoming.practiceRevealed : {},
-            catHistory: Array.isArray(incoming.catHistory) ? incoming.catHistory : []
-          };
+          const parsed = JSON.parse(String(r.result || "{}"));
+          Object.assign(state, defaultState(), parsed);
           saveState();
-          renderModeSwitch();
-          renderPractice();
-          renderCatStage();
-          showToast('Backup JSON berhasil diimpor');
-        } catch {
-          showToast('File JSON tidak valid');
-        }
+          renderAll();
+        } catch (err) { showError("JSON tidak valid: " + err.message); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
-    });
+      r.readAsText(f);
+    };
 
-    document.getElementById('revealCatBtn').addEventListener('click', () => {
-      const all = getCategoryQuestions(state.activeCategory);
-      const visible = all.filter(q => {
-        if (state.batchFilter === 'all') return true;
-        const b = Number(state.batchFilter);
-        return q.no >= (b - 1) * 10 + 1 && q.no <= b * 10;
-      });
-      visible.forEach(q => {
-        state.practiceRevealed[q.id] = true;
-      });
-      saveState();
-      renderPractice();
-      showToast('Pembahasan pada tampilan ini dibuka');
-    });
+    document.getElementById("btnReset").onclick = () => {
+      if (!confirm("Reset semua progres dan riwayat skor?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      Object.assign(state, defaultState());
+      renderAll();
+    };
 
-      document.getElementById('catPrevBtn').disabled = catSession.currentIndex === 0;
-      document.getElementById('catPrevBtn').classList.toggle('opacity-40', catSession.currentIndex === 0);
-      document.getElementById('catNextBtn').disabled = catSession.currentIndex === total - 1;
-      document.getElementById('catNextBtn').classList.toggle('opacity-40', catSession.currentIndex === total - 1);
-
-      const doubtBtn = document.getElementById('catDoubtBtn');
-      doubtBtn.textContent = catSession.doubts[q.id] ? 'Hapus Tanda Ragu' : 'Tandai Ragu-ragu';
-
-      // Render grid navigasi nomor soal
-      const grid = document.getElementById('catNavGrid');
-      grid.innerHTML = '';
-      let cAnswered = 0, cDoubt = 0, cEmpty = 0;
-
-      catSession.questions.forEach((item, idx) => {
-        const isCurrent = idx === catSession.currentIndex;
-        const isD = Boolean(catSession.doubts[item.id]);
-        const isA = Boolean(catSession.answers[item.id]);
-
-        if (isD) cDoubt++;
-        else if (isA) cAnswered++;
-        else cEmpty++;
-
-        let colorCls = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
-        if (isD) colorCls = 'bg-amber-400 text-amber-950 border-amber-500';
-        else if (isA) colorCls = 'bg-emerald-500 text-white border-emerald-600';
-
-        const numBtn = document.createElement('button');
-        numBtn.type = 'button';
-        numBtn.textContent = String(idx + 1);
-        numBtn.className = `h-9 rounded-lg border text-xs font-bold transition ${colorCls} ${
-          isCurrent ? 'ring-2 ring-blue-600 ring-offset-1' : ''
-        }`;
-        numBtn.addEventListener('click', () => {
-          catSession.currentIndex = idx;
-          renderCatRunner();
-        });
-        grid.appendChild(numBtn);
-      });
-
-      document.getElementById('legendAnswered').textContent = String(cAnswered);
-      document.getElementById('legendDoubt').textContent = String(cDoubt);
-      document.getElementById('legendEmpty').textContent = String(cEmpty);
-    }
-
-    function finishCatSession(isTimeout = false) {
-      clearInterval(catSession.timerId);
-      const total = catSession.questions.length;
-      let correct = 0, wrong = 0, empty = 0;
-      const breakdown = {};
-
-      catSession.questions.forEach(q => {
-        if (!breakdown[q.cat]) breakdown[q.cat] = { correct: 0, wrong: 0, empty: 0, total: 0 };
-        breakdown[q.cat].total++;
-
-        const a = catSession.answers[q.id];
-        if (!a) {
-          empty++;
-          breakdown[q.cat].empty++;
-        } else if (a === q.answer) {
-          correct++;
-          breakdown[q.cat].correct++;
-        } else {
-          wrong++;
-          breakdown[q.cat].wrong++;
-        }
-      });
-
-      const percent = total ? Math.round((correct / total) * 100) : 0;
-      const elapsedSec = catSession.startSec - catSession.remainingSec;
-
-      const record = {
-        id: Date.now(),
-        pkgName: catSession.pkg.name,
-        date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
-        correct,
-        wrong,
-        empty,
-        total,
-        percent,
-        elapsedSec,
-        isTimeout,
-        breakdown
-      };
-
-      catSession.lastResult = record;
-      catSession.stage = 'result';
-      catSession.reviewRevealed = {};
-
-      state.catHistory.unshift(record);
-      if (state.catHistory.length > 10) state.catHistory = state.catHistory.slice(0, 10);
-      saveState();
-
-      renderCatStage();
-      showToast(isTimeout ? 'Waktu habis! Simulasi selesai.' : 'Simulasi selesai! Hasil ditampilkan.');
-    }
-
-    function renderCatResult() {
-      const r = catSession.lastResult;
-      if (!r) return;
-
-      document.getElementById('resPkgTitle').textContent = r.pkgName;
-      document.getElementById('resTimeInfo').textContent =
-        `${r.isTimeout ? 'Berakhir otomatis karena waktu habis • ' : ''}Waktu digunakan: ${formatTime(r.elapsedSec)} • ${r.date}`;
-      document.getElementById('resPercent').textContent = `${r.percent}%`;
-      document.getElementById('resCorrect').textContent = String(r.correct);
-      document.getElementById('resWrong').textContent = String(r.wrong);
-      document.getElementById('resEmpty').textContent = String(r.empty);
-
-      const bdWrap = document.getElementById('resCategoryBreakdown');
-      bdWrap.innerHTML = '';
-      Object.entries(r.breakdown).forEach(([catId, st]) => {
-        const pct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
-        const card = document.createElement('div');
-        card.className = 'rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-1';
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-800">${catId}</span>
-            <span class="text-xs font-extrabold text-blue-700">${pct}%</span>
-          </div>
-          <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-            <div class="h-full bg-blue-600" style="width:${pct}%"></div>
-          </div>
-          <div class="text-[11px] text-slate-600">Benar ${st.correct} • Salah ${st.wrong} • Kosong ${st.empty}</div>
-        `;
-        bdWrap.appendChild(card);
-      });
-
-      const revWrap = document.getElementById('resReviewContainer');
-      revWrap.innerHTML = '';
-      catSession.questions.forEach((q, idx) => {
-        const uAns = catSession.answers[q.id] || null;
-        const isRev = Boolean(catSession.reviewRevealed[q.id]);
-
-        let statusBadge = '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-200 text-slate-700">Kosong</span>';
-        if (uAns) {
-          statusBadge = uAns === q.answer
-            ? '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800">Benar</span>'
-            : '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-100 text-rose-800">Salah</span>';
-        }
-
-        const card = document.createElement('article');
-        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3';
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">No. ${idx + 1}</span>
-              <span class="text-xs font-medium text-slate-400">${q.cat}</span>
-            </div>
-            ${statusBadge}
-          </div>
-          <p class="text-sm font-medium text-slate-900 leading-relaxed">${q.q}</p>
-          <div class="text-xs text-slate-600">
-            Jawaban kamu: <b class="text-slate-900">${uAns || '-'}</b> &nbsp;|&nbsp; Kunci jawaban: <b class="text-emerald-700">${q.answer}</b>
-          </div>
-        `;
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
-          isRev ? 'bg-amber-50 text-amber-900 border-amber-300' : 'bg-blue-600 text-white border-blue-600 hover:bg-blue-700'
-        }`;
-        btn.textContent = isRev ? 'Tutup Pembahasan' : 'Lihat Pembahasan';
-        btn.addEventListener('click', () => {
-          catSession.reviewRevealed[q.id] = !catSession.reviewRevealed[q.id];
-          renderCatResult();
-        });
-        card.appendChild(btn);
-
-        if (isRev) {
-          const box = document.createElement('div');
-          box.className = 'rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5 text-xs sm:text-sm';
-          box.innerHTML = `
-            <div class="font-bold text-emerald-700">Jawaban Benar: ${q.answer} — ${q.options[q.answer]}</div>
-            <div><span class="font-semibold text-slate-800">Inti Konsep:</span> ${q.concept}</div>
-            <div><span class="font-semibold text-slate-800">Alasan Distraktor Salah:</span> ${q.wrongReason}</div>
-            <div><span class="font-semibold text-slate-800">Catatan Lapangan:</span> ${q.trap}</div>
-          `;
-          card.appendChild(box);
-        }
-
-        revWrap.appendChild(card);
-      });
-    }
-
-    function openMobileSidebar() {
-      document.getElementById('sidebar').classList.remove('-translate-x-full');
-      document.getElementById('sidebarOverlay').classList.remove('hidden');
-    }
-
-    function closeMobileSidebar() {
-      document.getElementById('sidebar').classList.add('-translate-x-full');
-      document.getElementById('sidebarOverlay').classList.add('hidden');
-    }
-
-    // ================= EVENT LISTENERS =================
-    document.getElementById('toggleSidebarBtn').addEventListener('click', openMobileSidebar);
-    document.getElementById('sidebarOverlay').addEventListener('click', closeMobileSidebar);
-
-    document.getElementById('modePracticeBtn').addEventListener('click', () => {
-      state.mode = 'practice';
-      saveState();
-      renderModeSwitch();
-      renderPractice();
-    });
-
-    document.getElementById('modeCatBtn').addEventListener('click', () => {
-      state.mode = 'cat';
-      saveState();
-      renderModeSwitch();
-      renderCatStage();
-    });
-
-    document.querySelectorAll('.status-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        state.statusFilter = btn.dataset.status;
-        saveState();
-        renderPractice();
-      });
-    });
-
-    document.getElementById('revealCatBtn').addEventListener('click', () => {
-      getCategoryQuestions(state.activeCategory).forEach(q => {
-        state.practiceRevealed[q.id] = true;
-      });
-      saveState();
-      renderPractice();
-      showToast('Semua pembahasan pada kategori ini dibuka');
-    });
-
-    document.getElementById('hideCatBtn').addEventListener('click', () => {
-      getCategoryQuestions(state.activeCategory).forEach(q => {
-        delete state.practiceRevealed[q.id];
-      });
-      saveState();
-      renderPractice();
-      showToast('Semua pembahasan pada kategori ini ditutup');
-    });
-
-    document.getElementById('resetAllBtn').addEventListener('click', () => {
-      clearInterval(catSession.timerId);
-      state = defaultState();
-      catSession.stage = 'lobby';
-      saveState();
-      renderModeSwitch();
-      renderPractice();
-      renderCatStage();
-      showToast('Seluruh progres & riwayat telah direset');
-    });
-
-    document.querySelectorAll('.start-cat-btn').forEach(btn => {
-      btn.addEventListener('click', () => startCatPackage(btn.dataset.pkg));
-    });
-
-    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
-      state.catHistory = [];
-      saveState();
-      renderCatHistory();
-      showToast('Riwayat skor simulasi dihapus');
-    });
-
-    document.getElementById('catPrevBtn').addEventListener('click', () => {
-      if (catSession.currentIndex > 0) {
-        catSession.currentIndex--;
-        renderCatRunner();
-      }
-    });
-
-    document.getElementById('catNextBtn').addEventListener('click', () => {
-      if (catSession.currentIndex < catSession.questions.length - 1) {
-        catSession.currentIndex++;
-        renderCatRunner();
-      }
-    });
-
-    document.getElementById('catDoubtBtn').addEventListener('click', () => {
-      const q = catSession.questions[catSession.currentIndex];
-      if (!q) return;
-      catSession.doubts[q.id] = !catSession.doubts[q.id];
-      renderCatRunner();
-    });
-
-    document.getElementById('finishCatBtn').addEventListener('click', () => finishCatSession(false));
-
-    document.getElementById('backToLobbyBtn').addEventListener('click', () => {
-      clearInterval(catSession.timerId);
-      catSession.stage = 'lobby';
-      renderCatStage();
-    });
-
-    // Inisialisasi awal
-    renderModeSwitch();
-    renderPractice();
-    renderCatStage();
+    window.addEventListener("error", (e) => showError(e.message || "Window error"));
+    renderAll();
   </script>
 </body>
 </html>
