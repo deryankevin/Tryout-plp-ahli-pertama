@@ -346,4 +346,419 @@
               rationale: `Setiap suku dikalikan rasio ${ratio}, sehingga suku berikutnya adalah ${ans}.`
             };
           } else if (mode === 2) {
-            const vAwal = 2
+            const vAwal = 20 * ((n % 4) + 2);
+            const faktor = (n % 3) + 3;
+            const vAkhir = vAwal * faktor;
+            qObj = {
+              question: `Larutan stok ${vAwal} mL diencerkan hingga ${vAkhir} mL di ${ctx}. Faktor pengencerannya adalah...`,
+              options: [`${faktor}×`, `${faktor + 1}×`, `1/${faktor}×`, `${vAkhir - vAwal}×`],
+              answerIndex: 0,
+              rationale: `Faktor pengenceran = V_akhir / V_awal = ${vAkhir} / ${vAwal} = ${faktor}×.`
+            };
+          } else if (mode === 3) {
+            qObj = {
+              question: `Premis 1: Semua instrumen terkalibrasi memiliki label aktif. Premis 2: Alat #${n} tidak memiliki label aktif. Simpulan valid adalah...`,
+              options: [
+                `Alat #${n} tidak termasuk instrumen terkalibrasi berlabel aktif`,
+                `Alat #${n} pasti mengalami kerusakan permanen`,
+                'Label aktif tidak memengaruhi akurasi pengukuran',
+                'Seluruh instrumen di unit tersebut harus dimusnahkan'
+              ],
+              answerIndex: 0,
+              rationale: 'Penarikan kesimpulan mengikuti kaidah modus tollens secara logis.'
+            };
+          } else if (mode === 4) {
+            const a = 15 + n;
+            const b = 5 + (n % 7);
+            qObj = {
+              question: `Selisih dua bilangan adalah ${b}, dan jumlahnya ${a + a + b}. Nilai bilangan yang lebih besar adalah...`,
+              options: [String(a + b), String(a), String(b), String(a - b)],
+              answerIndex: 0,
+              rationale: 'Misalkan x - y = b dan x + y = 2a + b, maka x = a + b.'
+            };
+          } else {
+            const total = 120 + n * 2;
+            const persen = 25;
+            const hasil = (total * persen) / 100;
+            qObj = {
+              question: `Dalam rekap ${ctx} (#${n}), ${persen}% dari ${total} berkas memerlukan verifikasi ulang. Jumlah berkas tersebut adalah...`,
+              options: [String(hasil), String(total - hasil), String(hasil + 10), String(hasil / 2)],
+              answerIndex: 0,
+              rationale: `${persen}% × ${total} = ${hasil}.`
+            };
+          }
+        } else if (catId === 'SKD_TKP') {
+          const mode = n % 4;
+          const opts = mode === 0
+            ? [
+                'Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata antrean',
+                'Menutup loket tepat waktu tanpa penjelasan',
+                'Meminta pemohon datang bulan depan tanpa catatan',
+                'Mendahulukan kenalan pribadi di luar antrean'
+              ]
+            : mode === 1
+            ? [
+                'Menguji coba secara terbuka dan menyepakati indikator keberhasilan bersama',
+                'Menolak usulan karena berbeda dari kebiasaan lama',
+                'Mengabaikan diskusi tim hingga batas waktu habis',
+                'Memaksakan format tunggal tanpa konsultasi'
+              ]
+            : mode === 2
+            ? [
+                'Mengaktifkan autentikasi ganda, mencadangkan berkas, dan melapor ke tim TI',
+                'Menonaktifkan kata sandi agar akses lebih cepat',
+                'Menyimpan data sensitif di akun pribadi tanpa enkripsi',
+                'Menunggu sistem pulih sendiri tanpa pencatatan'
+              ]
+            : [
+                'Menyusun rencana mitigasi tertulis dan mengomunikasikan risikonya secara jujur',
+                'Menyembunyikan keterlambatan sampai hari H',
+                'Melempar tanggung jawab ke unit lain secara lisan',
+                'Membatalkan layanan tanpa alternatif'
+              ];
+          qObj = {
+            question: `Di ${ctx} (skenario #${n}), beban kerja meningkat mendadak. Respons paling profesional adalah...`,
+            options: opts,
+            answerIndex: 0,
+            rationale: 'TKP menilai orientasi pelayanan, adaptabilitas, integritas, dan ketepatan komunikasi.'
+          };
+        } else {
+          const subMap = {
+            SKB_1: ['audit stok & kedaluwarsa bahan', 'pemetaan kapasitas meja kerja', 'sinkronisasi jadwal praktikum', 'estimasi buffer reagen kritis'],
+            SKB_2: ['verifikasi titik nol instrumen', 'pencatatan buku log harian', 'pengecekan sertifikat tertelusur', 'uji keberterimaan blanko'],
+            SKB_3: ['pemisahan limbah terhalogenasi', 'penyesuaian APD & sarung tangan', 'pemeriksaan SDS sebelum pakai', 'jalur evakuasi tumpahan'],
+            SKB_4: ['perhitungan readiness rate alat', 'kaji ulang hasil uji banding', 'tindak lanjut temuan audit', 'evaluasi kepuasan pengguna'],
+            SKB_5: ['validasi metode skala mikro', 'substitusi pelarut berisiko tinggi', 'optimasi waktu ekstraksi', 'dokumentasi perubahan prosedur']
+          };
+          const focusList = subMap[catId] || subMap.SKB_1;
+          const focus = focusList[n % focusList.length];
+          const damaged = (n % 4) + 1;
+          const totalUnits = 16 + (n % 9);
+          const rate = (((totalUnits - damaged) / totalUnits) * 100).toFixed(1);
+
+          if (catId === 'SKB_4' && n % 2 === 0) {
+            qObj = {
+              question: `Pada evaluasi ${ctx} (kasus #${n}), dari ${totalUnits} instrumen, ${damaged} unit tidak siap pakai. Readiness rate-nya adalah...`,
+              options: [`${rate}%`, `${((damaged / totalUnits) * 100).toFixed(1)}%`, '100.0%', `${(100 - Number(rate)).toFixed(1)}%`],
+              answerIndex: 0,
+              rationale: `Readiness rate = ((${totalUnits} - ${damaged}) / ${totalUnits}) × 100% = ${rate}%.`
+            };
+          } else {
+            qObj = {
+              question: `Sebagai PLP Ahli Pertama di ${ctx} (kasus #${n}), prioritas utama pada aspek ${focus} adalah...`,
+              options: [
+                `Menjalankan prosedur terdokumentasi terkait ${focus} dan mencatat verifikasinya`,
+                `Mengabaikan ${focus} demi mempercepat penyerapan jadwal`,
+                'Mengubah parameter uji tanpa persetujuan penanggung jawab',
+                'Menunda pencatatan hingga akhir tahun anggaran'
+              ],
+              answerIndex: 0,
+              rationale: `Pengelolaan laboratorium berbasis mutu menuntut kepatuhan pada ${focus} beserta bukti rekaman.`
+            };
+          }
+        }
+
+        // Rotasi deterministik opsi jawaban per nomor agar kunci tidak selalu di A
+        const shift = n % 4;
+        const rotated = qObj.options.map((_, i) => qObj.options[(i + shift) % 4]);
+        const answerIndex = (4 - shift) % 4;
+
+        // Jaminan tidak ada stem identik dalam 1 kategori
+        let finalQuestion = qObj.question;
+        if (seenStems.has(finalQuestion)) {
+          finalQuestion = `${finalQuestion} (Ref-${catId}-${n})`;
+        }
+        seenStems.add(finalQuestion);
+
+        items.push({
+          id: `${catId}_${n}`,
+          no: n,
+          cat: catId,
+          question: finalQuestion,
+          options: rotated,
+          answerIndex,
+          rationale: qObj.rationale
+        });
+      }
+      return items;
+    }
+
+    function buildBank() {
+      const bank = {};
+      CATEGORIES.forEach((c) => { bank[c.id] = buildUniqueCategoryQuestions(c.id); });
+      return bank;
+    }
+
+    const BANK = buildBank();
+
+    function auditBank() {
+      let total = 0;
+      let uniqueStems = 0;
+      CATEGORIES.forEach((c) => {
+        const qs = BANK[c.id];
+        total += qs.length;
+        uniqueStems += new Set(qs.map((q) => q.question)).size;
+      });
+      return { total, uniqueStems, duplicates: total - uniqueStems };
+    }
+
+    const defaultState = () => ({
+      activeCat: 'SKD_TWK',
+      batchFilter: 'all',
+      answers: {},
+      openExplain: {},
+      catSession: null
+    });
+
+    let state = loadState();
+    let timerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function setMode(mode) {
+      document.getElementById('btnModeLatihan').classList.toggle('active', mode === 'latihan');
+      document.getElementById('btnModeCat').classList.toggle('active', mode === 'cat');
+      document.getElementById('latihanView').classList.toggle('hidden', mode !== 'latihan');
+      document.getElementById('catView').classList.toggle('hidden', mode !== 'cat');
+      if (mode === 'cat') renderCat();
+    }
+
+    function renderSidebar() {
+      const sb = document.getElementById('sidebar');
+      let html = '';
+      ['SKD', 'SKB PLP'].forEach((g) => {
+        html += `<div class="sidebar-title">${g} (50 Soal)</div>`;
+        CATEGORIES.filter((c) => c.group === g).forEach((c) => {
+          const qs = BANK[c.id];
+          const done = qs.filter((q) => state.answers[q.id] !== undefined).length;
+          const active = state.activeCat === c.id ? 'active' : '';
+          html += `<button class="cat-btn ${active}" onclick="selectCat('${c.id}')">
+            <span>${c.id}<br><small style="font-weight:400;opacity:.8">${c.title}</small></span>
+            <span class="badge">${done}/50</span>
+          </button>`;
+        });
+      });
+      sb.innerHTML = html;
+    }
+
+    function selectCat(catId) {
+      state.activeCat = catId;
+      state.batchFilter = 'all';
+      saveState();
+      renderAll();
+    }
+
+    function renderLatihan() {
+      const cat = CATEGORIES.find((c) => c.id === state.activeCat);
+      const qs = BANK[cat.id];
+      const answered = qs.filter((q) => state.answers[q.id] !== undefined);
+      const correct = answered.filter((q) => q.answers === undefined ? state.answers[q.id] === q.answerIndex : false).length;
+      const wrong = answered.length - correct;
+
+      document.getElementById('catHeader').innerHTML = `
+        <div>
+          <span class="badge">${cat.id} • 50/50 Unik</span>
+          <h2 style="margin:6px 0 2px;font-size:20px;">${cat.title}</h2>
+          <p style="margin:0;color:var(--muted);font-size:13px;">${cat.desc}</p>
+        </div>`;
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat"><strong>${answered.length}/50</strong><span>Terjawab</span></div>
+        <div class="stat"><strong style="color:var(--ok)">${correct}</strong><span>Benar</span></div>
+        <div class="stat"><strong style="color:var(--err)">${wrong}</strong><span>Salah</span></div>`;
+
+      const batches = [
+        ['all', 'Semua (1–50)'],
+        ['1', 'Batch 1 (1–10)'],
+        ['2', 'Batch 2 (11–20)'],
+        ['3', 'Batch 3 (21–30)'],
+        ['4', 'Batch 4 (31–40)'],
+        ['5', 'Batch 5 (41–50)']
+      ];
+      document.getElementById('batchFilters').innerHTML = batches.map(([val, label]) =>
+        `<button class="${state.batchFilter === val ? 'active' : ''}" onclick="setBatch('${val}')">${label}</button>`
+      ).join('');
+
+      const filtered = qs.filter((q) => state.batchFilter === 'all' ? true : String(Math.ceil(q.no / 10)) === state.batchFilter);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('questionsList').innerHTML = filtered.map((q) => {
+        const picked = state.answers[q.id];
+        const isOpen = !!state.openExplain[q.id];
+        const optsHtml = q.options.map((opt, i) => {
+          let cls = 'opt';
+          if (picked !== undefined) {
+            if (i === q.answerIndex) cls += ' correct';
+            else if (i === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" onclick="pickAnswer('${q.id}', ${i})">
+            <strong>${letters[i]}.</strong> <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        return `<article class="q-card">
+          <div class="q-head">
+            <span><strong>No. ${q.no}</strong> • ${q.cat}</span>
+            <span>${picked === undefined ? 'Belum dijawab' : (picked === q.answerIndex ? 'Benar' : 'Perlu review')}</span>
+          </div>
+          <p class="q-text">${q.question}</p>
+          ${optsHtml}
+          <div class="q-actions">
+            <button onclick="toggleExplain('${q.id}')">${isOpen ? 'Sembunyikan Pembahasan' : 'Lihat Jawaban & Pembahasan'}</button>
+          </div>
+          <div class="explain ${isOpen ? 'open' : ''}">
+            <strong>Jawaban Benar: ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}</strong>
+            <p style="margin:6px 0 0;">${q.rationale}</p>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function setBatch(val) { state.batchFilter = val; saveState(); renderLatihan(); }
+    function pickAnswer(qId, idx) { state.answers[qId] = idx; saveState(); renderSidebar(); renderLatihan(); }
+    function toggleExplain(qId) { state.openExplain[qId] = !state.openExplain[qId]; saveState(); renderLatihan(); }
+
+    function startCat() {
+      const pkg = document.getElementById('catPackage').value;
+      let pool = [];
+      let seconds = 45 * 60;
+      if (pkg === 'skd_50') {
+        pool = [...BANK.SKD_TWK.slice(0, 17), ...BANK.SKD_TIU.slice(0, 17), ...BANK.SKD_TKP.slice(0, 16)];
+      } else if (pkg === 'skb_50') {
+        pool = ['SKB_1','SKB_2','SKB_3','SKB_4','SKB_5'].flatMap((k) => BANK[k].slice(0, 10));
+      } else {
+        pool = [...BANK.SKD_TWK.slice(0, 20), ...BANK.SKD_TIU.slice(0, 20), ...BANK.SKD_TKP.slice(0, 20), ...BANK.SKB_1.slice(0, 20), ...BANK.SKB_3.slice(0, 20)];
+        seconds = 90 * 60;
+      }
+      state.catSession = { pkg, index: 0, secondsLeft: seconds, answers: {}, doubt: {}, questions: pool };
+      saveState();
+      startTimer();
+      renderCat();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.catSession) return;
+        state.catSession.secondsLeft -= 1;
+        if (state.catSession.secondsLeft <= 0) {
+          state.catSession.secondsLeft = 0;
+          finishCat();
+          return;
+        }
+        updateTimerLabel();
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const el = document.getElementById('catTimer');
+      if (!state.catSession) { el.textContent = 'Waktu tersisa: --:--'; return; }
+      const s = state.catSession.secondsLeft;
+      el.textContent = `Waktu tersisa: ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function renderCat() {
+      updateTimerLabel();
+      const s = state.catSession;
+      const nav = document.getElementById('catNav');
+      const box = document.getElementById('catQuestionBox');
+      document.getElementById('catResultBox').innerHTML = '';
+      if (!s) {
+        nav.innerHTML = '';
+        box.innerHTML = '<p style="color:var(--muted)">Klik <strong>Mulai Simulasi</strong> untuk memulai.</p>';
+        return;
+      }
+      nav.innerHTML = s.questions.map((q, i) => {
+        const cls = ['nav-btn'];
+        if (s.doubt[q.id]) cls.push('doubt');
+        else if (s.answers[q.id] !== undefined) cls.push('answered');
+        return `<button class="${cls.join(' ')}" onclick="jumpCat(${i})">${i + 1}</button>`;
+      }).join('');
+
+      const q = s.questions[s.index];
+      const letters = ['A', 'B', 'C', 'D'];
+      box.innerHTML = `<article class="q-card">
+        <div class="q-head"><span>Soal ${s.index + 1} / ${s.questions.length}</span><span>${q.cat}</span></div>
+        <p class="q-text">${q.question}</p>
+        ${q.options.map((opt, i) => `<button class="opt ${s.answers[q.id] === i ? 'active' : ''}" onclick="pickCat('${q.id}', ${i})">
+          <strong>${letters[i]}.</strong> <span>${opt}</span>
+        </button>`).join('')}
+        <div class="q-actions">
+          <button onclick="toggleDoubt('${q.id}')">${s.doubt[q.id] ? 'Hapus Ragu-ragu' : 'Tandai Ragu-ragu'}</button>
+          <button onclick="jumpCat(${Math.max(0, s.index - 1)})">Sebelumnya</button>
+          <button onclick="jumpCat(${Math.min(s.questions.length - 1, s.index + 1)})">Berikutnya</button>
+        </div>
+      </article>`;
+    }
+
+    function jumpCat(i) { state.catSession.index = i; saveState(); renderCat(); }
+    function pickCat(qId, i) { state.catSession.answers[qId] = i; saveState(); renderCat(); }
+    function toggleDoubt(qId) { state.catSession.doubt[qId] = !state.catSession.doubt[qId]; saveState(); renderCat(); }
+
+    function finishCat() {
+      clearInterval(timerInterval);
+      const s = state.catSession;
+      if (!s) return;
+      let correct = 0;
+      s.questions.forEach((q) => { if (s.answers[q.id] === q.answerIndex) correct += 1; });
+      const pct = ((correct / s.questions.length) * 100).toFixed(1);
+      document.getElementById('catResultBox').innerHTML = `
+        <div class="q-card" style="background:var(--primary-soft)">
+          <h3 style="margin:0 0 6px;">Hasil Simulasi CAT</h3>
+          <p style="margin:0;">Skor benar: <strong>${correct} / ${s.questions.length}</strong> (${pct}%)</p>
+        </div>`;
+    }
+
+    function exportProgress() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'progres_tryout_plp_cpns.json';
+      a.click();
+    }
+
+    function importProgress(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...defaultState(), ...JSON.parse(String(reader.result)) };
+          saveState();
+          renderAll();
+        } catch { alert('File JSON tidak valid.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAll() {
+      clearInterval(timerInterval);
+      state = defaultState();
+      saveState();
+      renderAll();
+      renderCat();
+    }
+
+    function renderAll() {
+      const audit = auditBank();
+      document.getElementById('bankAuditText').textContent =
+        `8 Kategori × 50 Soal (${audit.uniqueStems}/${audit.total} unik • duplikat: ${audit.duplicates})`;
+      renderSidebar();
+      renderLatihan();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
