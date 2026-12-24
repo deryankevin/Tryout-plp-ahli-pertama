@@ -1,107 +1,138 @@
-{
-  "category": "SKD_TIU",
-  "questions": [
-    {
-      "id": "TIU_T1_01",
-      "tier": 1,
-      "topic": "Figural Rotasi",
-      "reference": "Kisi-kisi SKD TIU • Figural",
-      "question": "Perhatikan pola figural berikut. Jika penanda merah berputar 90° searah jarum jam dari posisi acuan, manakah interpretasi transformasi yang paling tepat?",
-      "svg": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Figural TIU 1\"><rect x=\"2\" y=\"2\" width=\"116\" height=\"116\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><g transform=\"rotate(45 60 60)\"><polygon points=\"60,18 96,84 24,84\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"3.5\"/><line x1=\"60\" y1=\"16\" x2=\"60\" y2=\"38\" stroke=\"#dc2626\" stroke-width=\"3\"/></g><circle cx=\"45\" cy=\"65\" r=\"4.5\" fill=\"#0f172a\"/><circle cx=\"75\" cy=\"65\" r=\"4.5\" fill=\"#0f172a\"/></svg>",
-      "options": [
-        "Rotasi searah jarum jam mempertahankan bentuk dasar dan jumlah titik acuan",
-        "Pencerminan horizontal dengan menghapus titik acuan",
-        "Perubahan bentuk segitiga menjadi lingkaran tanpa rotasi",
-        "Pergeseran garis merah keluar bidang gambar"
-      ],
-      "scores": [5, 0, 0, 0],
-      "answerIndex": 0,
-      "rationale": "Transformasi rotasi menjaga geometri dasar dan elemen pelengkap tetap konsisten."
-    },
-    {
-      "id": "TIU_T1_02",
-      "tier": 1,
-      "topic": "Deret & Numerik",
-      "reference": "Kisi-kisi SKD TIU • Numerik",
-      "question": "Deret bilangan: 4, 8, 16, 32, ... Nilai suku berikutnya adalah...",
-      "svg": "",
-      "options": [
-        "48",
-        "64",
-        "56",
-        "72"
-      ],
-      "scores": [0, 5, 0, 0],
-      "answerIndex": 1,
-      "rationale": "Setiap suku dikalikan 2 (rasio geometrik = 2), sehingga 32 × 2 = 64."
-    },
-    {
-      "id": "TIU_T2_01",
-      "tier": 2,
-      "topic": "Figural Matriks",
-      "reference": "Kisi-kisi SKD TIU • Figural",
-      "question": "Pada diagram matriks berikut, pola simetri dan arah panah mengikuti aturan konsisten. Kesimpulan yang paling tepat adalah...",
-      "svg": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Figural TIU 2\"><rect x=\"2\" y=\"2\" width=\"116\" height=\"116\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><rect x=\"26\" y=\"26\" width=\"68\" height=\"68\" rx=\"6\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"3.5\"/><line x1=\"60\" y1=\"26\" x2=\"60\" y2=\"94\" stroke=\"#0f766e\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><circle cx=\"43\" cy=\"60\" r=\"5\" fill=\"#dc2626\"/></svg>",
-      "options": [
-        "Titik berada di sisi kiri sumbu simetri dan berpindah secara teratur antar-tahap",
-        "Garis putus-putus menandakan bingkai tidak boleh dirotasi",
-        "Jumlah titik selalu bertambah dua kali lipat tiap langkah",
-        "Bentuk persegi berubah menjadi trapesium pada tahap berikutnya"
-      ],
-      "scores": [5, 0, 0, 0],
-      "answerIndex": 0,
-      "rationale": "Posisi relatif elemen terhadap sumbu simetri menjadi kunci utama pada soal matriks figural."
-    },
-    {
-      "id": "TIU_T2_02",
-      "tier": 2,
-      "topic": "Silogisme",
-      "reference": "Kisi-kisi SKD TIU • Verbal",
-      "question": "Semua larutan standar primer ditimbang dengan neraca terkalibrasi. Zat X tidak ditimbang dengan neraca terkalibrasi. Simpulan yang sah adalah...",
-      "svg": "",
-      "options": [
-        "Zat X pasti bukan senyawa kimia murni",
-        "Zat X tidak dapat dipastikan sebagai larutan standar primer sesuai aturan tersebut",
-        "Neraca terkalibrasi selalu menghasilkan galat nol",
-        "Zat X harus dimusnahkan"
-      ],
-      "scores": [0, 5, 0, 0],
-      "answerIndex": 1,
-      "rationale": "Berdasarkan modus tollens, jika syarat tidak terpenuhi maka kesimpulan kelas tersebut tidak sah."
-    },
-    {
-      "id": "TIU_T3_01",
-      "tier": 3,
-      "topic": "Figural Rotasi",
-      "reference": "Kisi-kisi SKD TIU • Figural",
-      "question": "Perhatikan pola lingkaran dan vektor arah berikut. Pola konsisten yang tepat menggambarkan tahap lanjutan adalah...",
-      "svg": "<svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"Figural TIU 3\"><rect x=\"2\" y=\"2\" width=\"116\" height=\"116\" rx=\"10\" fill=\"#ffffff\" stroke=\"#cbd5e1\"/><circle cx=\"60\" cy=\"60\" r=\"34\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"3.5\"/><line x1=\"60\" y1=\"60\" x2=\"88\" y2=\"32\" stroke=\"#dc2626\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"60\" r=\"4\" fill=\"#0f172a\"/></svg>",
-      "options": [
-        "Arah vektor bergeser menurut sudut tetap pada pusat lingkaran",
-        "Jari-jari lingkaran menyusut setengahnya setiap putaran",
-        "Pusat lingkaran berpindah ke tepi luar kanvas",
-        "Vektor menghilang pada sudut kelipatan 45°"
-      ],
-      "scores": [5, 0, 0, 0],
-      "answerIndex": 0,
-      "rationale": "Sudut radial pada lingkaran berubah secara teratur tanpa mengubah titik pusat."
-    },
-    {
-      "id": "TIU_T3_02",
-      "tier": 3,
-      "topic": "Perbandingan",
-      "reference": "Kisi-kisi SKD TIU • Numerik",
-      "question": "Sebanyak 150 mL larutan induk diencerkan menjadi 600 mL. Faktor pengencerannya adalah...",
-      "svg": "",
-      "options": [
-        "2×",
-        "3×",
-        "4×",
-        "6×"
-      ],
-      "scores": [0, 0, 5, 0],
-      "answerIndex": 2,
-      "rationale": "Faktor pengenceran = V_akhir / V_awal = 600 / 150 = 4×."
-    }
-  ]
-}
+[
+  {
+    "id": "TIU_LOG_01",
+    "tier": 1,
+    "topic": "Silogisme & Fallacy",
+    "reference": "SKD TIU • Affirming the Consequent",
+    "question": "Premis 1: Jika peserta lolos seleksi administrasi, maka ia berhak mengikuti SKD. Premis 2: Budi berhak mengikuti SKD. Kesimpulan 'Budi pasti lolos seleksi administrasi' bernilai...",
+    "svg": "",
+    "options": [
+      "Tidak sah (kekeliruan mengafirmasi konsekuen / affirming the consequent)",
+      "Sah secara mutlak berdasarkan modus ponens",
+      "Sah jika Budi memiliki sertifikat pendukung",
+      "Tidak sah karena melanggar modus tollens"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "P → Q dan Q tidak menjamin P. Bisa saja ada jalur khusus atau pengecualian lain yang memicu Q."
+  },
+  {
+    "id": "TIU_LOG_02",
+    "tier": 1,
+    "topic": "Silogisme & Fallacy",
+    "reference": "SKD TIU • Denying the Antecedent",
+    "question": "Premis 1: Jika pegawai berstatus CPNS aktif, maka ia mendapat tunjangan jabatan fungsional sesuai ketentuan. Premis 2: Rina bukan CPNS aktif. Simpulan yang tepat adalah...",
+    "svg": "",
+    "options": [
+      "Premis tidak cukup untuk memastikan status tunjangan Rina secara mutlak dari aturan tersebut",
+      "Rina pasti tidak menerima tunjangan apa pun",
+      "Rina pasti berstatus PPNPN",
+      "Premis 1 dan 2 saling bertentangan"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Mengingkari anteseden (¬P) dari P → Q tidak otomatis menghasilkan ¬Q (denying the antecedent)."
+  },
+  {
+    "id": "TIU_LOG_03",
+    "tier": 2,
+    "topic": "Modus Tollens Berlapis",
+    "reference": "SKD TIU • Deduksi Rantai",
+    "question": "Premis 1: Jika dokumen terverifikasi, maka nomor registrasi terbit. Premis 2: Jika nomor registrasi terbit, maka jadwal ujian tampil di portal. Premis 3: Jadwal ujian tidak tampil di portal. Kesimpulan sah adalah...",
+    "svg": "",
+    "options": [
+      "Dokumen tidak terverifikasi",
+      "Nomor registrasi tetap terbit namun tertunda",
+      "Portal sedang mengalami gangguan permanen",
+      "Peserta dinyatakan gugur administrasi"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Rantai P → Q → R dengan ¬R menghasilkan ¬P melalui modus tollens berantai."
+  },
+  {
+    "id": "TIU_LOG_04",
+    "tier": 2,
+    "topic": "Premis Berlapis",
+    "reference": "SKD TIU • Ekuivalensi Implikasi",
+    "question": "Pernyataan: 'Jika audit internal selesai, maka berita acara ditandatangani.' Pernyataan yang ekuivalen secara logika adalah...",
+    "svg": "",
+    "options": [
+      "Jika berita acara tidak ditandatangani, maka audit internal belum selesai",
+      "Jika berita acara ditandatangani, maka audit internal selesai",
+      "Jika audit internal belum selesai, maka berita acara tidak ditandatangani",
+      "Berita acara ditandatangani dan audit internal belum selesai"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Kontraposisi (¬Q → ¬P) selalu ekuivalen dengan implikasi asal (P → Q)."
+  },
+  {
+    "id": "TIU_LOG_05",
+    "tier": 2,
+    "topic": "Penalaran Analitis",
+    "reference": "SKD TIU • Syarat & Kelembagaan",
+    "question": "Dalam rapat koordinasi, setiap anggota DPRD wajib hadir jika agenda menyangkut APBD. Hari ini agenda menyangkut APBD, namun Dino tidak hadir. Kesimpulan paling sah adalah...",
+    "svg": "",
+    "options": [
+      "Dino bukan anggota DPRD (atau terdapat pelanggaran kewajiban hadir)",
+      "Agenda hari ini bukan APBD",
+      "Rapat otomatis dibatalkan",
+      "Semua anggota DPRD absen"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Berdasarkan modus tollens, tidak terpenuhinya konsekuen (tidak hadir) menggugurkan anteseden (anggota DPRD pada agenda tersebut)."
+  },
+  {
+    "id": "TIU_LOG_06",
+    "tier": 3,
+    "topic": "Disjungsi & Negasi",
+    "reference": "SKD TIU • Hukum De Morgan",
+    "question": "Ingkaran (negasi) dari pernyataan 'Peserta lulus SKD dan memenuhi ambang batas SKB' adalah...",
+    "svg": "",
+    "options": [
+      "Peserta tidak lulus SKD atau tidak memenuhi ambang batas SKB",
+      "Peserta tidak lulus SKD dan tidak memenuhi ambang batas SKB",
+      "Peserta lulus SKD atau tidak memenuhi ambang batas SKB",
+      "Peserta tidak lulus SKD maka gugur"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Menurut hukum De Morgan, ¬(P ∧ Q) ≡ (¬P ∨ ¬Q)."
+  },
+  {
+    "id": "TIU_FIG_07",
+    "tier": 2,
+    "topic": "Figural Serial",
+    "reference": "SKD TIU • Multi-Panel SVG",
+    "question": "Perhatikan urutan 3 panel berikut. Pola perubahan penanda di panel ke-4 yang paling konsisten adalah...",
+    "svg": "<svg viewBox=\"0 0 360 100\" role=\"img\" aria-label=\"Serial figural 3 panel\"><rect x=\"4\" y=\"8\" width=\"84\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"46\" cy=\"50\" r=\"24\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"46\" y1=\"50\" x2=\"46\" y2=\"26\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"98\" y=\"8\" width=\"84\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"140\" cy=\"50\" r=\"24\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"140\" y1=\"50\" x2=\"164\" y2=\"50\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"192\" y=\"8\" width=\"84\" height=\"84\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"234\" cy=\"50\" r=\"24\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"234\" y1=\"50\" x2=\"234\" y2=\"74\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"286\" y=\"8\" width=\"70\" height=\"84\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"321\" y=\"57\" text-anchor=\"middle\" font-size=\"24\" fill=\"#475569\">?</text></svg>",
+    "options": [
+      "Jarum merah menunjuk ke arah kiri (jam 9) dengan lingkaran tetap",
+      "Jarum merah kembali ke atas (jam 12) tanpa perubahan",
+      "Lingkaran berubah menjadi persegi",
+      "Jarum merah menghilang"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Jarum berputar 90° searah jarum jam tiap panel: jam 12 → jam 3 → jam 6 → jam 9."
+  },
+  {
+    "id": "TIU_FIG_08",
+    "tier": 3,
+    "topic": "Figural Matriks",
+    "reference": "SKD TIU • Grid 2x2 SVG",
+    "question": "Pada matriks 2×2 berikut, baris atas dan bawah mengikuti aturan jumlah titik yang sama. Elemen yang tepat untuk menggantikan tanda tanya adalah...",
+    "svg": "<svg viewBox=\"0 0 220 150\" role=\"img\" aria-label=\"Matriks figural 2x2\"><rect x=\"8\" y=\"8\" width=\"96\" height=\"62\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"36\" cy=\"39\" r=\"6\" fill=\"#0f172a\"/><circle cx=\"76\" cy=\"39\" r=\"6\" fill=\"#0f172a\"/><rect x=\"116\" y=\"8\" width=\"96\" height=\"62\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"164\" cy=\"39\" r=\"6\" fill=\"#0f172a\"/><rect x=\"8\" y=\"80\" width=\"96\" height=\"62\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"56\" cy=\"111\" r=\"6\" fill=\"#0f172a\"/><rect x=\"116\" y=\"80\" width=\"96\" height=\"62\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"164\" y=\"119\" text-anchor=\"middle\" font-size=\"22\" fill=\"#475569\">?</text></svg>",
+    "options": [
+      "Dua titik di dalam bingkai (total 3 titik per baris)",
+      "Satu titik di sudut kanan atas",
+      "Kosong tanpa titik",
+      "Empat titik sejajar"
+    ],
+    "scores": [5, 0, 0, 0],
+    "answerIndex": 0,
+    "rationale": "Baris 1 memiliki 2 + 1 = 3 titik; agar baris 2 setara (1 + ? = 3), kotak tanda tanya harus berisi 2 titik."
+  }
+]
