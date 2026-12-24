@@ -1,0 +1,158 @@
+{
+  "category": "SKB_PLP",
+  "questions": [
+    {
+      "id": "SKB_T1_01",
+      "tier": 1,
+      "topic": "RKB & Inventaris",
+      "reference": "Kisi-kisi SKB PLP • Perencanaan RKB",
+      "question": "Dalam menyusun Rencana Kebutuhan Bahan (RKB) untuk satu semester ke depan, seorang PLP Ahli Pertama menerima usulan praktikum dari beberapa mata kuliah. Langkah paling tepat yang harus dilakukan pertama kali sebelum menetapkan daftar pengadaan bahan adalah...",
+      "svg": "",
+      "options": [
+        "Menghitung stok akhir bahan di gudang dan memeriksa tanggal kedaluwarsa serta kondisi fisiknya",
+        "Langsung mengajukan pembelian seluruh bahan sesuai usulan dosen agar tidak terlambat",
+        "Menghapus bahan yang sisa stoknya kurang dari separuh botol tanpa pencatatan",
+        "Menyamakan jumlah pesanan dengan tahun lalu tanpa melihat jumlah rombongan belajar"
+      ],
+      "scores": [5, 0, 0, 0],
+      "answerIndex": 0,
+      "rationale": "Inventarisasi stok aktual, kedaluwarsa, dan kondisi fisik mencegah duplikasi pembelian serta pemborosan anggaran."
+    },
+    {
+      "id": "SKB_T1_02",
+      "tier": 1,
+      "topic": "K3, SDS & Limbah B3",
+      "reference": "Kisi-kisi SKB PLP • Pengenceran Asam",
+      "question": "Seorang analis hendak melakukan pengenceran asam sulfat pekat (H2SO4) 98% menjadi larutan encer di dalam ruang asam. Prosedur keselamatan kerja yang paling benar untuk mencegah reaksi eksotermis yang berbahaya adalah...",
+      "svg": "",
+      "options": [
+        "Menuangkan akuades langsung ke dalam H2SO4 pekat sambil diaduk cepat",
+        "Menuangkan asam pekat sedikit demi sedikit melalui dinding labu ke dalam akuades sambil diaduk perlahan",
+        "Mencampurkan keduanya dalam gelas ukur tertutup rapat lalu dikocok",
+        "Memanaskan akuades terlebih dahulu sebelum menambahkan H2SO4 pekat"
+      ],
+      "scores": [0, 5, 0, 0],
+      "answerIndex": 1,
+      "rationale": "Asam ditambahkan ke air (bukan sebaliknya) agar panas pelarutan terserap lebih merata dan mengurangi risiko percikan."
+    },
+    {
+      "id": "SKB_T1_03",
+      "tier": 1,
+      "topic": "K3, SDS & Limbah B3",
+      "reference": "Kisi-kisi SKB PLP • Penyimpanan Bahan",
+      "question": "Saat menyimpan bahan kimia di rak laboratorium, pengelompokan yang paling aman harus didasarkan pada...",
+      "svg": "",
+      "options": [
+        "Urutan abjad nama dagang saja",
+        "Ukuran kemasan botol dari yang terbesar ke terkecil",
+        "Sifat bahaya dan kompatibilitas kimia (misalnya mudah terbakar, korosif, oksidator, beracun)",
+        "Harga perolehan bahan pada tahun berjalan"
+      ],
+      "scores": [0, 0, 5, 0],
+      "answerIndex": 2,
+      "rationale": "Kompatibilitas kimia mencegah reaksi berantai jika terjadi kebocoran atau tumpahan wadah."
+    },
+    {
+      "id": "SKB_T2_01",
+      "tier": 2,
+      "topic": "Kalibrasi Instrumen",
+      "reference": "Kisi-kisi SKB PLP • Neraca Analitik",
+      "question": "Sebuah neraca analitik menunjukkan angka pembacaan yang terus berubah-ubah (tidak stabil) meskipun pintu kaca pelindung sudah ditutup rapat dan tidak ada beban di atas pan. Tindakan pemecahan masalah paling logis yang harus dilakukan PLP adalah...",
+      "svg": "",
+      "options": [
+        "Mengganti sel beban (load cell) secara mandiri tanpa pemeriksaan lingkungan",
+        "Memeriksa kerataan gelembung waterpass, getaran meja, serta adanya sumber panas atau aliran udara AC",
+        "Menurunkan kapasitas maksimum neraca pada menu pengaturan",
+        "Mengabaikan fluktuasi selama selisihnya di bawah 1 gram"
+      ],
+      "scores": [0, 5, 0, 0],
+      "answerIndex": 1,
+      "rationale": "Faktor lingkungan (leveling, getaran, gradien suhu, dan aliran udara) adalah penyebab umum drift neraca analitik."
+    },
+    {
+      "id": "SKB_T2_02",
+      "tier": 2,
+      "topic": "ISO/IEC 17025",
+      "reference": "Kisi-kisi SKB PLP • Buku Log Alat",
+      "question": "Dalam pengelolaan laboratorium berbasis standar mutu ISO/IEC 17025, fungsi utama dari buku log alat (equipment logbook) adalah...",
+      "svg": "",
+      "options": [
+        "Mendokumentasikan riwayat penggunaan, kalibrasi, perawatan, dan kerusakan alat guna menjamin ketertelusuran data",
+        "Menggantikan sertifikat kalibrasi eksternal saat audit berlangsung",
+        "Mencatat daftar hadir mahasiswa praktikum per minggu",
+        "Menentukan harga jual jasa pengujian"
+      ],
+      "scores": [5, 0, 0, 0],
+      "answerIndex": 0,
+      "rationale": "Buku log mendukung ketertelusuran kondisi alat sebelum dan sesudah pengujian."
+    },
+    {
+      "id": "SKB_T2_03",
+      "tier": 2,
+      "topic": "K3, SDS & Limbah B3",
+      "reference": "Kisi-kisi SKB PLP • SDS/MSDS",
+      "question": "Ketika melakukan pengecekan Lembar Data Keselamatan Bahan (SDS/MSDS), bagian manakah yang harus dibaca terlebih dahulu oleh PLP saat terjadi insiden mata mahasiswa terkena percikan reagen kimia?",
+      "svg": "",
+      "options": [
+        "Informasi sifat fisika dan kimia",
+        "Pertimbangan pembuangan limbah",
+        "Tindakan pertolongan pertama pada kecelakaan (First-aid measures)",
+        "Informasi transportasi"
+      ],
+      "scores": [0, 0, 5, 0],
+      "answerIndex": 2,
+      "rationale": "Penanganan darurat awal (irigasimata/pertolongan pertama) harus diakses paling cepat saat paparan terjadi."
+    },
+    {
+      "id": "SKB_T3_01",
+      "tier": 3,
+      "topic": "ISO/IEC 17025",
+      "reference": "Kisi-kisi SKB PLP • Readiness Rate",
+      "question": "Pada evaluasi tahunan laboratorium, ditemukan bahwa dari 20 unit spektrofotometer/alat instrumen, sebanyak 4 unit mengalami kerusakan ringan dan tidak dapat dioperasikan. Berapakah nilai tingkat kesiapan alat (readiness rate) kategori tersebut?",
+      "svg": "",
+      "options": [
+        "20%",
+        "75%",
+        "80%",
+        "90%"
+      ],
+      "scores": [0, 0, 5, 0],
+      "answerIndex": 2,
+      "rationale": "Readiness rate = ((20 - 4) / 20) × 100% = 80%."
+    },
+    {
+      "id": "SKB_T3_02",
+      "tier": 3,
+      "topic": "K3, SDS & Limbah B3",
+      "reference": "Kisi-kisi SKB PLP • Limbah B3",
+      "question": "Dalam pengelolaan limbah bahan kimia di laboratorium pendidikan, limbah organik terhalogenasi (seperti kloroform atau diklorometana) harus dipisahkan dari limbah organik non-halogenasi. Alasan utama pemisahan ini adalah...",
+      "svg": "",
+      "options": [
+        "Limbah terhalogenasi memerlukan metode dan suhu insinerasi khusus serta menghasilkan gas asam korosif saat dibakar",
+        "Limbah non-halogenasi tidak boleh ditampung di jeriken tertutup",
+        "Limbah terhalogenasi dapat langsung dinetralkan dengan air keran",
+        "Keduanya memiliki massa jenis yang sama sehingga sulit dibaca volumenya"
+      ],
+      "scores": [5, 0, 0, 0],
+      "answerIndex": 0,
+      "rationale": "Pencampuran limbah terhalogenasi dengan pelarut umum mempersulit pengolahan dan meningkatkan risiko emisi berbahaya."
+    },
+    {
+      "id": "SKB_T3_03",
+      "tier": 3,
+      "topic": "Green Chemistry",
+      "reference": "Kisi-kisi SKB PLP • Pengembangan Metode",
+      "question": "Saat mengembangkan metode praktikum baru di laboratorium untuk meningkatkan efisiensi dan ramah lingkungan (green chemistry), langkah paling tepat yang dilakukan oleh PLP Ahli Pertama adalah...",
+      "svg": "",
+      "options": [
+        "Menerapkan skala mikro (microscale) atau mengganti pelarut toksik dengan alternatif yang lebih aman setelah validasi bersama dosen pengampu",
+        "Mengurangi jumlah ulangan analisis menjadi satu kali agar lebih hemat",
+        "Menghilangkan tahap blanko dan kontrol kualitas",
+        "Membuang sisa titran ke saluran air tanpa pencatatan"
+      ],
+      "scores": [5, 0, 0, 0],
+      "answerIndex": 0,
+      "rationale": "Prinsip green chemistry tetap menuntut validasi kinerja analitis agar hasil praktikum tetap dapat dipertanggungjawabkan."
+    }
+  ]
+}
