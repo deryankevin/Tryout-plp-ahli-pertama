@@ -408,141 +408,144 @@
     }
 
     function generatePartTier(partId, tier, count = 50) {
-      const topics = TOPICS[partId];
-      const rng = mulberry32(hashSeed(`${partId}_T${tier}`));
-      const usedStems = new Set();
-      const list = [];
+  const topics = TOPICS[partId];
+  const rng = mulberry32(hashSeed(`${partId}_T${tier}`));
+  const usedStems = new Set();
+  const list = [];
 
-      for (let i = 1; i <= count; i++) {
-        const topic = topics[(i + tier * 2) % topics.length];
-        const code = `T${tier}-${partId}-${String(i).padStart(2, '0')}`;
-        let qText = '';
-        let svg = '';
-        let options = [];
-        let scores = [];
-        let reference = '';
-        let rationale = '';
+  for (let i = 1; i <= count; i++) {
+    const topic = topics[(i + tier * 2) % topics.length];
+    const code = `T${tier}-${partId}-${String(i).padStart(2, '0')}`;
+    let qText = '';
+    let svg = '';
+    let options = [];
+    let scores = [];
+    let reference = '';
+    let rationale = '';
 
-        if (partId === 'TWK') {
-          reference = `Kisi-kisi SKD TWK • ${topic}`;
-          const cases = [
-            `Pada penyusunan SOP layanan publik di unit kerja (Paket ${tier}, kasus #${i}), muncul usulan meniadakan ringkasan berbahasa Indonesia demi menghemat ruang cetak. Sikap paling selaras dengan ${topic} adalah...`,
-            `Dalam rapat koordinasi lintas daerah (Paket ${tier}, kasus #${i}), terjadi perbedaan istilah teknis antar-wilayah. Prinsip ${topic} mengarahkan ASN untuk...`,
-            `Saat mengawasi pengadaan barang habis pakai (Paket ${tier}, kasus #${i}), rekan sejawat meminta mengubah berita acara agar sesuai target serapan. Tindakan berintegritas sesuai ${topic} adalah...`
-          ];
-          qText = cases[i % cases.length];
-          options = [
-            `Menegakkan ketentuan konstitusional & transparansi publik secara terdokumentasi`,
-            `Menyetujui penyesuaian informal agar proses administrasi cepat selesai`,
-            `Menunda keputusan tanpa mencatat dasar hukum maupun risiko`,
-            `Menyerahkan tanggung jawab penuh kepada pihak ketiga tanpa verifikasi`
-          ];
-          scores = [5, 0, 0, 0];
-          rationale = `Fokus ${topic} menuntut kepatuhan pada prinsip negara hukum, akuntabilitas, dan kepentingan publik.`;
-        } else if (partId === 'TIU') {
-          reference = `Kisi-kisi SKD TIU • ${topic}`;
-          if (i % 3 === 0) {
-            const deg = ((i * 45 + tier * 30) % 360);
-            qText = `Perhatikan pola figural berikut (Paket ${tier}, soal #${i}). Jika penanda merah berputar searah jarum jam sebesar ${deg === 0 ? 90 : deg}° dari posisi acuan, representasi transformasi yang tepat adalah...`;
-            svg = figuralSvg(i + tier, tier);
-            options = [
-              `Rotasi terukur sesuai arah jarum jam dengan mempertahankan simetri inti`,
-              `Pencerminan vertikal tanpa perubahan sudut acuan`,
-              `Penghapusan titik indikator akibat perubahan bingkai`,
-              `Perbesaran acak tanpa keterkaitan pola sebelumnya`
-            ];
-            scores = [5, 0, 0, 0];
-            rationale = `Soal figural menguji konsistensi rotasi, bentuk dasar, dan jumlah elemen penanda.`;
-          } else if (i % 3 === 1) {
-            const base = 3 + ((i * tier) % 6);
-            const mul = 2;
-            const seq = [base, base * mul, base * mul ** 2, base * mul ** 3];
-            const ans = base * mul ** 4;
-            qText = `Barisan angka (Paket ${tier}, #${i}): ${seq.join(', ')}, ... Nilai suku berikutnya adalah...`;
-            options = [String(ans), String(ans + base), String(ans - mul), String(ans * 2)];
-            scores = [5, 0, 0, 0];
-            rationale = `Pola perkalian tetap r = ${mul}, sehingga suku ke-5 = ${seq[3]} × ${mul} = ${ans}.`;
-          } else {
-            qText = `Premis 1: Semua reagen tervalidasi memiliki label kedaluwarsa jelas. Premis 2: Botol X pada Paket ${tier} (#${i}) tidak memiliki label kedaluwarsa jelas. Simpulan sah adalah...`;
-            options = [
-              `Botol X tidak dapat dipastikan sebagai reagen tervalidasi siap pakai`,
-              `Botol X pasti sudah kedaluwarsa lebih dari satu tahun`,
-              `Label kedaluwarsa tidak memengaruhi akurasi analisis`,
-              `Seluruh stok di lemari asam harus dimusnahkan`
-            ];
-            scores = [5, 0, 0, 0];
-            rationale = `Modus tollens: jika P maka Q; bukan Q, maka bukan P.`;
-          }
-        } else if (partId === 'TKP') {
-          reference = `Kisi-kisi SKD TKP • ${topic}`;
-          qText = `Di laboratorium pendidikan (Paket ${tier}, skenario #${i}), antrean mahasiswa praktikum menumpuk akibat kendala akses sistem informasi. Langkah yang paling tepat dalam aspek ${topic} adalah...`;
-          options = [
-            `Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata kendala ke tim TI`,
-            `Menjelaskan batas kuota dengan sopan sambil menawarkan jadwal pengganti terdekat`,
-            `Menyelesaikan sesi yang ada lalu menutup loket tepat waktu`,
-            `Meminta mahasiswa menunggu tanpa informasi status yang jelas`
-          ];
-          scores = [5, 4, 2, 1];
-          rationale = `Skoring TKP bertingkat 1–5: opsi terbaik mengombinasikan layanan proaktif, transparansi, dan koordinasi lintas unit.`;
-        } else {
-          reference = `Kisi-kisi SKB PLP • ${topic}`;
-          const total = 18 + (i % 10);
-          const rusak = (i % 4) + 1;
-          const rate = (((total - rusak) / total) * 100).toFixed(1);
-          qText = i % 2 === 0
-            ? `Pada evaluasi mutu (Paket ${tier}, #${i} • ${topic}), dari ${total} unit instrumen, ${rusak} unit tidak layak pakai. Readiness rate alat tersebut adalah...`
-            : `Sebagai PLP Ahli Pertama (Paket ${tier}, #${i} • ${topic}), tindakan paling tepat saat menemukan penyimpangan prosedur kerja adalah...`;
-          options = i % 2 === 0
-            ? [`${rate}%`, `${((rusak / total) * 100).toFixed(1)}%`, '100.0%', `${(100 - Number(rate)).toFixed(1)}%`]
-            : [
-                `Menghentikan penggunaan sementara, mencatat di log/ketidaksesuaian, dan melakukan verifikasi ulang`,
-                `Melanjutkan pengujian dengan estimasi faktor koreksi pribadi`,
-                `Menghapus catatan penyimpangan agar tidak menghambat jadwal`,
-                `Menunggu audit tahunan berikutnya tanpa tindakan korektif`
-              ];
-          scores = [5, 0, 0, 0];
-          rationale = i % 2 === 0
-            ? `Readiness rate = ((${total} - ${rusak}) / ${total}) × 100% = ${rate}%.`
-            : `Sesuai prinsip ISO/IEC 17025 & K3 lab, ketidaksesuaian harus diisolasi dan ditelusuri dampaknya.`;
-        }
-
-        const keyTarget = (i + tier) % options.length;
-        const paired = options.map((text, idx) => ({ text, score: scores[idx] }));
-        if (partId !== 'TKP') {
-          const bestIdx = paired.findIndex((o) => o.score === 5);
-          if (bestIdx !== -1 && keyTarget !== bestIdx) {
-            [paired[bestIdx], paired[keyTarget]] = [paired[keyTarget], paired[bestIdx]];
-          }
-        } else {
-          for (let j = paired.length - 1; j > 0; j--) {
-            const k = Math.floor(rng() * (j + 1));
-            [paired[j], paired[k]] = [paired[k], paired[j]];
-          }
-        }
-
-        if (usedStems.has(qText)) qText = `${qText} [${code}]`;
-        usedStems.add(qText);
-
-        const maxScore = Math.max(...paired.map((o) => o.score));
-        list.push({
-          id: `${partId}_T${tier}_${i}`,
-          no: i,
-          tier,
-          part: partId,
-          topic,
-          reference,
-          isTkp: partId === 'TKP',
-          question: qText,
-          svg,
-          options: paired.map((o) => o.text),
-          scores: paired.map((o) => o.score),
-          answerIndex: paired.findIndex((o) => o.score === maxScore),
-          rationale
-        });
+    if (partId === 'TWK') {
+      reference = `SKD TWK • ${topic}`;
+      const cases = [
+        `Pada penyusunan SOP layanan publik di unit kerja, muncul usulan meniadakan ringkasan berbahasa Indonesia demi menghemat ruang cetak. Sikap paling selaras dengan ${topic} adalah...`,
+        `Dalam rapat koordinasi lintas daerah, terjadi perbedaan istilah teknis antar-wilayah. Prinsip ${topic} mengarahkan ASN untuk...`,
+        `Saat mengawasi pengadaan barang habis pakai, rekan sejawat meminta mengubah berita acara agar sesuai target serapan. Tindakan berintegritas sesuai ${topic} adalah...`
+      ];
+      qText = cases[(i + tier) % cases.length];
+      options = [
+        `Menegakkan ketentuan konstitusional & transparansi publik secara terdokumentasi`,
+        `Menyetujui penyesuaian informal agar proses administrasi cepat selesai`,
+        `Menunda keputusan tanpa mencatat dasar hukum maupun risiko`,
+        `Menyerahkan tanggung jawab penuh kepada pihak ketiga tanpa verifikasi`
+      ];
+      scores = [5, 0, 0, 0];
+      rationale = `Fokus ${topic} menuntut kepatuhan pada prinsip negara hukum, akuntabilitas, dan kepentingan publik.`;
+    } else if (partId === 'TIU') {
+      reference = `SKD TIU • ${topic}`;
+      if (i % 3 === 0) {
+        const deg = ((i * 45 + tier * 30) % 360) || 90;
+        qText = `Perhatikan pola figural berikut. Jika penanda merah berputar searah jarum jam sebesar ${deg}° dari posisi acuan, representasi transformasi yang tepat adalah...`;
+        svg = figuralSvg(i + tier, tier);
+        options = [
+          `Rotasi terukur sesuai arah jarum jam dengan mempertahankan simetri inti`,
+          `Pencerminan vertikal tanpa perubahan sudut acuan`,
+          `Penghapusan titik indikator akibat perubahan bingkai`,
+          `Perbesaran acak tanpa keterkaitan pola sebelumnya`
+        ];
+        scores = [5, 0, 0, 0];
+        rationale = `Soal figural menguji konsistensi rotasi, bentuk dasar, dan jumlah elemen penanda.`;
+      } else if (i % 3 === 1) {
+        const base = 3 + ((i * tier) % 6);
+        const mul = 2;
+        const seq = [base, base * mul, base * mul ** 2, base * mul ** 3];
+        const ans = base * mul ** 4;
+        qText = `Barisan angka: ${seq.join(', ')}, ... Nilai suku berikutnya adalah...`;
+        options = [String(ans), String(ans + base), String(ans - mul), String(ans * 2)];
+        scores = [5, 0, 0, 0];
+        rationale = `Pola perkalian tetap r = ${mul}, sehingga suku ke-5 = ${seq[3]} × ${mul} = ${ans}.`;
+      } else {
+        qText = `Premis 1: Semua reagen tervalidasi memiliki label kedaluwarsa jelas. Premis 2: Botol uji tidak memiliki label kedaluwarsa jelas. Simpulan sah adalah...`;
+        options = [
+          `Botol uji tidak dapat dipastikan sebagai reagen tervalidasi siap pakai`,
+          `Botol uji pasti sudah kedaluwarsa lebih dari satu tahun`,
+          `Label kedaluwarsa tidak memengaruhi akurasi analisis`,
+          `Seluruh stok di lemari asam harus dimusnahkan`
+        ];
+        scores = [5, 0, 0, 0];
+        rationale = `Modus tollens: jika P maka Q; bukan Q, maka bukan P.`;
       }
-      return list;
+    } else if (partId === 'TKP') {
+      reference = `SKD TKP • ${topic}`;
+      qText = `Di laboratorium pendidikan, antrean mahasiswa praktikum menumpuk akibat kendala akses sistem informasi. Langkah yang paling tepat dalam aspek ${topic} adalah...`;
+      options = [
+        `Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata kendala ke tim TI`,
+        `Menjelaskan batas kuota dengan sopan sambil menawarkan jadwal pengganti terdekat`,
+        `Menyelesaikan sesi yang ada lalu menutup loket tepat waktu`,
+        `Meminta mahasiswa menunggu tanpa informasi status yang jelas`
+      ];
+      scores = [5, 4, 2, 1];
+      rationale = `Skoring TKP bertingkat 1–5: opsi terbaik mengombinasikan layanan proaktif, transparansi, dan koordinasi lintas unit.`;
+    } else {
+      reference = `SKB PLP • ${topic}`;
+      const total = 18 + (i % 10);
+      const rusak = (i % 4) + 1;
+      const rate = (((total - rusak) / total) * 100).toFixed(1);
+      qText = i % 2 === 0
+        ? `Pada evaluasi mutu ${topic}, dari ${total} unit instrumen, ${rusak} unit tidak layak pakai. Readiness rate alat tersebut adalah...`
+        : `Sebagai PLP Ahli Pertama pada aspek ${topic}, tindakan paling tepat saat menemukan penyimpangan prosedur kerja adalah...`;
+      options = i % 2 === 0
+        ? [`${rate}%`, `${((rusak / total) * 100).toFixed(1)}%`, '100.0%', `${(100 - Number(rate)).toFixed(1)}%`]
+        : [
+            `Menghentikan penggunaan sementara, mencatat di log/ketidaksesuaian, dan melakukan verifikasi ulang`,
+            `Melanjutkan pengujian dengan estimasi faktor koreksi pribadi`,
+            `Menghapus catatan penyimpangan agar tidak menghambat jadwal`,
+            `Menunggu audit tahunan berikutnya tanpa tindakan korektif`
+          ];
+      scores = [5, 0, 0, 0];
+      rationale = i % 2 === 0
+        ? `Readiness rate = ((${total} - ${rusak}) / ${total}) × 100% = ${rate}%.`
+        : `Sesuai prinsip ISO/IEC 17025 & K3 lab, ketidaksesuaian harus diisolasi dan ditelusuri dampaknya.`;
     }
 
+    const keyTarget = (i + tier) % options.length;
+    const paired = options.map((text, idx) => ({ text, score: scores[idx] }));
+    if (partId !== 'TKP') {
+      const bestIdx = paired.findIndex((o) => o.score === 5);
+      if (bestIdx !== -1 && keyTarget !== bestIdx) {
+        [paired[bestIdx], paired[keyTarget]] = [paired[keyTarget], paired[bestIdx]];
+      }
+    } else {
+      for (let j = paired.length - 1; j > 0; j--) {
+        const k = Math.floor(rng() * (j + 1));
+        [paired[j], paired[k]] = [paired[k], paired[j]];
+      }
+    }
+
+    let candidate = qText;
+    let suffix = 2;
+    while (usedStems.has(`${partId}|${candidate}`)) {
+      candidate = `${qText} (${code}-${suffix++})`;
+    }
+    usedStems.add(`${partId}|${candidate}`);
+
+    const maxScore = Math.max(...paired.map((o) => o.score));
+    list.push({
+      id: `${partId}_T${tier}_${i}`,
+      no: i,
+      tier,
+      part: partId,
+      topic,
+      reference,
+      isTkp: partId === 'TKP',
+      question: candidate,
+      svg,
+      options: paired.map((o) => o.text),
+      scores: paired.map((o) => o.score),
+      answerIndex: paired.findIndex((o) => o.score === maxScore),
+      rationale
+    });
+  }
+  return list;
+}
     const BANK = { 1: {}, 2: {}, 3: {} };
     [1, 2, 3].forEach((t) => {
       PARTS.forEach((p) => { BANK[t][p.id] = generatePartTier(p.id, t, 50); });
