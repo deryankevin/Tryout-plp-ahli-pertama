@@ -1,0 +1,30 @@
+name: Generate Bank Soal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Jalankan generator bank soal
+        run: node generate-bank.js
+
+      - name: Commit file JSON ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add SKD_TWK_250.json SKD_TIU_250.json SKB_PLP_250.json CAT_SIMULASI_400.json
+          git diff --cached --quiet || git commit -m "Update bank soal JSON otomatis"
+          git push
