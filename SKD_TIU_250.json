@@ -1,0 +1,318 @@
+{
+  "category": "SKD_TIU",
+  "mode": "latihan",
+  "questions": [
+    {
+      "id": "LAT250_TIU_001",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Numerik & Deret",
+      "reference": "SKD TIU • Kuantitatif",
+      "question": "Tentukan suku berikutnya dari barisan: 3, 8, 13, 18, ...",
+      "svg": "",
+      "options": [
+        "23",
+        "28",
+        "22",
+        "46"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Selisih tetap b = 5, sehingga suku ke-5 adalah 23."
+    },
+    {
+      "id": "LAT250_TIU_002",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Figural Serial",
+      "reference": "SKD TIU • SVG Multi-Panel",
+      "question": "Perhatikan pola rotasi 90 derajat searah jarum jam pada deret panel berikut. Kesimpulan transformasi yang tepat adalah...",
+      "svg": "<svg viewBox=\"0 0 220 80\" role=\"img\" aria-label=\"Figural 2\"><rect x=\"4\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"36\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"36\" y1=\"40\" x2=\"54\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"110\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"184\" y=\"47\" text-anchor=\"middle\" font-size=\"20\" fill=\"#475569\">?</text></svg>",
+      "options": [
+        "Rotasi mempertahankan bentuk dasar dan konsistensi penanda",
+        "Pencerminan menghapus seluruh penanda arah",
+        "Bentuk berubah menjadi persegi tanpa dasar aturan",
+        "Penanda keluar dari bidang acuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Transformasi figural menjaga geometri inti sambil mengikuti arah rotasi."
+    },
+    {
+      "id": "LAT250_TIU_003",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Silogisme & Fallacy",
+      "reference": "SKD TIU • Deduksi",
+      "question": "Premis ke-3: Jika prosedur kalibrasi terpenuhi, maka sertifikat terbit. Pada kasus uji ini, sertifikat terbit dengan catatan pengecualian #3. Evaluasi yang tepat adalah...",
+      "svg": "",
+      "options": [
+        "Tidak dapat dipastikan mutlak karena berpotensi affirming the consequent",
+        "Pasti sah tanpa perlu meninjau syarat awal",
+        "Membatalkan seluruh prosedur secara otomatis",
+        "Menunjukkan premis saling bertentangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Konsekuen yang muncul tidak selalu membuktikan anteseden terpenuhi secara tunggal."
+    },
+    {
+      "id": "LAT250_TIU_004",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Numerik & Deret",
+      "reference": "SKD TIU • Kuantitatif",
+      "question": "Tentukan suku berikutnya dari barisan: 6, 10, 14, 18, ...",
+      "svg": "",
+      "options": [
+        "22",
+        "26",
+        "21",
+        "44"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Selisih tetap b = 4, sehingga suku ke-5 adalah 22."
+    },
+    {
+      "id": "LAT250_TIU_005",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Figural Serial",
+      "reference": "SKD TIU • SVG Multi-Panel",
+      "question": "Perhatikan pola rotasi 225 derajat searah jarum jam pada deret panel berikut. Kesimpulan transformasi yang tepat adalah...",
+      "svg": "<svg viewBox=\"0 0 220 80\" role=\"img\" aria-label=\"Figural 5\"><rect x=\"4\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"36\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"36\" y1=\"40\" x2=\"54\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"110\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"184\" y=\"47\" text-anchor=\"middle\" font-size=\"20\" fill=\"#475569\">?</text></svg>",
+      "options": [
+        "Rotasi mempertahankan bentuk dasar dan konsistensi penanda",
+        "Pencerminan menghapus seluruh penanda arah",
+        "Bentuk berubah menjadi persegi tanpa dasar aturan",
+        "Penanda keluar dari bidang acuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Transformasi figural menjaga geometri inti sambil mengikuti arah rotasi."
+    },
+    {
+      "id": "LAT250_TIU_006",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Silogisme & Fallacy",
+      "reference": "SKD TIU • Deduksi",
+      "question": "Premis ke-6: Jika prosedur kalibrasi terpenuhi, maka sertifikat terbit. Pada kasus uji ini, sertifikat terbit dengan catatan pengecualian #6. Evaluasi yang tepat adalah...",
+      "svg": "",
+      "options": [
+        "Tidak dapat dipastikan mutlak karena berpotensi affirming the consequent",
+        "Pasti sah tanpa perlu meninjau syarat awal",
+        "Membatalkan seluruh prosedur secara otomatis",
+        "Menunjukkan premis saling bertentangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Konsekuen yang muncul tidak selalu membuktikan anteseden terpenuhi secara tunggal."
+    },
+    {
+      "id": "LAT250_TIU_007",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Numerik & Deret",
+      "reference": "SKD TIU • Kuantitatif",
+      "question": "Tentukan suku berikutnya dari barisan: 9, 12, 15, 18, ...",
+      "svg": "",
+      "options": [
+        "21",
+        "24",
+        "20",
+        "42"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Selisih tetap b = 3, sehingga suku ke-5 adalah 21."
+    },
+    {
+      "id": "LAT250_TIU_008",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Figural Serial",
+      "reference": "SKD TIU • SVG Multi-Panel",
+      "question": "Perhatikan pola rotasi 45 derajat searah jarum jam pada deret panel berikut. Kesimpulan transformasi yang tepat adalah...",
+      "svg": "<svg viewBox=\"0 0 220 80\" role=\"img\" aria-label=\"Figural 8\"><rect x=\"4\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"36\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"36\" y1=\"40\" x2=\"54\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"110\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"184\" y=\"47\" text-anchor=\"middle\" font-size=\"20\" fill=\"#475569\">?</text></svg>",
+      "options": [
+        "Rotasi mempertahankan bentuk dasar dan konsistensi penanda",
+        "Pencerminan menghapus seluruh penanda arah",
+        "Bentuk berubah menjadi persegi tanpa dasar aturan",
+        "Penanda keluar dari bidang acuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Transformasi figural menjaga geometri inti sambil mengikuti arah rotasi."
+    },
+    {
+      "id": "LAT250_TIU_009",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Silogisme & Fallacy",
+      "reference": "SKD TIU • Deduksi",
+      "question": "Premis ke-9: Jika prosedur kalibrasi terpenuhi, maka sertifikat terbit. Pada kasus uji ini, sertifikat terbit dengan catatan pengecualian #9. Evaluasi yang tepat adalah...",
+      "svg": "",
+      "options": [
+        "Tidak dapat dipastikan mutlak karena berpotensi affirming the consequent",
+        "Pasti sah tanpa perlu meninjau syarat awal",
+        "Membatalkan seluruh prosedur secara otomatis",
+        "Menunjukkan premis saling bertentangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Konsekuen yang muncul tidak selalu membuktikan anteseden terpenuhi secara tunggal."
+    },
+    {
+      "id": "LAT250_TIU_010",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Numerik & Deret",
+      "reference": "SKD TIU • Kuantitatif",
+      "question": "Tentukan suku berikutnya dari barisan: 12, 21, 30, 39, ...",
+      "svg": "",
+      "options": [
+        "48",
+        "57",
+        "47",
+        "96"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Selisih tetap b = 9, sehingga suku ke-5 adalah 48."
+    },
+    {
+      "id": "LAT250_TIU_011",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Figural Serial",
+      "reference": "SKD TIU • SVG Multi-Panel",
+      "question": "Perhatikan pola rotasi 180 derajat searah jarum jam pada deret panel berikut. Kesimpulan transformasi yang tepat adalah...",
+      "svg": "<svg viewBox=\"0 0 220 80\" role=\"img\" aria-label=\"Figural 11\"><rect x=\"4\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"36\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"36\" y1=\"40\" x2=\"54\" y2=\"40\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"78\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#fff\" stroke=\"#cbd5e1\"/><circle cx=\"110\" cy=\"40\" r=\"18\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><rect x=\"152\" y=\"6\" width=\"64\" height=\"68\" rx=\"6\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"184\" y=\"47\" text-anchor=\"middle\" font-size=\"20\" fill=\"#475569\">?</text></svg>",
+      "options": [
+        "Rotasi mempertahankan bentuk dasar dan konsistensi penanda",
+        "Pencerminan menghapus seluruh penanda arah",
+        "Bentuk berubah menjadi persegi tanpa dasar aturan",
+        "Penanda keluar dari bidang acuan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Transformasi figural menjaga geometri inti sambil mengikuti arah rotasi."
+    },
+    {
+      "id": "LAT250_TIU_012",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Silogisme & Fallacy",
+      "reference": "SKD TIU • Deduksi",
+      "question": "Premis ke-12: Jika prosedur kalibrasi terpenuhi, maka sertifikat terbit. Pada kasus uji ini, sertifikat terbit dengan catatan pengecualian #12. Evaluasi yang tepat adalah...",
+      "svg": "",
+      "options": [
+        "Tidak dapat dipastikan mutlak karena berpotensi affirming the consequent",
+        "Pasti sah tanpa perlu meninjau syarat awal",
+        "Membatalkan seluruh prosedur secara otomatis",
+        "Menunjukkan premis saling bertentangan"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Konsekuen yang muncul tidak selalu membuktikan anteseden terpenuhi secara tunggal."
+    },
+    {
+      "id": "LAT250_TIU_013",
+      "tier": 1,
+      "mode": "latihan",
+      "part": "TIU",
+      "topic": "Numerik & Deret",
+      "reference": "SKD TIU • Kuantitatif",
+      "question": "Tentukan suku berikutnya dari barisan: 2, 10, 18, 26, ...",
+      "svg": "",
+      "options": [
+        "34",
+        "42",
+        "33",
+        "68"
+      ],
+      "scores": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "answerIndex": 0,
+      "rationale": "Selisih tetap b = 8, sehingga suku ke-5 adalah 34."
+    }
+  ]
+}
