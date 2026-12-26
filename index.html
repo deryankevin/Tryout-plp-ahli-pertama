@@ -322,7 +322,7 @@
       <section id="catSection" class="hidden">
         <div class="cat-bar">
           <div>
-            <strong>Simulasi CAT (Anti-Bocor: Kunci & Pembahasan Terkunci Sampai Submit)</strong>
+            <strong>Simulasi CAT (Anti-Bocor: Kunci &amp; Pembahasan Terkunci Sampai Submit)</strong>
             <div style="font-size:12px;color:var(--muted);">
               Skoring CAT: TWK/TIU benar = 5, salah/kosong = 0 • TKP skor 1–5, kosong = 0 • Shortcut: A–E / 1–5 &amp; Panah ←/→
             </div>
@@ -368,6 +368,22 @@
       SKB: ['RKB & Inventaris', 'Kalibrasi Instrumen', 'K3, SDS & Limbah B3', 'ISO/IEC 17025', 'Green Chemistry']
     };
 
+    function defaultState() {
+      return {
+        mode: 'latihan',
+        tier: 1,
+        part: 'TWK',
+        filter: 'all',
+        passingGrade: { TWK: 65, TIU: 80, TKP: 166 },
+        answers: {},
+        doubt: {},
+        showKey: {},
+        showExplain: {},
+        cat: null,
+        history: []
+      };
+    }
+
     function hashSeed(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
@@ -408,335 +424,335 @@
     }
 
     function generatePartTier(partId, tier, count = 50) {
-  const topics = TOPICS[partId];
-  const rng = mulberry32(hashSeed(`${partId}_T${tier}`));
-  const usedStems = new Set();
-  const list = [];
+      const topics = TOPICS[partId];
+      const rng = mulberry32(hashSeed(`${partId}_T${tier}`));
+      const usedStems = new Set();
+      const list = [];
 
-  for (let i = 1; i <= count; i++) {
-    const topic = topics[(i + tier * 2) % topics.length];
-    const code = `T${tier}-${partId}-${String(i).padStart(2, '0')}`;
-    let qText = '';
-    let svg = '';
-    let options = [];
-    let scores = [];
-    let reference = '';
-    let rationale = '';
+      for (let i = 1; i <= count; i++) {
+        const topic = topics[(i + tier * 2) % topics.length];
+        const code = `T${tier}-${partId}-${String(i).padStart(2, '0')}`;
+        let qText = '';
+        let svg = '';
+        let options = [];
+        let scores = [];
+        let reference = '';
+        let rationale = '';
 
-    if (partId === 'TWK') {
-      reference = `SKD TWK • ${topic}`;
-      const cases = [
-        `Pada penyusunan SOP layanan publik di unit kerja, muncul usulan meniadakan ringkasan berbahasa Indonesia demi menghemat ruang cetak. Sikap paling selaras dengan ${topic} adalah...`,
-        `Dalam rapat koordinasi lintas daerah, terjadi perbedaan istilah teknis antar-wilayah. Prinsip ${topic} mengarahkan ASN untuk...`,
-        `Saat mengawasi pengadaan barang habis pakai, rekan sejawat meminta mengubah berita acara agar sesuai target serapan. Tindakan berintegritas sesuai ${topic} adalah...`
-      ];
-      qText = cases[(i + tier) % cases.length];
-      options = [
-        `Menegakkan ketentuan konstitusional & transparansi publik secara terdokumentasi`,
-        `Menyetujui penyesuaian informal agar proses administrasi cepat selesai`,
-        `Menunda keputusan tanpa mencatat dasar hukum maupun risiko`,
-        `Menyerahkan tanggung jawab penuh kepada pihak ketiga tanpa verifikasi`
-      ];
-      scores = [5, 0, 0, 0];
-      rationale = `Fokus ${topic} menuntut kepatuhan pada prinsip negara hukum, akuntabilitas, dan kepentingan publik.`;
-    } else if (partId === 'TIU') {
-      reference = `SKD TIU • ${topic}`;
-      if (i % 3 === 0) {
-        const deg = ((i * 45 + tier * 30) % 360) || 90;
-        qText = `Perhatikan pola figural berikut. Jika penanda merah berputar searah jarum jam sebesar ${deg}° dari posisi acuan, representasi transformasi yang tepat adalah...`;
-        svg = figuralSvg(i + tier, tier);
-        options = [
-          `Rotasi terukur sesuai arah jarum jam dengan mempertahankan simetri inti`,
-          `Pencerminan vertikal tanpa perubahan sudut acuan`,
-          `Penghapusan titik indikator akibat perubahan bingkai`,
-          `Perbesaran acak tanpa keterkaitan pola sebelumnya`
-        ];
-        scores = [5, 0, 0, 0];
-        rationale = `Soal figural menguji konsistensi rotasi, bentuk dasar, dan jumlah elemen penanda.`;
-      } else if (i % 3 === 1) {
-        const base = 3 + ((i * tier) % 6);
-        const mul = 2;
-        const seq = [base, base * mul, base * mul ** 2, base * mul ** 3];
-        const ans = base * mul ** 4;
-        qText = `Barisan angka: ${seq.join(', ')}, ... Nilai suku berikutnya adalah...`;
-        options = [String(ans), String(ans + base), String(ans - mul), String(ans * 2)];
-        scores = [5, 0, 0, 0];
-        rationale = `Pola perkalian tetap r = ${mul}, sehingga suku ke-5 = ${seq[3]} × ${mul} = ${ans}.`;
-      } else {
-        qText = `Premis 1: Semua reagen tervalidasi memiliki label kedaluwarsa jelas. Premis 2: Botol uji tidak memiliki label kedaluwarsa jelas. Simpulan sah adalah...`;
-        options = [
-          `Botol uji tidak dapat dipastikan sebagai reagen tervalidasi siap pakai`,
-          `Botol uji pasti sudah kedaluwarsa lebih dari satu tahun`,
-          `Label kedaluwarsa tidak memengaruhi akurasi analisis`,
-          `Seluruh stok di lemari asam harus dimusnahkan`
-        ];
-        scores = [5, 0, 0, 0];
-        rationale = `Modus tollens: jika P maka Q; bukan Q, maka bukan P.`;
-      }
-    } else if (partId === 'TKP') {
-      reference = `SKD TKP • ${topic}`;
-      qText = `Di laboratorium pendidikan, antrean mahasiswa praktikum menumpuk akibat kendala akses sistem informasi. Langkah yang paling tepat dalam aspek ${topic} adalah...`;
-      options = [
-        `Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata kendala ke tim TI`,
-        `Menjelaskan batas kuota dengan sopan sambil menawarkan jadwal pengganti terdekat`,
-        `Menyelesaikan sesi yang ada lalu menutup loket tepat waktu`,
-        `Meminta mahasiswa menunggu tanpa informasi status yang jelas`
-      ];
-      scores = [5, 4, 2, 1];
-      rationale = `Skoring TKP bertingkat 1–5: opsi terbaik mengombinasikan layanan proaktif, transparansi, dan koordinasi lintas unit.`;
-    } else {
-      reference = `SKB PLP • ${topic}`;
-      const total = 18 + (i % 10);
-      const rusak = (i % 4) + 1;
-      const rate = (((total - rusak) / total) * 100).toFixed(1);
-      qText = i % 2 === 0
-        ? `Pada evaluasi mutu ${topic}, dari ${total} unit instrumen, ${rusak} unit tidak layak pakai. Readiness rate alat tersebut adalah...`
-        : `Sebagai PLP Ahli Pertama pada aspek ${topic}, tindakan paling tepat saat menemukan penyimpangan prosedur kerja adalah...`;
-      options = i % 2 === 0
-        ? [`${rate}%`, `${((rusak / total) * 100).toFixed(1)}%`, '100.0%', `${(100 - Number(rate)).toFixed(1)}%`]
-        : [
-            `Menghentikan penggunaan sementara, mencatat di log/ketidaksesuaian, dan melakukan verifikasi ulang`,
-            `Melanjutkan pengujian dengan estimasi faktor koreksi pribadi`,
-            `Menghapus catatan penyimpangan agar tidak menghambat jadwal`,
-            `Menunggu audit tahunan berikutnya tanpa tindakan korektif`
+        if (partId === 'TWK') {
+          reference = `SKD TWK • ${topic}`;
+          const cases = [
+            `Pada penyusunan SOP layanan publik di unit kerja, muncul usulan meniadakan ringkasan berbahasa Indonesia demi menghemat ruang cetak. Sikap paling selaras dengan ${topic} adalah...`,
+            `Dalam rapat koordinasi lintas daerah, terjadi perbedaan istilah teknis antar-wilayah. Prinsip ${topic} mengarahkan ASN untuk...`,
+            `Saat mengawasi pengadaan barang habis pakai, rekan sejawat meminta mengubah berita acara agar sesuai target serapan. Tindakan berintegritas sesuai ${topic} adalah...`
           ];
-      scores = [5, 0, 0, 0];
-      rationale = i % 2 === 0
-        ? `Readiness rate = ((${total} - ${rusak}) / ${total}) × 100% = ${rate}%.`
-        : `Sesuai prinsip ISO/IEC 17025 & K3 lab, ketidaksesuaian harus diisolasi dan ditelusuri dampaknya.`;
-    }
+          qText = cases[(i + tier) % cases.length];
+          options = [
+            `Menegakkan ketentuan konstitusional & transparansi publik secara terdokumentasi`,
+            `Menyetujui penyesuaian informal agar proses administrasi cepat selesai`,
+            `Menunda keputusan tanpa mencatat dasar hukum maupun risiko`,
+            `Menyerahkan tanggung jawab penuh kepada pihak ketiga tanpa verifikasi`
+          ];
+          scores = [5, 0, 0, 0];
+          rationale = `Fokus ${topic} menuntut kepatuhan pada prinsip negara hukum, akuntabilitas, dan kepentingan publik.`;
+        } else if (partId === 'TIU') {
+          reference = `SKD TIU • ${topic}`;
+          if (i % 3 === 0) {
+            const deg = ((i * 45 + tier * 30) % 360) || 90;
+            qText = `Perhatikan pola figural berikut. Jika penanda merah berputar searah jarum jam sebesar ${deg}° dari posisi acuan, representasi transformasi yang tepat adalah...`;
+            svg = figuralSvg(i + tier, tier);
+            options = [
+              `Rotasi terukur sesuai arah jarum jam dengan mempertahankan simetri inti`,
+              `Pencerminan vertikal tanpa perubahan sudut acuan`,
+              `Penghapusan titik indikator akibat perubahan bingkai`,
+              `Perbesaran acak tanpa keterkaitan pola sebelumnya`
+            ];
+            scores = [5, 0, 0, 0];
+            rationale = `Soal figural menguji konsistensi rotasi, bentuk dasar, dan jumlah elemen penanda.`;
+          } else if (i % 3 === 1) {
+            const base = 3 + ((i * tier) % 6);
+            const mul = 2;
+            const seq = [base, base * mul, base * mul ** 2, base * mul ** 3];
+            const ans = base * mul ** 4;
+            qText = `Barisan angka: ${seq.join(', ')}, ... Nilai suku berikutnya adalah...`;
+            options = [String(ans), String(ans + base), String(ans - mul), String(ans * 2)];
+            scores = [5, 0, 0, 0];
+            rationale = `Pola perkalian tetap r = ${mul}, sehingga suku ke-5 = ${seq[3]} × ${mul} = ${ans}.`;
+          } else {
+            qText = `Premis 1: Semua reagen tervalidasi memiliki label kedaluwarsa jelas. Premis 2: Botol uji tidak memiliki label kedaluwarsa jelas. Simpulan sah adalah...`;
+            options = [
+              `Botol uji tidak dapat dipastikan sebagai reagen tervalidasi siap pakai`,
+              `Botol uji pasti sudah kedaluwarsa lebih dari satu tahun`,
+              `Label kedaluwarsa tidak memengaruhi akurasi analisis`,
+              `Seluruh stok di lemari asam harus dimusnahkan`
+            ];
+            scores = [5, 0, 0, 0];
+            rationale = `Modus tollens: jika P maka Q; bukan Q, maka bukan P.`;
+          }
+        } else if (partId === 'TKP') {
+          reference = `SKD TKP • ${topic}`;
+          qText = `Di laboratorium pendidikan, antrean mahasiswa praktikum menumpuk akibat kendala akses sistem informasi. Langkah yang paling tepat dalam aspek ${topic} adalah...`;
+          options = [
+            `Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata kendala ke tim TI`,
+            `Menjelaskan batas kuota dengan sopan sambil menawarkan jadwal pengganti terdekat`,
+            `Menyelesaikan sesi yang ada lalu menutup loket tepat waktu`,
+            `Meminta mahasiswa menunggu tanpa informasi status yang jelas`
+          ];
+          scores = [5, 4, 2, 1];
+          rationale = `Skoring TKP bertingkat 1–5: opsi terbaik mengombinasikan layanan proaktif, transparansi, dan koordinasi lintas unit.`;
+        } else {
+          reference = `SKB PLP • ${topic}`;
+          const total = 18 + (i % 10);
+          const rusak = (i % 4) + 1;
+          const rate = (((total - rusak) / total) * 100).toFixed(1);
+          qText = i % 2 === 0
+            ? `Pada evaluasi mutu ${topic}, dari ${total} unit instrumen, ${rusak} unit tidak layak pakai. Readiness rate alat tersebut adalah...`
+            : `Sebagai PLP Ahli Pertama pada aspek ${topic}, tindakan paling tepat saat menemukan penyimpangan prosedur kerja adalah...`;
+          options = i % 2 === 0
+            ? [`${rate}%`, `${((rusak / total) * 100).toFixed(1)}%`, '100.0%', `${(100 - Number(rate)).toFixed(1)}%`]
+            : [
+                `Menghentikan penggunaan sementara, mencatat di log/ketidaksesuaian, dan melakukan verifikasi ulang`,
+                `Melanjutkan pengujian dengan estimasi faktor koreksi pribadi`,
+                `Menghapus catatan penyimpangan agar tidak menghambat jadwal`,
+                `Menunggu audit tahunan berikutnya tanpa tindakan korektif`
+              ];
+          scores = [5, 0, 0, 0];
+          rationale = i % 2 === 0
+            ? `Readiness rate = ((${total} - ${rusak}) / ${total}) × 100% = ${rate}%.`
+            : `Sesuai prinsip ISO/IEC 17025 & K3 lab, ketidaksesuaian harus diisolasi dan ditelusuri dampaknya.`;
+        }
 
-    const keyTarget = (i + tier) % options.length;
-    const paired = options.map((text, idx) => ({ text, score: scores[idx] }));
-    if (partId !== 'TKP') {
-      const bestIdx = paired.findIndex((o) => o.score === 5);
-      if (bestIdx !== -1 && keyTarget !== bestIdx) {
-        [paired[bestIdx], paired[keyTarget]] = [paired[keyTarget], paired[bestIdx]];
-      }
-    } else {
-      for (let j = paired.length - 1; j > 0; j--) {
-        const k = Math.floor(rng() * (j + 1));
-        [paired[j], paired[k]] = [paired[k], paired[j]];
-      }
-    }
+        const keyTarget = (i + tier) % options.length;
+        const paired = options.map((text, idx) => ({ text, score: scores[idx] }));
+        if (partId !== 'TKP') {
+          const bestIdx = paired.findIndex((o) => o.score === 5);
+          if (bestIdx !== -1 && keyTarget !== bestIdx) {
+            [paired[bestIdx], paired[keyTarget]] = [paired[keyTarget], paired[bestIdx]];
+          }
+        } else {
+          for (let j = paired.length - 1; j > 0; j--) {
+            const k = Math.floor(rng() * (j + 1));
+            [paired[j], paired[k]] = [paired[k], paired[j]];
+          }
+        }
 
-    let candidate = qText;
-    let suffix = 2;
-    while (usedStems.has(`${partId}|${candidate}`)) {
-      candidate = `${qText} (${code}-${suffix++})`;
-    }
-    usedStems.add(`${partId}|${candidate}`);
+        let candidate = qText;
+        let suffix = 2;
+        while (usedStems.has(`${partId}|${candidate}`)) {
+          candidate = `${qText} (${code}-${suffix++})`;
+        }
+        usedStems.add(`${partId}|${candidate}`);
 
-    const maxScore = Math.max(...paired.map((o) => o.score));
-    list.push({
-      id: `${partId}_T${tier}_${i}`,
-      no: i,
-      tier,
-      part: partId,
-      topic,
-      reference,
-      isTkp: partId === 'TKP',
-      question: candidate,
-      svg,
-      options: paired.map((o) => o.text),
-      scores: paired.map((o) => o.score),
-      answerIndex: paired.findIndex((o) => o.score === maxScore),
-      rationale
-    });
-  }
-  return list;
-}
-    const BANK = { 1: {}, 2: {}, 3: {} };
-    [1, 2, 3].forEach((t) => {
-      PARTS.forEach((p) => { BANK[t][p.id] = generatePartTier(p.id, t, 50); });
-    });
-
-    function validateAndNormalizeExternal(raw, partId, defaultTier = 1) {
-      const arr = Array.isArray(raw) ? raw : Array.isArray(raw?.questions) ? raw.questions : null;
-      if (!arr || !arr.length) return null;
-      const out = [];
-      for (let i = 0; i < arr.length; i++) {
-        const it = arr[i];
-        if (!it || typeof it !== 'object') continue;
-        const qText = String(it.question || it.soal || '').trim();
-        const opts = Array.isArray(it.options) ? it.options.map(String) : null;
-        if (!qText || !opts || opts.length < 2) continue;
-
-        let scores = Array.isArray(it.scores) && it.scores.length === opts.length
-          ? it.scores.map((s) => (Number.isFinite(Number(s)) ? Number(s) : 0))
-          : opts.map((_, idx) => (idx === (it.answerIndex ?? 0) ? (partId === 'TKP' ? 1 : 5) : 0));
-
-        const maxScore = Math.max(...scores);
-        const ansIdx = typeof it.answerIndex === 'number' && it.answerIndex >= 0 && it.answerIndex < opts.length
-          ? it.answerIndex
-          : Math.max(0, scores.indexOf(maxScore));
-
-        const tier = [1, 2, 3].includes(Number(it.tier)) ? Number(it.tier) : defaultTier;
-        out.push({
-          id: String(it.id || `${partId}_EXT_T${tier}_${i + 1}`),
-          no: i + 1,
+        const maxScore = Math.max(...paired.map((o) => o.score));
+        list.push({
+          id: `${partId}_T${tier}_${i}`,
+          no: i,
           tier,
           part: partId,
-          topic: String(it.topic || TOPICS[partId][0]),
-          reference: String(it.reference || `Eksternal JSON • ${partId}`),
+          topic,
+          reference,
           isTkp: partId === 'TKP',
-          question: qText,
-          svg: typeof it.svg === 'string' && it.svg.includes('<svg') ? it.svg : '',
-          options: opts,
-          scores,
-          answerIndex: ansIdx,
-          rationale: String(it.rationale || it.explanation || 'Pembahasan tersedia di bank eksternal.')
+          question: candidate,
+          svg,
+          options: paired.map((o) => o.text),
+          scores: paired.map((o) => o.score),
+          answerIndex: paired.findIndex((o) => o.score === maxScore),
+          rationale
         });
       }
-      return out.length ? out : null;
+      return list;
+    }
+
+    const BANK = { 1: {}, 2: {}, 3: {} };
+    const CAT_BANK = { 1: {}, 2: {}, 3: {} };
+    [1, 2, 3].forEach((t) => {
+      PARTS.forEach((p) => {
+        BANK[t][p.id] = generatePartTier(p.id, t, 50);
+        CAT_BANK[t][p.id] = generatePartTier(p.id, t, 50);
+      });
+    });
+
+    function normalizeQuestionStem(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/\[[^\]]*\]/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeExternalQuestion(raw, fallbackPart, fallbackMode) {
+      if (!raw || typeof raw !== 'object') return null;
+
+      const part = String(raw.part || fallbackPart || '').toUpperCase();
+      const validParts = ['TWK', 'TIU', 'TKP', 'SKB'];
+      if (!validParts.includes(part)) return null;
+
+      const questionText = String(raw.question || raw.prompt || raw.soal || '').trim();
+      const options = Array.isArray(raw.options) ? raw.options.map((o) => String(o)) : [];
+      if (!questionText || options.length < 2) return null;
+
+      const rawAnswerIdx = Number.isInteger(raw.answerIndex) ? raw.answerIndex : 0;
+      const scores = Array.isArray(raw.scores) && raw.scores.length === options.length
+        ? raw.scores.map((n) => (Number.isFinite(Number(n)) ? Number(n) : 0))
+        : options.map((_, i) => (i === rawAnswerIdx ? (part === 'TKP' ? 1 : 5) : 0));
+
+      const maxScore = Math.max(...scores);
+      const answerIndex =
+        Number.isInteger(raw.answerIndex) && raw.answerIndex >= 0 && raw.answerIndex < options.length
+          ? raw.answerIndex
+          : Math.max(0, scores.indexOf(maxScore));
+
+      const rawTier = Number(raw.tier);
+      const tier = [1, 2, 3].includes(rawTier) ? rawTier : 1;
+
+      const svgRaw = typeof raw.svg === 'string' ? raw.svg.trim() : '';
+      const svg = svgRaw
+        ? (svgRaw.includes('<div class="svg-wrap"') ? svgRaw : `<div class="svg-wrap">${svgRaw}</div>`)
+        : '';
+
+      return {
+        id: String(raw.id || '').trim(),
+        no: Number.isFinite(Number(raw.no)) ? Number(raw.no) : 0,
+        tier,
+        mode: String(raw.mode || fallbackMode || 'latihan'),
+        part,
+        topic: String(raw.topic || TOPICS[part][0]),
+        reference: String(raw.reference || part),
+        isTkp: part === 'TKP',
+        question: questionText,
+        svg,
+        options,
+        scores,
+        answerIndex,
+        rationale: String(raw.rationale || raw.explanation || 'Pembahasan tersedia di bank eksternal.')
+      };
+    }
+
+    function dedupeExternalList(items, seenStems, seenIds, namespace) {
+      const result = [];
+      for (const item of items) {
+        const norm = normalizeQuestionStem(item.question);
+        const stemKey = `${item.part}|${norm}`;
+        const idKey = item.id ? `${item.part}|${item.id}` : '';
+
+        if (!norm || seenStems.has(stemKey) || (idKey && seenIds.has(idKey))) {
+          continue;
+        }
+        seenStems.add(stemKey);
+        if (idKey) seenIds.add(idKey);
+
+        result.push({
+          ...item,
+          id: item.id || `${namespace}_${result.length + 1}`
+        });
+      }
+      return result;
+    }
+
+    async function fetchJsonSafe(url) {
+      try {
+        const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (err) {
+        console.warn(`Gagal fetch/parse ${url}:`, err);
+        return null;
+      }
     }
 
     async function loadExternalJson() {
-  const normalizeStem = (text) =>
-    String(text || '')
-      .toLowerCase()
-      .replace(/\[[^\]]*\]/g, ' ')
-      .replace(/[^a-z0-9\s]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+      const targets = [
+        { part: 'TWK', paths: ['./SKD_TWK_250.json', './SKD_TWK.json', './data/SKD_TWK.json'] },
+        { part: 'TKP', paths: ['./SKD_TKP.json', './data/SKD_TKP.json'] },
+        { part: 'TIU', paths: ['./SKD_TIU_250.json', './SKD_TIU.json', './data/SKD_TIU.json'] },
+        { part: 'SKB', paths: ['./SKB_PLP_250.json', './SKB_PLP.json', './data/SKB_PLP.json'] }
+      ];
 
-  const normalizeItem = (raw, fallbackPart, fallbackMode) => {
-    if (!raw || typeof raw !== 'object') return null;
-    const part = String(raw.part || fallbackPart || '').toUpperCase();
-    if (!['TWK', 'TIU', 'TKP', 'SKB'].includes(part)) return null;
+      const seenLatihanStems = new Set();
+      const seenLatihanIds = new Set();
+      const loaded = [];
 
-    const questionText = String(raw.question || raw.prompt || raw.soal || '').trim();
-    const options = Array.isArray(raw.options) ? raw.options.map((o) => String(o)) : [];
-    if (!questionText || options.length < 2) return null;
+      for (const t of targets) {
+        let loadedForPart = false;
+        for (const p of t.paths) {
+          const json = await fetchJsonSafe(p);
+          if (!json) continue;
+          const rawList = Array.isArray(json) ? json : (Array.isArray(json.questions) ? json.questions : []);
+          const normalizedList = rawList.map((q) => normalizeExternalQuestion(q, t.part, 'latihan')).filter(Boolean);
+          const uniqueList = dedupeExternalList(normalizedList, seenLatihanStems, seenLatihanIds, `LAT_${t.part}`);
+          if (!uniqueList.length) continue;
 
-    const rawAns = Number.isInteger(raw.answerIndex) ? raw.answerIndex : 0;
-    const scores = Array.isArray(raw.scores) && raw.scores.length === options.length
-      ? raw.scores.map((n) => (Number.isFinite(Number(n)) ? Number(n) : 0))
-      : options.map((_, i) => (i === rawAns ? (part === 'TKP' ? 1 : 5) : 0));
-
-    const maxScore = Math.max(...scores);
-    const answerIndex =
-      Number.isInteger(raw.answerIndex) && raw.answerIndex >= 0 && raw.answerIndex < options.length
-        ? raw.answerIndex
-        : Math.max(0, scores.indexOf(maxScore));
-
-    const rawTier = Number(raw.tier);
-    const tier = [1, 2, 3].includes(rawTier) ? rawTier : 1;
-
-    const svgRaw = typeof raw.svg === 'string' ? raw.svg.trim() : '';
-    const svg = svgRaw
-      ? (svgRaw.includes('<div class="svg-wrap"') ? svgRaw : `<div class="svg-wrap">${svgRaw}</div>`)
-      : '';
-
-    return {
-      id: String(raw.id || '').trim(),
-      no: Number.isFinite(Number(raw.no)) ? Number(raw.no) : 0,
-      tier,
-      mode: String(raw.mode || fallbackMode || 'latihan'),
-      part,
-      topic: String(raw.topic || (typeof TOPICS !== 'undefined' && TOPICS[part]?.[0]) || part),
-      reference: String(raw.reference || part),
-      isTkp: part === 'TKP',
-      question: questionText,
-      svg,
-      options,
-      scores,
-      answerIndex,
-      rationale: String(raw.rationale || raw.explanation || 'Pembahasan tersedia di bank eksternal.')
-    };
-  };
-
-  const dedupeList = (items, seenStems, seenIds, ns) => {
-    const out = [];
-    for (const item of items) {
-      const stem = normalizeStem(item.question);
-      const stemKey = `${item.part}|${stem}`;
-      const idKey = item.id ? `${item.part}|${item.id}` : '';
-      if (!stem || seenStems.has(stemKey) || (idKey && seenIds.has(idKey))) continue;
-      seenStems.add(stemKey);
-      if (idKey) seenIds.add(idKey);
-      out.push({ ...item, id: item.id || `${ns}_${out.length + 1}` });
-    }
-    return out;
-  };
-
-  const targets = [
-    { part: 'TWK', paths: ['./SKD_TWK_250.json', './SKD_TWK.json', './data/SKD_TWK.json'] },
-    { part: 'TKP', paths: ['./SKD_TKP.json', './data/SKD_TKP.json'] },
-    { part: 'TIU', paths: ['./SKD_TIU_250.json', './SKD_TIU.json', './data/SKD_TIU.json'] },
-    { part: 'SKB', paths: ['./SKB_PLP_250.json', './SKB_PLP.json', './data/SKB_PLP.json'] }
-  ];
-
-  const seenLatihanStems = new Set();
-  const seenLatihanIds = new Set();
-  const loaded = [];
-
-  for (const t of targets) {
-    let okPart = false;
-    for (const p of t.paths) {
-      try {
-        const res = await fetch(`${p}?v=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) continue;
-        const json = await res.json();
-        const rawList = Array.isArray(json) ? json : (Array.isArray(json?.questions) ? json.questions : []);
-        const normList = rawList.map((q) => normalizeItem(q, t.part, 'latihan')).filter(Boolean);
-        const uniqueList = dedupeList(normList, seenLatihanStems, seenLatihanIds, `LAT_${t.part}`);
-        if (!uniqueList.length) continue;
-
-        const byTier = { 1: [], 2: [], 3: [] };
-        uniqueList.forEach((q, idx) => {
-          const bucket = byTier[q.tier] ? q.tier : ((idx % 3) + 1);
-          byTier[bucket].push({ ...q, tier: bucket, no: byTier[bucket].length + 1 });
-        });
-
-        if (typeof BANK !== 'undefined' && BANK) {
-          [1, 2, 3].forEach((tierNum) => {
-            if (byTier[tierNum].length) {
-              BANK[tierNum] = BANK[tierNum] || {};
-              BANK[tierNum][t.part] = byTier[tierNum];
-            }
+          const byTier = { 1: [], 2: [], 3: [] };
+          uniqueList.forEach((q, idx) => {
+            const bucketTier = byTier[q.tier] ? q.tier : ((idx % 3) + 1);
+            byTier[bucketTier].push({ ...q, tier: bucketTier, no: byTier[bucketTier].length + 1 });
           });
+
+          [1, 2, 3].forEach((tierNum) => {
+            if (byTier[tierNum].length) BANK[tierNum][t.part] = byTier[tierNum];
+          });
+
+          loaded.push({ part: t.part, file: p, count: uniqueList.length });
+          loadedForPart = true;
+          break;
         }
-
-        loaded.push({ part: t.part, file: p, count: uniqueList.length });
-        okPart = true;
-        break;
-      } catch (err) {
-        console.warn(`Gagal memuat ${p}:`, err);
+        if (!loadedForPart) console.warn(`Fallback internal dipakai untuk ${t.part}.`);
       }
-    }
-    if (!okPart) console.warn(`Fallback internal dipakai untuk ${t.part}.`);
-  }
 
-  try {
-    const catRes = await fetch(`./CAT_SIMULASI_400.json?v=${Date.now()}`, { cache: 'no-store' });
-    if (catRes.ok) {
-      const catJson = await catRes.json();
-      const rawCat = Array.isArray(catJson) ? catJson : (Array.isArray(catJson?.questions) ? catJson.questions : []);
-      const seenCatIds = new Set();
-      const cleanCat = dedupeList(
-        rawCat.map((q) => normalizeItem(q, q.part, 'cat')).filter(Boolean),
-        seenLatihanStems,
-        seenCatIds,
-        'CAT400'
-      );
+      const catJson = await fetchJsonSafe('./CAT_SIMULASI_400.json');
+      if (catJson) {
+        const rawCatList = Array.isArray(catJson) ? catJson : (Array.isArray(catJson.questions) ? catJson.questions : []);
+        const seenCatIds = new Set();
+        const cleanCat = dedupeExternalList(
+          rawCatList.map((q) => normalizeExternalQuestion(q, q.part, 'cat')).filter(Boolean),
+          seenLatihanStems,
+          seenCatIds,
+          'CAT400'
+        );
 
-      const byPart = { TWK: [], TIU: [], TKP: [], SKB: [] };
-      cleanCat.forEach((q) => {
-        if (byPart[q.part]) byPart[q.part].push(q);
-      });
-      window.CAT_EXTERNAL = byPart;
+        const byPart = { TWK: [], TIU: [], TKP: [], SKB: [] };
+        cleanCat.forEach((q) => {
+          if (byPart[q.part]) byPart[q.part].push(q);
+        });
+        window.CAT_EXTERNAL = byPart;
 
-      if (typeof CAT_BANK !== 'undefined' && CAT_BANK) {
         const pkgSizes = { TWK: 30, TIU: 35, TKP: 35, SKB: 50 };
         [1, 2, 3].forEach((pkg) => {
-          CAT_BANK[pkg] = CAT_BANK[pkg] || {};
           Object.keys(pkgSizes).forEach((partKey) => {
             const size = pkgSizes[partKey];
             const start = (pkg - 1) * size;
             const slice = byPart[partKey].slice(start, start + size);
             if (slice.length) {
-              CAT_BANK[pkg][partKey] = slice.map((q,
+              CAT_BANK[pkg][partKey] = slice.map((q, idx) => ({ ...q, tier: pkg, no: idx + 1 }));
+            }
+          });
+        });
+
+        loaded.push({ part: 'CAT', file: './CAT_SIMULASI_400.json', count: cleanCat.length });
+      }
+
+      return loaded;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          passingGrade: { ...defaultState().passingGrade, ...(parsed.passingGrade || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let catTimerId = null;
+
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
@@ -810,7 +826,7 @@
       document.getElementById('statusBar').textContent =
         `Aktif: Tipe ${state.tier} • ${state.part} • ${a.unique}/${a.total} soal unik • Duplikat: ${a.dup}`;
       document.getElementById('auditBox').innerHTML =
-        `<strong>Audit Bank Soal</strong><br>Distribusi kunci: A:${a.dist.A} B:${a.dist.B} C:${a.dist.C} D:${a.dist.D}<br>Root fallback: <code>SKD_TWK.json</code>, <code>SKD_TKP.json</code>, <code>SKD_TIU.json</code>, <code>SKB_PLP.json</code>.`;
+        `<strong>Audit Bank Soal</strong><br>Distribusi kunci: A:${a.dist.A} B:${a.dist.B} C:${a.dist.C} D:${a.dist.D}<br>Sumber: <code>*_250.json</code> &amp; <code>CAT_SIMULASI_400.json</code>.`;
       document.getElementById('pgTwk').value = state.passingGrade.TWK;
       document.getElementById('pgTiu').value = state.passingGrade.TIU;
       document.getElementById('pgTkp').value = state.passingGrade.TKP;
@@ -916,19 +932,23 @@
 
     function buildCatPool(pkg) {
       let rawList = [];
+      const ext = window.CAT_EXTERNAL;
       if (pkg === 'tipe_1' || pkg === 'tipe_2' || pkg === 'tipe_3') {
         const t = Number(pkg.split('_')[1]);
+        const src = ext && ext.TWK?.length ? ext : CAT_BANK[t];
+        const offset = (t - 1) * 25;
         rawList = [
-          ...BANK[t].TWK.slice(0, 25),
-          ...BANK[t].TIU.slice(0, 25),
-          ...BANK[t].TKP.slice(0, 25),
-          ...BANK[t].SKB.slice(0, 25)
+          ...(src.TWK || BANK[t].TWK).slice(offset, offset + 25),
+          ...(src.TIU || BANK[t].TIU).slice(offset, offset + 25),
+          ...(src.TKP || BANK[t].TKP).slice(offset, offset + 25),
+          ...(src.SKB || BANK[t].SKB).slice(offset, offset + 25)
         ];
       } else {
+        const src = ext && ext.TWK?.length ? ext : CAT_BANK[1];
         rawList = [
-          ...BANK[1].TWK.slice(0, 30),
-          ...BANK[1].TIU.slice(0, 30),
-          ...BANK[1].TKP.slice(0, 40)
+          ...(src.TWK || BANK[1].TWK).slice(0, 30),
+          ...(src.TIU || BANK[1].TIU).slice(0, 30),
+          ...(src.TKP || BANK[1].TKP).slice(0, 40)
         ];
       }
       const rng = mulberry32(Date.now() & 0xffffffff);
@@ -1073,7 +1093,6 @@
       const scores = { TWK: 0, TIU: 0, TKP: 0, SKB: 0 };
       const topicStats = {};
       const reviewItems = [];
-      const letters = ['A', 'B', 'C', 'D', 'E'];
 
       cat.questions.forEach((q, idx) => {
         const picked = cat.answers[q.id];
@@ -1082,7 +1101,7 @@
           pts = q.isTkp ? (Number(q.scores[picked]) || 0) : (picked === q.answerIndex ? 5 : 0);
         }
         scores[q.part] = (scores[q.part] || 0) + pts;
-        const maxPts = q.isTkp ? 5 : 5;
+        const maxPts = 5;
         if (!topicStats[q.topic]) topicStats[q.topic] = { got: 0, max: 0 };
         topicStats[q.topic].got += pts;
         topicStats[q.topic].max += maxPts;
@@ -1228,12 +1247,27 @@
       renderLatihan();
     }
 
-    renderAll();
-    if (state.mode === 'cat') {
-      setMode('cat');
-      runCatTimer();
-    }
-    loadExternalJson();
+    window.addEventListener('error', (ev) => {
+      const bar = document.getElementById('statusBar');
+      if (bar) bar.textContent = `Error runtime: ${ev.message || 'cek console'}`;
+    });
+
+    (async function bootApp() {
+      renderAll();
+      if (state.mode === 'cat') {
+        setMode('cat');
+        runCatTimer();
+      }
+      try {
+        const loaded = await loadExternalJson();
+        if (loaded?.length) showToast(`Bank eksternal dimuat (${loaded.length} sumber)`);
+      } catch (err) {
+        console.warn('Loader eksternal gagal, memakai bank internal:', err);
+      } finally {
+        renderAll();
+        if (state.mode === 'cat') renderCat();
+      }
+    })();
   </script>
 </body>
 </html>
