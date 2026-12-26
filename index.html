@@ -592,69 +592,127 @@
     }
 
     async function loadExternalJson() {
-      const targets = [
-        { part: 'TWK', paths: ['./SKD_TWK.json', './data/SKD_TWK.json'] },
-        { part: 'TKP', paths: ['./SKD_TKP.json', './data/SKD_TKP.json'] },
-        { part: 'TIU', paths: ['./SKD_TIU.json', './data/SKD_TIU.json'] },
-        { part: 'SKB', paths: ['./SKB_PLP.json', './data/SKB_PLP.json'] }
-      ];
-      const loaded = [];
-      for (const t of targets) {
-        for (const p of t.paths) {
-          try {
-            const res = await fetch(`${p}?v=${Date.now()}`, { cache: 'no-store' });
-            if (!res.ok) continue;
-            const json = await res.json();
-            const parsed = validateAndNormalizeExternal(json, t.part, 1);
-            if (parsed) {
-              const byTier = { 1: parsed.filter((q) => q.tier === 1), 2: parsed.filter((q) => q.tier === 2), 3: parsed.filter((q) => q.tier === 3) };
-              [1, 2, 3].forEach((tier) => {
-                if (byTier[tier].length >= 10) {
-                  BANK[tier][t.part] = byTier[tier].map((q, idx) => ({ ...q, no: idx + 1 }));
-                }
-              });
-              loaded.push(p.replace('./', ''));
-              break;
-            }
-          } catch {}
-        }
-      }
-      renderAll();
-      if (loaded.length) showToast(`JSON eksternal aktif: ${loaded.join(', ')}`);
-    }
+  const targets = [
+    { part: 'TWK', paths: ['./SKD_TWK_250.json', './SKD_TWK.json', './data/SKD_TWK.json'] },
+    { part: 'TKP', paths: ['./SKD_TKP.json', './data/SKD_TKP.json'] },
+    { part: 'TIU', paths: ['./SKD_TIU_250.json', './SKD_TIU.json', './data/SKD_TIU.json'] },
+    { part: 'SKB', paths: ['./SKB_PLP_250.json', './SKB_PLP.json', './data/SKB_PLP.json'] }
+  ];
 
-    const defaultState = () => ({
-      mode: 'latihan',
-      tier: 1,
-      part: 'TWK',
-      filter: 'all',
-      passingGrade: { TWK: 65, TIU: 80, TKP: 166 },
-      answers: {},
-      doubt: {},
-      showKey: {},
-      showExplain: {},
-      cat: null,
-      history: []
-    });
+  const seenLatihanStems = new Set();
+  const seenLatihanIds = new Set();
+  const loaded = [];
 
-    let state = loadState();
-    let catTimerId = null;
+  for (const t of targets) {
+    let loadedForPart = false;
 
-    function loadState() {
+    for (const p of t.paths) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...defaultState(),
-          ...parsed,
-          passingGrade: { ...defaultState().passingGrade, ...(parsed.passingGrade || {}) }
-        };
-      } catch {
-        return defaultState();
+        const res = await fetch(`${p}?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) continue;
+
+        const json = await res.json();
+        const rawList = Array.isArray(json) ? json : (Array.isArray(json.questions) ? json.questions : []);
+
+        const parsed = typeof validateAndNormalizeExternal === 'function'
+          ? validateAndNormalizeExternal(json, t.part, 1)
+          : null;
+
+        const normalizedList = Array.isArray(parsed) && parsed.length
+          ? parsed.map((q) => normalizeExternalQuestion(q, t.part, 'latihan')).filter(Boolean)
+          : rawList.map((q) => normalizeExternalQuestion(q, t.part, 'latihan')).filter(Boolean);
+
+        const uniqueList = dedupeExternalList(
+          normalizedList,
+          seenLatihanStems,
+          seenLatihanIds,
+          `LAT_${t.part}`
+        );
+
+        if (!uniqueList.length) continue;
+
+        const byTier = { 1: [], 2: [], 3: [] };
+        uniqueList.forEach((q, idx) => {
+          const bucketTier = byTier[q.tier] ? q.tier : ((idx % 3) + 1);
+          byTier[bucketTier].push({
+            ...q,
+            tier: bucketTier,
+            no: byTier[bucketTier].length + 1
+          });
+        });
+
+        if (typeof BANK !== 'undefined' && BANK) {
+          [1, 2, 3].forEach((tierNum) => {
+            if (byTier[tierNum].length) {
+              BANK[tierNum] = BANK[tierNum] || {};
+              BANK[tierNum][t.part] = byTier[tierNum];
+            }
+          });
+        }
+
+        loaded.push({ part: t.part, file: p, count: uniqueList.length });
+        loadedForPart = true;
+        break;
+      } catch (err) {
+        console.warn(`Gagal memuat ${p}:`, err);
       }
     }
 
+    if (!loadedForPart) {
+      console.warn(`Menggunakan bank fallback internal untuk bagian ${t.part}.`);
+    }
+  }
+
+  try {
+    const catRes = await fetch(`./CAT_SIMULASI_400.json?v=${Date.now()}`, { cache: 'no-store' });
+    if (catRes.ok) {
+      const catJson = await catRes.json();
+      const rawCatList = Array.isArray(catJson)
+        ? catJson
+        : (Array.isArray(catJson.questions) ? catJson.questions : []);
+
+      const seenCatIds = new Set();
+      const cleanCat = dedupeExternalList(
+        rawCatList.map((q) => normalizeExternalQuestion(q, q.part, 'cat')).filter(Boolean),
+        seenLatihanStems,
+        seenCatIds,
+        'CAT400'
+      );
+
+      const byPart = { TWK: [], TIU: [], TKP: [], SKB: [] };
+      cleanCat.forEach((q) => {
+        if (byPart[q.part]) byPart[q.part].push(q);
+      });
+
+      window.CAT_EXTERNAL = byPart;
+
+      if (typeof CAT_BANK !== 'undefined' && CAT_BANK) {
+        const pkgSizes = { TWK: 30, TIU: 35, TKP: 35, SKB: 50 };
+        [1, 2, 3].forEach((pkg) => {
+          CAT_BANK[pkg] = CAT_BANK[pkg] || {};
+          Object.keys(pkgSizes).forEach((partKey) => {
+            const size = pkgSizes[partKey];
+            const start = (pkg - 1) * size;
+            const slice = byPart[partKey].slice(start, start + size);
+            if (slice.length) {
+              CAT_BANK[pkg][partKey] = slice.map((q, idx) => ({
+                ...q,
+                tier: pkg,
+                no: idx + 1
+              }));
+            }
+          });
+        });
+      }
+
+      loaded.push({ part: 'CAT', file: './CAT_SIMULASI_400.json', count: cleanCat.length });
+    }
+  } catch (err) {
+    console.warn('Gagal memuat CAT_SIMULASI_400.json:', err);
+  }
+
+  return loaded;
+}
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
