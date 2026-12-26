@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tryout & Simulasi CAT CPNS PLP Ahli Pertama</title>
+  <title>Tryout & Simulasi CAT CPNS — PLP Ahli Pertama</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --ink: #0f172a;
       --muted: #64748b;
-      --line: #e2e8f0;
+      --line: #cbd5e1;
       --primary: #1d4ed8;
       --primary-soft: #eff6ff;
       --ok: #15803d;
@@ -24,7 +24,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
@@ -32,7 +32,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
@@ -44,9 +44,9 @@
       justify-content: space-between;
     }
     .brand h1 { margin: 0; font-size: 16px; }
-    .brand p { margin: 0; font-size: 12px; color: var(--muted); }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
     .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, .btn-label {
+    button, .btn-label, select, input[type="number"] {
       border: 1px solid var(--line);
       background: #fff;
       color: var(--ink);
@@ -56,21 +56,36 @@
       font-weight: 600;
       cursor: pointer;
     }
+    input[type="number"] { width: 72px; cursor: text; }
     button.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
-    button.danger { color: var(--err); border-color: #fecaca; background: #fff5f5; }
+    button.warn-btn { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); }
+    button.danger { background: #fff5f5; border-color: #fecaca; color: var(--err); }
+    .disclaimer {
+      max-width: 1280px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .disclaimer-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+    }
     .layout {
-      max-width: 1240px;
-      margin: 18px auto;
-      padding: 0 16px 40px;
+      max-width: 1280px;
+      margin: 12px auto 40px;
+      padding: 0 16px;
       display: grid;
-      grid-template-columns: 270px 1fr;
+      grid-template-columns: 280px 1fr;
       gap: 16px;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 940px) {
       .layout { grid-template-columns: 1fr; }
     }
     .sidebar, .panel {
@@ -79,45 +94,59 @@
       border-radius: var(--radius);
       padding: 14px;
     }
-    .sidebar-title {
+    .sec-title {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      color: var(--muted);
-      margin: 10px 0 6px;
       text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 12px 0 6px;
     }
-    .cat-btn {
+    .type-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .nav-btn-part {
       width: 100%;
-      text-align: left;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
-      padding: 9px 10px;
+      padding: 9px 11px;
+      text-align: left;
     }
     .badge {
       font-size: 11px;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--ok-bg);
-      color: var(--ok);
+      background: var(--primary-soft);
+      color: var(--primary);
       font-weight: 700;
     }
-    .level-badge {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: #eef2ff;
-      color: #3730a3;
-      font-weight: 700;
-      margin-left: 6px;
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.err { background: var(--err-bg); color: var(--err); }
+    .pg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    .pg-grid label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-weight: 600; }
+    .audit-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
     }
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin: 12px 0;
+    }
+    @media (max-width: 640px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .stat {
       border: 1px solid var(--line);
@@ -127,7 +156,7 @@
     }
     .stat strong { display: block; font-size: 18px; }
     .stat span { font-size: 12px; color: var(--muted); }
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; align-items: center; }
     .q-card {
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -137,27 +166,32 @@
     }
     .q-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
       font-size: 12px;
       color: var(--muted);
+      margin-bottom: 8px;
     }
     .q-text { font-weight: 600; margin: 0 0 12px; }
+    .svg-wrap {
+      margin: 0 0 12px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      max-width: 420px;
+    }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
     .opt {
       width: 100%;
       text-align: left;
-      margin-bottom: 7px;
       display: flex;
       gap: 10px;
       align-items: flex-start;
+      margin-bottom: 7px;
     }
-    .opt.selected {
-      background: var(--primary-soft);
-      border-color: #93c5fd;
-      color: var(--primary);
-    }
+    .opt.selected { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
     .opt.correct { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
     .opt.wrong { background: var(--err-bg); border-color: #fca5a5; color: var(--err); }
     .q-actions {
@@ -168,45 +202,36 @@
       padding-top: 10px;
       border-top: 1px dashed var(--line);
     }
-    .explain {
-      display: none;
-      margin-top: 10px;
-      padding: 12px;
+    .box-info {
+      margin-top: 8px;
+      padding: 11px 13px;
       border-radius: 10px;
       background: #f8fafc;
       border: 1px solid var(--line);
       font-size: 13px;
     }
-    .explain.open { display: block; }
     .cat-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
       gap: 10px;
       padding: 12px;
       border-radius: 10px;
       background: var(--primary-soft);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .nav-grid {
+    .num-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
       gap: 6px;
-      margin: 12px 0;
+      margin: 10px 0 14px;
     }
-    .nav-btn { padding: 6px 0; text-align: center; font-size: 12px; }
-    .nav-btn.answered { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
-    .nav-btn.doubt { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); }
-    .audit-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .num-btn { padding: 6px 0; text-align: center; font-size: 12px; }
+    .num-btn.current { outline: 2px solid var(--primary); }
+    .num-btn.done { background: var(--ok-bg); border-color: #86efac; color: var(--ok); }
+    .num-btn.doubt { background: var(--warn-bg); border-color: #fcd34d; color: var(--warn); }
+    .table-pg { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    .table-pg th, .table-pg td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; }
     .history-item {
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -215,20 +240,19 @@
       font-size: 13px;
       display: flex;
       justify-content: space-between;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
     }
     .toast {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 50;
+      z-index: 60;
       background: var(--ink);
       color: #fff;
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 13px;
-      box-shadow: 0 8px 24px rgba(15,23,42,.18);
     }
     .hidden { display: none !important; }
   </style>
@@ -236,59 +260,92 @@
 <body>
   <header>
     <div class="brand">
-      <h1>Tryout & Simulasi CAT CPNS PLP Ahli Pertama</h1>
-      <p id="bankAuditText">Memuat bank soal...</p>
+      <h1>Tryout & Simulasi CAT CPNS — PLP Ahli Pertama</h1>
+      <p id="statusBar">Memuat bank soal & konfigurasi...</p>
     </div>
     <div class="controls">
       <button id="btnModeLatihan" class="active" onclick="setMode('latihan')">Mode Latihan</button>
       <button id="btnModeCat" onclick="setMode('cat')">Simulasi CAT</button>
-      <button onclick="exportProgress()">Export JSON</button>
+      <button onclick="exportState()">Export JSON</button>
       <label class="btn-label">
         Import JSON
-        <input type="file" accept="application/json" class="hidden" onchange="importProgress(event)" />
+        <input type="file" accept="application/json" class="hidden" onchange="importState(event)" />
       </label>
-      <button class="danger" onclick="resetAll()">Reset</button>
+      <button class="danger" onclick="resetState()">Reset</button>
     </div>
   </header>
 
+  <div class="disclaimer">
+    <div class="disclaimer-box">
+      <strong>Catatan Simulasi:</strong> Seluruh bank soal, bobot, dan indikator ambang batas (<em>passing grade</em>) pada aplikasi ini bersifat simulasi latihan mandiri (bukan soal resmi BKN). Nilai <em>passing grade</em> dapat disesuaikan pada panel kiri sesuai aturan tahun berjalan.
+    </div>
+  </div>
+
   <div class="layout">
     <aside class="sidebar">
-      <div id="sidebarContent"></div>
-      <div class="audit-box" id="auditDetail"></div>
+      <div class="sec-title">Paket Tipe Soal (Berbeda Antar-Tipe)</div>
+      <div class="type-row">
+        <button id="typeBtn_1" onclick="setTier(1)">Tipe 1</button>
+        <button id="typeBtn_2" onclick="setTier(2)">Tipe 2</button>
+        <button id="typeBtn_3" onclick="setTier(3)">Tipe 3</button>
+      </div>
+
+      <div class="sec-title">Bagian Latihan</div>
+      <div id="partNav"></div>
+
+      <div class="sec-title">Passing Grade SKD (Dapat Diatur)</div>
+      <div class="pg-grid">
+        <label>TWK <input id="pgTwk" type="number" min="0" step="5" onchange="updatePassingGrade()" /></label>
+        <label>TIU <input id="pgTiu" type="number" min="0" step="5" onchange="updatePassingGrade()" /></label>
+        <label>TKP <input id="pgTkp" type="number" min="0" step="1" onchange="updatePassingGrade()" /></label>
+      </div>
+
+      <div class="audit-box" id="auditBox"></div>
     </aside>
 
     <main class="panel">
-      <section id="latihanView">
-        <div id="catHeader"></div>
-        <div class="stats-grid" id="statsGrid"></div>
-        <div class="filters" id="batchFilters"></div>
-        <div id="questionsList"></div>
+      <section id="latihanSection">
+        <div id="latihanHeader"></div>
+        <div class="stats-grid" id="latihanStats"></div>
+        <div class="filters">
+          <button id="f_all" class="active" onclick="setFilter('all')">Semua</button>
+          <button id="f_unanswered" onclick="setFilter('unanswered')">Belum Dijawab</button>
+          <button id="f_wrong" onclick="setFilter('wrong')">Salah</button>
+          <button id="f_doubt" onclick="setFilter('doubt')">Ragu-ragu</button>
+          <select id="topicFilter" onchange="renderLatihan()">
+            <option value="">Semua Topik / Kisi-kisi</option>
+          </select>
+        </div>
+        <div id="questionsContainer"></div>
       </section>
 
-      <section id="catView" class="hidden">
+      <section id="catSection" class="hidden">
         <div class="cat-bar">
           <div>
-            <strong>Simulasi CAT</strong>
-            <div style="font-size:12px;color:var(--muted)">
-              TKP memakai bobot bertingkat (1–5); urutan opsi diacak per sesi.
+            <strong>Simulasi CAT (Anti-Bocor: Kunci & Pembahasan Terkunci Sampai Submit)</strong>
+            <div style="font-size:12px;color:var(--muted);">
+              Skoring CAT: TWK/TIU benar = 5, salah/kosong = 0 • TKP skor 1–5, kosong = 0 • Shortcut: A–E / 1–5 &amp; Panah ←/→
             </div>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <select id="catPackage" style="padding:7px 10px;border-radius:8px;border:1px solid var(--line);">
-              <option value="skd_50">Paket SKD Cepat (50 soal • 45 mnt)</option>
-              <option value="skb_50">Paket SKB PLP Cepat (50 soal • 45 mnt)</option>
-              <option value="mix_120">Paket Lengkap 8 Kategori (120 soal • 110 mnt)</option>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <select id="catPackage">
+              <option value="tipe_1">CAT Tipe 1 (100 soal • 90 mnt)</option>
+              <option value="tipe_2">CAT Tipe 2 (100 soal • 90 mnt)</option>
+              <option value="tipe_3">CAT Tipe 3 (100 soal • 90 mnt)</option>
+              <option value="skd_focus">Fokus SKD (100 soal • 90 mnt)</option>
             </select>
             <button class="active" onclick="startCat()">Mulai Simulasi</button>
-            <button onclick="finishCat()">Selesai & Nilai</button>
+            <button class="warn-btn" onclick="submitCat(false)">Submit &amp; Nilai</button>
           </div>
         </div>
-        <div id="catTimer" style="font-weight:700;margin-bottom:8px;">Waktu tersisa: --:--</div>
-        <div class="nav-grid" id="catNav"></div>
-        <div id="catQuestionBox"></div>
-        <div id="catResultBox"></div>
-        <div id="catReviewBox"></div>
-        <div id="catHistoryBox"></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div id="catTimer" style="font-weight:700;">Waktu tersisa: --:--</div>
+          <div id="catProgressText" style="font-size:13px;color:var(--muted);"></div>
+        </div>
+        <div class="num-grid" id="catNumGrid"></div>
+        <div id="catStage"></div>
+        <div id="catResult"></div>
+        <div id="catHistory"></div>
       </section>
     </main>
   </div>
@@ -296,107 +353,22 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'plp_cpns_github_v5';
-
-    const CATEGORIES = [
-      { id: 'SKD_TWK', group: 'SKD', title: 'Wawasan Kebangsaan', tag: 'Pilar & Konstitusi', desc: 'Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, integritas, dan bela negara.' },
-      { id: 'SKD_TIU', group: 'SKD', title: 'Intelegensia Umum', tag: 'Logika & Kuantitatif', desc: 'Penalaran verbal, numerik, proporsi, dan logika analitis.' },
-      { id: 'SKD_TKP', group: 'SKD', title: 'Karakteristik Pribadi', tag: 'Skor 1–5', desc: 'Pelayanan publik, jejaring kerja, sosial budaya, TIK, dan profesionalisme.' },
-      { id: 'SKB_1', group: 'SKB PLP', title: 'Perencanaan & RKB Lab', tag: 'RKB & Inventaris', desc: 'Kebutuhan alat/bahan, anggaran, jadwal praktikum, dan tata letak.' },
-      { id: 'SKB_2', group: 'SKB PLP', title: 'Pengoperasian & Kalibrasi', tag: 'HOTS C4 • Instrumen', desc: 'SOP instrumen, drift UV-Vis, stoikiometri pengenceran, dan buku log.' },
-      { id: 'SKB_3', group: 'SKB PLP', title: 'K3, SDS & Limbah B3', tag: 'HOTS C4 • B3', desc: 'APD, kompatibilitas reagen, tanggap darurat, dan limbah terhalogenasi.' },
-      { id: 'SKB_4', group: 'SKB PLP', title: 'Evaluasi & ISO/IEC 17025', tag: 'HOTS C4 • Audit', desc: 'Readiness rate, jaminan mutu, audit internal, dan ketidaksesuaian.' },
-      { id: 'SKB_5', group: 'SKB PLP', title: 'Pengembangan & Green Chem', tag: 'HOTS C4 • Metode', desc: 'Microscale practicum, validasi metode, dan substitusi pelarut.' }
+    const STORAGE_KEY = 'plp_cpns_cat_v1';
+    const PARTS = [
+      { id: 'TWK', title: 'SKD TWK', desc: 'Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika, Integritas, Bela Negara, Bahasa Negara', isTkp: false },
+      { id: 'TIU', title: 'SKD TIU', desc: 'Penalaran Verbal, Numerik, dan Figural / Logika Gambar (SVG)', isTkp: false },
+      { id: 'TKP', title: 'SKD TKP', desc: 'Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme', isTkp: true },
+      { id: 'SKB', title: 'SKB PLP Ahli Pertama', desc: 'RKB & Inventaris, Kalibrasi Instrumen, K3/SDS/Limbah B3, ISO/IEC 17025, Green Chemistry', isTkp: false }
     ];
 
-    const CURATED_HOTS = {
-      SKB_2: [
-        {
-          level: 'C4',
-          topic: 'Drift Spektrofotometer UV-Vis',
-          question: 'Sebuah spektrofotometer UV-Vis baru dikalibrasi dengan standar kerja. Pada pengukuran 15 sampel berturut-turut, nilai absorbansi standar kontrol di tengah seri naik 14% dari baseline awal, padahal kuvet sudah dibilas dan tidak ada gelembung udara. Langkah diagnosis pertama yang paling tepat dilakukan PLP adalah...',
-          options: [
-            { text: 'Mengecek kestabilan warm-up, suhu ruang/optik, serta kemungkinan kontaminasi atau drift detektor sebelum mengulang kurva', score: 1 },
-            { text: 'Mengganti lampu deuterium/halogen karena dianggap sudah habis masa pakainya', score: 0 },
-            { text: 'Mengalikan seluruh hasil sampel dengan faktor koreksi 0,86 agar sesuai baseline awal', score: 0 },
-            { text: 'Menurunkan panjang gelombang kerja sebesar 5 nm untuk meredam fluktuasi', score: 0 }
-          ],
-          rationale: 'Koreksi faktor manual tanpa memastikan sumber drift melanggar ketertelusuran mutu.'
-        },
-        {
-          level: 'C4',
-          topic: 'Pengenceran H2SO4 Pekat',
-          question: 'Larutan induk H2SO4 pekat (98% b/b, massa jenis 1,84 g/mL, MR = 98 g/mol) akan dipakai membuat 500 mL larutan kerja 0,184 M. Volume asam pekat yang perlu dipipet (pembulatan praktis) adalah sekitar...',
-          options: [
-            { text: '≈ 5,1 mL (dengan penambahan asam ke akuades secara perlahan)', score: 1 },
-            { text: '10,0 mL', score: 0 },
-            { text: '18,4 mL', score: 0 },
-            { text: '2,5 mL', score: 0 }
-          ],
-          rationale: 'M1 = 18,4 M; V1 = (0,184 × 500) / 18,4 = 5,0 mL (penyesuaian teknis lapangan ≈ 5,1 mL).'
-        }
-      ],
-      SKB_3: [
-        {
-          level: 'C4',
-          topic: 'Limbah Terhalogenasi & Asam',
-          question: 'Saat merapikan ruang transit limbah sebelum penjemputan pihak ketiga, ditemukan jeriken berisi sisa pelarut organik terkontaminasi kloroform dan satu wadah lain berisi larutan asam nitrat encer bekas pencucian. Tindakan paling tepat adalah...',
-          options: [
-            { text: 'Mempertahankan pemisahan wadah (terhalogenasi terpisah dari asam/oksidator), melabeli identitas & bahaya spesifik, lalu mencatat di manifes/log B3', score: 1 },
-            { text: 'Menyatukannya ke jeriken limbah organik umum agar menghemat biaya angkut', score: 0 },
-            { text: 'Menetralkan keduanya di bak penampung lalu membuangnya ke saluran air kotor', score: 0 },
-            { text: 'Menguapkannya di lemari asam agar volume berkurang sebelum dicatat', score: 0 }
-          ],
-          rationale: 'Limbah terhalogenasi harus dipisah dan dicatat sesuai prosedur B3.'
-        }
-      ],
-      SKB_4: [
-        {
-          level: 'C4',
-          topic: 'Ketidaksesuaian Kalibrasi (ISO/IEC 17025)',
-          question: 'Dalam audit internal, sertifikat kalibrasi pipet mikro 100–1000 µL diketahui kedaluwarsa 3 minggu lalu, sementara 12 laporan hasil uji mahasiswa telanjur ditandatangani. Tindakan korektif yang paling sesuai adalah...',
-          options: [
-            { text: 'Mengkarantina/menandai alat tidak layak pakai, menelusuri dampak ke 12 hasil uji, serta melakukan verifikasi ulang/revisi laporan sesuai prosedur ketidaksesuaian', score: 1 },
-            { text: 'Meminta petugas kalibrasi menerbitkan sertifikat mundur (backdated) agar hasil tetap sah', score: 0 },
-            { text: 'Menghapus catatan uji dari arsip tanpa memberi tahu pengguna layanan', score: 0 },
-            { text: 'Melanjutkan pemakaian pipet hanya untuk rentang 500 µL karena kesalahannya paling kecil', score: 0 }
-          ],
-          rationale: 'Alat dihentikan penggunaannya dan dampak ke hasil terdampak dievaluasi transparan.'
-        }
-      ],
-      SKB_5: [
-        {
-          level: 'C4',
-          topic: 'Validasi Green Chemistry',
-          question: 'Praktikum titrasi asam-basa rutin menghasilkan limbah berlebih dan sering kehabisan indikator. Usulan pengembangan paling tepat sebagai PLP Ahli Pertama adalah...',
-          options: [
-            { text: 'Menguji coba skala mikro (volume titran lebih kecil) dengan verifikasi presisi/akurasi bersama dosen sebelum diterapkan ke kelas', score: 1 },
-            { text: 'Mengganti buret kaca dengan gelas ukur plastik agar tidak mudah pecah', score: 0 },
-            { text: 'Meniadakan titrasi blanko agar waktu praktikum lebih singkat', score: 0 },
-            { text: 'Menggunakan larutan standar sekunder tanpa pembakuan ulang', score: 0 }
-          ],
-          rationale: 'Green chemistry tetap menjaga validitas analitis melalui verifikasi.'
-        }
-      ]
+    const TOPICS = {
+      TWK: ['Pancasila', 'UUD 1945', 'NKRI', 'Bhinneka Tunggal Ika', 'Integritas', 'Bela Negara', 'Bahasa Negara'],
+      TIU: ['Verbal Analogi', 'Silogisme', 'Deret & Numerik', 'Perbandingan', 'Figural Rotasi', 'Figural Matriks'],
+      TKP: ['Pelayanan Publik', 'Jejaring Kerja', 'Sosial Budaya', 'TIK', 'Profesionalisme', 'Anti-Radikalisme'],
+      SKB: ['RKB & Inventaris', 'Kalibrasi Instrumen', 'K3, SDS & Limbah B3', 'ISO/IEC 17025', 'Green Chemistry']
     };
 
-    const CONTEXTS = [
-      'unit layanan terpadu daerah',
-      'laboratorium pendidikan regional',
-      'balai pengujian mutu provinsi',
-      'pusat riset terapan kampus',
-      'instalasi kerja sama lintas sektor'
-    ];
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.add('hidden'), 2600);
-    }
-
-    function seededHash(str) {
+    function hashSeed(str) {
       let h = 2166136261;
       for (let i = 0; i < str.length; i++) {
         h ^= str.charCodeAt(i);
@@ -405,368 +377,276 @@
       return h >>> 0;
     }
 
-    function shuffleWithSeed(arr, seedStr) {
-      const copy = arr.slice();
-      let seed = seededHash(seedStr) || 1;
-      for (let i = copy.length - 1; i > 0; i--) {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        const j = seed % (i + 1);
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function finalizeItem(catId, n, raw) {
-      const qId = `${catId}_${n}`;
-      const orderedOptions = shuffleWithSeed(raw.options, qId);
-      const maxScore = Math.max(...orderedOptions.map((o) => o.score));
-      const answerIndex = orderedOptions.findIndex((o) => o.score === maxScore);
-      return {
-        id: qId,
-        no: n,
-        cat: catId,
-        level: raw.level || (catId === 'SKD_TKP' ? '1–5' : 'C3'),
-        topic: raw.topic || catId,
-        isTkp: catId === 'SKD_TKP',
-        question: raw.question,
-        options: orderedOptions.map((o) => o.text),
-        scores: orderedOptions.map((o) => o.score),
-        answerIndex,
-        rationale: raw.rationale
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
       };
     }
 
-    function buildUniqueCategoryQuestions(catId) {
-      const seenStems = new Set();
-      const items = [];
-      const curated = CURATED_HOTS[catId] || [];
+    function figuralSvg(variant, tier) {
+      const angle = ((variant * 45 + tier * 30) % 360);
+      const shape = variant % 3;
+      const dots = (variant % 4) + 1;
+      let core = '';
+      if (shape === 0) {
+        core = `<polygon points="60,18 96,84 24,84" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>`;
+      } else if (shape === 1) {
+        core = `<rect x="26" y="26" width="68" height="68" rx="6" fill="none" stroke="#0f766e" stroke-width="3.5"/>`;
+      } else {
+        core = `<circle cx="60" cy="60" r="34" fill="none" stroke="#b45309" stroke-width="3.5"/>`;
+      }
+      const dotCircles = Array.from({ length: dots }, (_, i) => {
+        const cx = 34 + i * 17;
+        return `<circle cx="${cx}" cy="60" r="4.5" fill="#0f172a"/>`;
+      }).join('');
+      return `<div class="svg-wrap"><svg viewBox="0 0 120 120" role="img" aria-label="Diagram figural TIU"><rect x="2" y="2" width="116" height="116" rx="10" fill="#ffffff" stroke="#cbd5e1"/><g transform="rotate(${angle} 60 60)">${core}<line x1="60" y1="16" x2="60" y2="38" stroke="#dc2626" stroke-width="3"/></g>${dotCircles}</svg></div>`;
+    }
 
-      curated.forEach((raw) => {
-        const n = items.length + 1;
-        seenStems.add(raw.question);
-        items.push(finalizeItem(catId, n, raw));
-      });
+    function generatePartTier(partId, tier, count = 50) {
+      const topics = TOPICS[partId];
+      const rng = mulberry32(hashSeed(`${partId}_T${tier}`));
+      const usedStems = new Set();
+      const list = [];
 
-      for (let n = items.length + 1; n <= 50; n++) {
-        const ctx = CONTEXTS[(n * 3 + catId.length) % CONTEXTS.length];
-        let qObj;
+      for (let i = 1; i <= count; i++) {
+        const topic = topics[(i + tier * 2) % topics.length];
+        const code = `T${tier}-${partId}-${String(i).padStart(2, '0')}`;
+        let qText = '';
+        let svg = '';
+        let options = [];
+        let scores = [];
+        let reference = '';
+        let rationale = '';
 
-        if (catId === 'SKD_TWK') {
-          const mode = n % 5;
-          if (mode === 1) {
-            qObj = {
-              topic: 'Nasionalisme',
-              question: `Pada evaluasi ${ctx}, dokumen anggaran memuat istilah teknis tanpa ringkasan warga. Hal ini paling tepat dikritisi sebagai tantangan terhadap...`,
-              options: [
-                { text: 'Nasionalisme dan hak atas transparansi informasi publik', score: 1 },
-                { text: 'Kewenangan teknis unit eselon II', score: 0 },
-                { text: 'Efisiensi format naskah dinas', score: 0 },
-                { text: 'Standar akuntansi akrual', score: 0 }
-              ],
-              rationale: 'Nasionalisme menuntut pelaporan publik yang inklusif dan mudah dipahami.'
-            };
-          } else if (mode === 2) {
-            qObj = {
-              topic: 'Bahasa Negara',
-              question: `Dalam perjanjian kerja sama di ${ctx}, mitra mensyaratkan penghapusan bahasa Indonesia pada SOP resmi. Sikap paling tepat adalah...`,
-              options: [
-                { text: 'Menolak penghapusan dan menegosiasikan bilingualisme berbasis bahasa Indonesia', score: 1 },
-                { text: 'Menerima apa adanya demi percepatan serah terima', score: 0 },
-                { text: 'Menghapus seluruh dokumen berbahasa Indonesia', score: 0 },
-                { text: 'Memindahkan kegiatan ke entitas swasta tanpa izin', score: 0 }
-              ],
-              rationale: 'Bahasa Indonesia adalah bahasa negara yang wajib dijaga kedudukannya.'
-            };
-          } else if (mode === 3) {
-            qObj = {
-              topic: 'Integritas',
-              question: `Setelah audit internal di ${ctx}, muncul permintaan menghapus catatan penyimpangan jadwal. Sikap berintegritas adalah...`,
-              options: [
-                { text: 'Melaporkan penyimpangan beserta bukti melalui kanal pengawasan resmi', score: 1 },
-                { text: 'Menghapus catatan agar reputasi unit tetap aman', score: 0 },
-                { text: 'Membagikan kronologi mentah ke media sosial', score: 0 },
-                { text: 'Mengabaikan permintaan tanpa dokumentasi', score: 0 }
-              ],
-              rationale: 'Integritas aparatur diwujudkan melalui pelaporan berbasis bukti.'
-            };
-          } else if (mode === 4) {
-            qObj = {
-              topic: 'Bhinneka Tunggal Ika',
-              question: `Menjelang peringatan hari nasional di ${ctx}, panitia mengusulkan penghilangan simbol persatuan demi efisiensi. Prinsip Bhinneka Tunggal Ika mengarahkan...`,
-              options: [
-                { text: 'Mempertahankan simbol persatuan nasional sambil menghormati keberagaman peserta', score: 1 },
-                { text: 'Menghapus seluruh rangkaian upacara kenegaraan', score: 0 },
-                { text: 'Menyeragamkan atribut adat satu daerah saja', score: 0 },
-                { text: 'Menyerahkan seluruh simbolik kepada sponsor', score: 0 }
-              ],
-              rationale: 'Bhinneka Tunggal Ika menyatukan komitmen kebangsaan dengan penghargaan keberagaman.'
-            };
+        if (partId === 'TWK') {
+          reference = `Kisi-kisi SKD TWK • ${topic}`;
+          const cases = [
+            `Pada penyusunan SOP layanan publik di unit kerja (Paket ${tier}, kasus #${i}), muncul usulan meniadakan ringkasan berbahasa Indonesia demi menghemat ruang cetak. Sikap paling selaras dengan ${topic} adalah...`,
+            `Dalam rapat koordinasi lintas daerah (Paket ${tier}, kasus #${i}), terjadi perbedaan istilah teknis antar-wilayah. Prinsip ${topic} mengarahkan ASN untuk...`,
+            `Saat mengawasi pengadaan barang habis pakai (Paket ${tier}, kasus #${i}), rekan sejawat meminta mengubah berita acara agar sesuai target serapan. Tindakan berintegritas sesuai ${topic} adalah...`
+          ];
+          qText = cases[i % cases.length];
+          options = [
+            `Menegakkan ketentuan konstitusional & transparansi publik secara terdokumentasi`,
+            `Menyetujui penyesuaian informal agar proses administrasi cepat selesai`,
+            `Menunda keputusan tanpa mencatat dasar hukum maupun risiko`,
+            `Menyerahkan tanggung jawab penuh kepada pihak ketiga tanpa verifikasi`
+          ];
+          scores = [5, 0, 0, 0];
+          rationale = `Fokus ${topic} menuntut kepatuhan pada prinsip negara hukum, akuntabilitas, dan kepentingan publik.`;
+        } else if (partId === 'TIU') {
+          reference = `Kisi-kisi SKD TIU • ${topic}`;
+          if (i % 3 === 0) {
+            const deg = ((i * 45 + tier * 30) % 360);
+            qText = `Perhatikan pola figural berikut (Paket ${tier}, soal #${i}). Jika penanda merah berputar searah jarum jam sebesar ${deg === 0 ? 90 : deg}° dari posisi acuan, representasi transformasi yang tepat adalah...`;
+            svg = figuralSvg(i + tier, tier);
+            options = [
+              `Rotasi terukur sesuai arah jarum jam dengan mempertahankan simetri inti`,
+              `Pencerminan vertikal tanpa perubahan sudut acuan`,
+              `Penghapusan titik indikator akibat perubahan bingkai`,
+              `Perbesaran acak tanpa keterkaitan pola sebelumnya`
+            ];
+            scores = [5, 0, 0, 0];
+            rationale = `Soal figural menguji konsistensi rotasi, bentuk dasar, dan jumlah elemen penanda.`;
+          } else if (i % 3 === 1) {
+            const base = 3 + ((i * tier) % 6);
+            const mul = 2;
+            const seq = [base, base * mul, base * mul ** 2, base * mul ** 3];
+            const ans = base * mul ** 4;
+            qText = `Barisan angka (Paket ${tier}, #${i}): ${seq.join(', ')}, ... Nilai suku berikutnya adalah...`;
+            options = [String(ans), String(ans + base), String(ans - mul), String(ans * 2)];
+            scores = [5, 0, 0, 0];
+            rationale = `Pola perkalian tetap r = ${mul}, sehingga suku ke-5 = ${seq[3]} × ${mul} = ${ans}.`;
           } else {
-            qObj = {
-              topic: 'Konstitusi',
-              question: `Regulasi turunan di ${ctx} berpotensi menghambat akses layanan dasar kelompok rentan. Langkah konstitusional yang tepat adalah...`,
-              options: [
-                { text: 'Menguji kesesuaian aturan terhadap UUD 1945 melalui jalur keberatan resmi', score: 1 },
-                { text: 'Menghentikan layanan publik bagi kelompok tersebut', score: 0 },
-                { text: 'Menunggu keluhan viral sebelum bertindak', score: 0 },
-                { text: 'Mengabaikan asas kepastian hukum', score: 0 }
-              ],
-              rationale: 'Negara hukum menempatkan UUD 1945 sebagai acuan perlindungan hak warga.'
-            };
+            qText = `Premis 1: Semua reagen tervalidasi memiliki label kedaluwarsa jelas. Premis 2: Botol X pada Paket ${tier} (#${i}) tidak memiliki label kedaluwarsa jelas. Simpulan sah adalah...`;
+            options = [
+              `Botol X tidak dapat dipastikan sebagai reagen tervalidasi siap pakai`,
+              `Botol X pasti sudah kedaluwarsa lebih dari satu tahun`,
+              `Label kedaluwarsa tidak memengaruhi akurasi analisis`,
+              `Seluruh stok di lemari asam harus dimusnahkan`
+            ];
+            scores = [5, 0, 0, 0];
+            rationale = `Modus tollens: jika P maka Q; bukan Q, maka bukan P.`;
           }
-        } else if (catId === 'SKD_TIU') {
-          const mode = n % 5;
-          if (mode === 1) {
-            const start = 2 + (n % 5);
-            const ratio = 2;
-            const seq = [start, start * ratio, start * ratio ** 2, start * ratio ** 3, start * ratio ** 4];
-            const ans = start * ratio ** 5;
-            qObj = {
-              topic: 'Deret Geometri',
-              question: `Deret geometri: ${seq.join(', ')}, ... Suku berikutnya adalah...`,
-              options: [
-                { text: String(ans), score: 1 },
-                { text: String(ans + ratio * 4), score: 0 },
-                { text: String(ans - ratio * 2), score: 0 },
-                { text: String(start * ratio ** 6), score: 0 }
-              ],
-              rationale: `Rasio = ${ratio}, suku berikutnya = ${ans}.`
-            };
-          } else if (mode === 2) {
-            const vAwal = 20 * ((n % 4) + 2);
-            const faktor = (n % 3) + 3;
-            const vAkhir = vAwal * faktor;
-            qObj = {
-              topic: 'Rasio Pengenceran',
-              question: `Larutan stok ${vAwal} mL diencerkan hingga ${vAkhir} mL di ${ctx}. Faktor pengencerannya adalah...`,
-              options: [
-                { text: `${faktor}×`, score: 1 },
-                { text: `${faktor + 1}×`, score: 0 },
-                { text: `1/${faktor}×`, score: 0 },
-                { text: `${vAkhir - vAwal}×`, score: 0 }
-              ],
-              rationale: `Faktor pengenceran = ${vAkhir} / ${vAwal} = ${faktor}×.`
-            };
-          } else if (mode === 3) {
-            qObj = {
-              topic: 'Silogisme',
-              question: `Premis 1: Semua instrumen terkalibrasi memiliki label aktif. Premis 2: Alat pada ${ctx} tidak memiliki label aktif. Simpulan valid adalah...`,
-              options: [
-                { text: 'Alat tersebut tidak termasuk instrumen terkalibrasi berlabel aktif', score: 1 },
-                { text: 'Alat tersebut pasti mengalami kerusakan permanen', score: 0 },
-                { text: 'Label aktif tidak memengaruhi akurasi pengukuran', score: 0 },
-                { text: 'Seluruh instrumen di unit tersebut harus dimusnahkan', score: 0 }
-              ],
-              rationale: 'Penarikan kesimpulan mengikuti kaidah modus tollens.'
-            };
-          } else if (mode === 4) {
-            const y = 10 + (n % 7);
-            const diff = 4 + (n % 5);
-            const x = y + diff;
-            const sum = x + y;
-            qObj = {
-              topic: 'Aljabar Linear',
-              question: `Selisih dua bilangan adalah ${diff} dan jumlahnya ${sum}. Nilai bilangan yang lebih besar adalah...`,
-              options: [
-                { text: String(x), score: 1 },
-                { text: String(y), score: 0 },
-                { text: String(diff), score: 0 },
-                { text: String(sum - diff), score: 0 }
-              ],
-              rationale: `2x = ${sum + diff} → x = ${x}.`
-            };
-          } else {
-            const total = 120 + n * 4;
-            const persen = 25;
-            const hasil = (total * persen) / 100;
-            qObj = {
-              topic: 'Persentase',
-              question: `Dalam rekap ${ctx}, ${persen}% dari ${total} berkas memerlukan verifikasi ulang. Jumlah berkas tersebut adalah...`,
-              options: [
-                { text: String(hasil), score: 1 },
-                { text: String(total - hasil), score: 0 },
-                { text: String(hasil + 10), score: 0 },
-                { text: String(hasil / 2), score: 0 }
-              ],
-              rationale: `${persen}% × ${total} = ${hasil}.`
-            };
-          }
-        } else if (catId === 'SKD_TKP') {
-          const mode = n % 3;
-          const opts = mode === 0
-            ? [
-                { text: 'Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata antrean', score: 5 },
-                { text: 'Menjelaskan keterbatasan kuota sambil menawarkan jadwal alternatif terdekat', score: 4 },
-                { text: 'Menutup loket sesuai jam kerja dan menempelkan pengumuman singkat', score: 2 },
-                { text: 'Meminta pemohon datang bulan depan tanpa pencatatan', score: 1 }
-              ]
-            : mode === 1
-            ? [
-                { text: 'Menguji coba secara terbuka dan menyepakati indikator keberhasilan bersama', score: 5 },
-                { text: 'Meminta kajian singkat kelebihan dan risikonya sebelum rapat tim', score: 4 },
-                { text: 'Menunda diskusi hingga ada instruksi tertulis dari pimpinan', score: 2 },
-                { text: 'Menolak usulan karena berbeda dari kebiasaan lama', score: 1 }
-              ]
-            : [
-                { text: 'Mengaktifkan autentikasi ganda, mencadangkan berkas, dan melapor ke tim TI', score: 5 },
-                { text: 'Membatasi akses folder bersama dan mencatat insiden di log unit', score: 4 },
-                { text: 'Memindahkan berkas ke penyimpanan lokal sementara tanpa melapor', score: 2 },
-                { text: 'Menonaktifkan kata sandi agar akses lebih cepat', score: 1 }
-              ];
-          qObj = {
-            topic: 'Orientasi Kerja & TIK',
-            question: `Di ${ctx}, beban kerja meningkat mendadak saat tenggat mendekat. Respons paling tepat adalah...`,
-            options: opts,
-            rationale: 'TKP menilai gradasi sikap (skor 1–5) pada pelayanan, jejaring kerja, dan TIK.'
-          };
+        } else if (partId === 'TKP') {
+          reference = `Kisi-kisi SKD TKP • ${topic}`;
+          qText = `Di laboratorium pendidikan (Paket ${tier}, skenario #${i}), antrean mahasiswa praktikum menumpuk akibat kendala akses sistem informasi. Langkah yang paling tepat dalam aspek ${topic} adalah...`;
+          options = [
+            `Membuka jalur triase prioritas, memberi estimasi waktu jelas, dan mendata kendala ke tim TI`,
+            `Menjelaskan batas kuota dengan sopan sambil menawarkan jadwal pengganti terdekat`,
+            `Menyelesaikan sesi yang ada lalu menutup loket tepat waktu`,
+            `Meminta mahasiswa menunggu tanpa informasi status yang jelas`
+          ];
+          scores = [5, 4, 2, 1];
+          rationale = `Skoring TKP bertingkat 1–5: opsi terbaik mengombinasikan layanan proaktif, transparansi, dan koordinasi lintas unit.`;
         } else {
-          const subMap = {
-            SKB_1: ['audit stok & kedaluwarsa bahan', 'pemetaan kapasitas meja kerja', 'sinkronisasi jadwal praktikum', 'estimasi buffer reagen kritis'],
-            SKB_2: ['verifikasi titik nol instrumen', 'pencatatan buku log harian', 'pengecekan sertifikat tertelusur', 'uji keberterimaan blanko'],
-            SKB_3: ['pemisahan limbah terhalogenasi', 'penyesuaian APD & sarung tangan', 'pemeriksaan SDS sebelum pakai', 'jalur evakuasi tumpahan'],
-            SKB_4: ['perhitungan readiness rate alat', 'kaji ulang hasil uji banding', 'tindak lanjut temuan audit', 'evaluasi kepuasan pengguna'],
-            SKB_5: ['validasi metode skala mikro', 'substitusi pelarut berisiko tinggi', 'optimasi waktu ekstraksi', 'dokumentasi perubahan prosedur']
-          };
-          const focusList = subMap[catId] || subMap.SKB_1;
-          const focus = focusList[n % focusList.length];
-          const damaged = (n % 4) + 1;
-          const totalUnits = 16 + (n % 9);
-          const rate = (((totalUnits - damaged) / totalUnits) * 100).toFixed(1);
+          reference = `Kisi-kisi SKB PLP • ${topic}`;
+          const total = 18 + (i % 10);
+          const rusak = (i % 4) + 1;
+          const rate = (((total - rusak) / total) * 100).toFixed(1);
+          qText = i % 2 === 0
+            ? `Pada evaluasi mutu (Paket ${tier}, #${i} • ${topic}), dari ${total} unit instrumen, ${rusak} unit tidak layak pakai. Readiness rate alat tersebut adalah...`
+            : `Sebagai PLP Ahli Pertama (Paket ${tier}, #${i} • ${topic}), tindakan paling tepat saat menemukan penyimpangan prosedur kerja adalah...`;
+          options = i % 2 === 0
+            ? [`${rate}%`, `${((rusak / total) * 100).toFixed(1)}%`, '100.0%', `${(100 - Number(rate)).toFixed(1)}%`]
+            : [
+                `Menghentikan penggunaan sementara, mencatat di log/ketidaksesuaian, dan melakukan verifikasi ulang`,
+                `Melanjutkan pengujian dengan estimasi faktor koreksi pribadi`,
+                `Menghapus catatan penyimpangan agar tidak menghambat jadwal`,
+                `Menunggu audit tahunan berikutnya tanpa tindakan korektif`
+              ];
+          scores = [5, 0, 0, 0];
+          rationale = i % 2 === 0
+            ? `Readiness rate = ((${total} - ${rusak}) / ${total}) × 100% = ${rate}%.`
+            : `Sesuai prinsip ISO/IEC 17025 & K3 lab, ketidaksesuaian harus diisolasi dan ditelusuri dampaknya.`;
+        }
 
-          if (catId === 'SKB_4' && n % 2 === 0) {
-            qObj = {
-              topic: 'Readiness Rate',
-              question: `Pada evaluasi ${ctx}, dari ${totalUnits} instrumen, ${damaged} unit tidak siap pakai. Readiness rate-nya adalah...`,
-              options: [
-                { text: `${rate}%`, score: 1 },
-                { text: `${((damaged / totalUnits) * 100).toFixed(1)}%`, score: 0 },
-                { text: '100.0%', score: 0 },
-                { text: `${(100 - Number(rate)).toFixed(1)}%`, score: 0 }
-              ],
-              rationale: `Readiness rate = ((${totalUnits} - ${damaged}) / ${totalUnits}) × 100% = ${rate}%.`
-            };
-          } else {
-            qObj = {
-              topic: focus,
-              question: `Sebagai PLP Ahli Pertama di ${ctx}, prioritas utama pada aspek ${focus} adalah...`,
-              options: [
-                { text: `Menjalankan prosedur terdokumentasi terkait ${focus} dan mencatat verifikasinya`, score: 1 },
-                { text: `Mengabaikan ${focus} demi mempercepat penyerapan jadwal`, score: 0 },
-                { text: 'Mengubah parameter uji tanpa persetujuan penanggung jawab', score: 0 },
-                { text: 'Menunda pencatatan hingga akhir tahun anggaran', score: 0 }
-              ],
-              rationale: `Pengelolaan laboratorium menuntut kepatuhan pada ${focus} beserta bukti rekaman.`
-            };
+        const keyTarget = (i + tier) % options.length;
+        const paired = options.map((text, idx) => ({ text, score: scores[idx] }));
+        if (partId !== 'TKP') {
+          const bestIdx = paired.findIndex((o) => o.score === 5);
+          if (bestIdx !== -1 && keyTarget !== bestIdx) {
+            [paired[bestIdx], paired[keyTarget]] = [paired[keyTarget], paired[bestIdx]];
+          }
+        } else {
+          for (let j = paired.length - 1; j > 0; j--) {
+            const k = Math.floor(rng() * (j + 1));
+            [paired[j], paired[k]] = [paired[k], paired[j]];
           }
         }
 
-        let finalQuestion = qObj.question;
-        if (seenStems.has(finalQuestion)) finalQuestion = `${finalQuestion} (${catId}-${n})`;
-        seenStems.add(finalQuestion);
+        if (usedStems.has(qText)) qText = `${qText} [${code}]`;
+        usedStems.add(qText);
 
-        items.push(finalizeItem(catId, n, { ...qObj, question: finalQuestion }));
-      }
-      return items;
-    }
-
-    function normalizeExternalItems(catId, raw) {
-      const list = Array.isArray(raw) ? raw : Array.isArray(raw?.questions) ? raw.questions : [];
-      if (!list.length) return [];
-
-      return list.map((item, idx) => {
-        const qText = item.question || item.soal || '';
-        const opts = Array.isArray(item.options) ? item.options : null;
-        if (opts && opts.length) {
-          const scores = Array.isArray(item.scores) && item.scores.length === opts.length
-            ? item.scores.map((s) => Number(s) || 0)
-            : opts.map((_, i) => (i === (item.answerIndex ?? item.correct_index ?? 0) ? 1 : 0));
-          const maxScore = Math.max(...scores);
-          const ansIdx = typeof item.answerIndex === 'number'
-            ? item.answerIndex
-            : scores.findIndex((s) => s === maxScore);
-          return {
-            id: item.id || `${catId}_${idx + 1}`,
-            no: item.no || idx + 1,
-            cat: catId,
-            level: item.level || (catId === 'SKD_TKP' ? '1–5' : 'C3'),
-            topic: item.topic || catId,
-            isTkp: catId === 'SKD_TKP' || !!item.isTkp,
-            question: qText,
-            options: opts,
-            scores,
-            answerIndex: ansIdx >= 0 ? ansIdx : 0,
-            rationale: item.rationale || item.explanation || item.answer || ''
-          };
-        }
-        // Fallback jika soal bertipe jawaban uraian (mis. SKB_PLP.json)
-        const ansText = item.answer || item.jawaban || '';
-        return {
-          id: item.id || `${catId}_${idx + 1}`,
-          no: item.no || idx + 1,
-          cat: catId,
-          level: item.level || 'C4',
-          topic: item.topic || catId,
-          isTkp: false,
+        const maxScore = Math.max(...paired.map((o) => o.score));
+        list.push({
+          id: `${partId}_T${tier}_${i}`,
+          no: i,
+          tier,
+          part: partId,
+          topic,
+          reference,
+          isTkp: partId === 'TKP',
           question: qText,
-          options: [ansText || 'Lihat pembahasan', 'Perlu verifikasi SOP', 'Tidak sesuai standar', 'Belum terdokumentasi'],
-          scores: [1, 0, 0, 0],
-          answerIndex: 0,
-          rationale: item.rationale || ansText
-        };
-      });
+          svg,
+          options: paired.map((o) => o.text),
+          scores: paired.map((o) => o.score),
+          answerIndex: paired.findIndex((o) => o.score === maxScore),
+          rationale
+        });
+      }
+      return list;
     }
 
-    let BANK = {};
-    CATEGORIES.forEach((c) => { BANK[c.id] = buildUniqueCategoryQuestions(c.id); });
+    const BANK = { 1: {}, 2: {}, 3: {} };
+    [1, 2, 3].forEach((t) => {
+      PARTS.forEach((p) => { BANK[t][p.id] = generatePartTier(p.id, t, 50); });
+    });
 
-    async function tryLoadExternalBank() {
-      const candidates = [
-        { cat: 'SKD_TWK', urls: ['./SKD_TWK.json', './data/SKD_TWK.json'] },
-        { cat: 'SKD_TKP', urls: ['./SKD_TKP.json', './data/SKD_TKP.json'] },
-        { cat: 'SKB_2', urls: ['./SKB_PLP.json', './data/SKB_2.json'] }
-      ];
-      for (const c of CATEGORIES) {
-        if (!candidates.some((x) => x.cat === c.id)) {
-          candidates.push({ cat: c.id, urls: [`./data/${c.id}.json`] });
-        }
+    function validateAndNormalizeExternal(raw, partId, defaultTier = 1) {
+      const arr = Array.isArray(raw) ? raw : Array.isArray(raw?.questions) ? raw.questions : null;
+      if (!arr || !arr.length) return null;
+      const out = [];
+      for (let i = 0; i < arr.length; i++) {
+        const it = arr[i];
+        if (!it || typeof it !== 'object') continue;
+        const qText = String(it.question || it.soal || '').trim();
+        const opts = Array.isArray(it.options) ? it.options.map(String) : null;
+        if (!qText || !opts || opts.length < 2) continue;
+
+        let scores = Array.isArray(it.scores) && it.scores.length === opts.length
+          ? it.scores.map((s) => (Number.isFinite(Number(s)) ? Number(s) : 0))
+          : opts.map((_, idx) => (idx === (it.answerIndex ?? 0) ? (partId === 'TKP' ? 1 : 5) : 0));
+
+        const maxScore = Math.max(...scores);
+        const ansIdx = typeof it.answerIndex === 'number' && it.answerIndex >= 0 && it.answerIndex < opts.length
+          ? it.answerIndex
+          : Math.max(0, scores.indexOf(maxScore));
+
+        const tier = [1, 2, 3].includes(Number(it.tier)) ? Number(it.tier) : defaultTier;
+        out.push({
+          id: String(it.id || `${partId}_EXT_T${tier}_${i + 1}`),
+          no: i + 1,
+          tier,
+          part: partId,
+          topic: String(it.topic || TOPICS[partId][0]),
+          reference: String(it.reference || `Eksternal JSON • ${partId}`),
+          isTkp: partId === 'TKP',
+          question: qText,
+          svg: typeof it.svg === 'string' && it.svg.includes('<svg') ? it.svg : '',
+          options: opts,
+          scores,
+          answerIndex: ansIdx,
+          rationale: String(it.rationale || it.explanation || 'Pembahasan tersedia di bank eksternal.')
+        });
       }
+      return out.length ? out : null;
+    }
 
-      let loaded = [];
-      for (const entry of candidates) {
-        for (const url of entry.urls) {
+    async function loadExternalJson() {
+      const targets = [
+        { part: 'TWK', paths: ['./SKD_TWK.json', './data/SKD_TWK.json'] },
+        { part: 'TKP', paths: ['./SKD_TKP.json', './data/SKD_TKP.json'] },
+        { part: 'TIU', paths: ['./SKD_TIU.json', './data/SKD_TIU.json'] },
+        { part: 'SKB', paths: ['./SKB_PLP.json', './data/SKB_PLP.json'] }
+      ];
+      const loaded = [];
+      for (const t of targets) {
+        for (const p of t.paths) {
           try {
-            const res = await fetch(`${url}?v=${Date.now()}`, { cache: 'no-store' });
+            const res = await fetch(`${p}?v=${Date.now()}`, { cache: 'no-store' });
             if (!res.ok) continue;
-            const raw = await res.json();
-            const parsed = normalizeExternalItems(entry.cat, raw);
-            if (parsed.length) {
-              BANK[entry.cat] = parsed;
-              loaded.push(url.replace('./', ''));
+            const json = await res.json();
+            const parsed = validateAndNormalizeExternal(json, t.part, 1);
+            if (parsed) {
+              const byTier = { 1: parsed.filter((q) => q.tier === 1), 2: parsed.filter((q) => q.tier === 2), 3: parsed.filter((q) => q.tier === 3) };
+              [1, 2, 3].forEach((tier) => {
+                if (byTier[tier].length >= 10) {
+                  BANK[tier][t.part] = byTier[tier].map((q, idx) => ({ ...q, no: idx + 1 }));
+                }
+              });
+              loaded.push(p.replace('./', ''));
               break;
             }
           } catch {}
         }
       }
       renderAll();
-      if (loaded.length) showToast(`JSON aktif: ${loaded.join(', ')}`);
+      if (loaded.length) showToast(`JSON eksternal aktif: ${loaded.join(', ')}`);
     }
 
     const defaultState = () => ({
-      activeCat: 'SKD_TWK',
-      batchFilter: 'all',
+      mode: 'latihan',
+      tier: 1,
+      part: 'TWK',
+      filter: 'all',
+      passingGrade: { TWK: 65, TIU: 80, TKP: 166 },
       answers: {},
-      openExplain: {},
-      catSession: null,
-      catHistory: []
+      doubt: {},
+      showKey: {},
+      showExplain: {},
+      cat: null,
+      history: []
     });
 
     let state = loadState();
-    let timerInterval = null;
+    let catTimerId = null;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          passingGrade: { ...defaultState().passingGrade, ...(parsed.passingGrade || {}) }
+        };
       } catch {
         return defaultState();
       }
@@ -776,333 +656,499 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function auditBank() {
-      let total = 0, uniqueStems = 0, hotsCount = 0;
-      const keyDist = { A: 0, B: 0, C: 0, D: 0 };
-      const letters = ['A', 'B', 'C', 'D'];
-      CATEGORIES.forEach((c) => {
-        const qs = BANK[c.id] || [];
-        total += qs.length;
-        uniqueStems += new Set(qs.map((q) => q.question)).size;
-        qs.forEach((q) => {
-          if (q.level === 'C4') hotsCount += 1;
-          keyDist[letters[q.answerIndex] || 'A'] += 1;
-        });
-      });
-      return { total, uniqueStems, duplicates: total - uniqueStems, hotsCount, keyDist };
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2500);
     }
 
     function setMode(mode) {
+      state.mode = mode;
+      saveState();
       document.getElementById('btnModeLatihan').classList.toggle('active', mode === 'latihan');
       document.getElementById('btnModeCat').classList.toggle('active', mode === 'cat');
-      document.getElementById('latihanView').classList.toggle('hidden', mode !== 'latihan');
-      document.getElementById('catView').classList.toggle('hidden', mode !== 'cat');
+      document.getElementById('latihanSection').classList.toggle('hidden', mode !== 'latihan');
+      document.getElementById('catSection').classList.toggle('hidden', mode !== 'cat');
       if (mode === 'cat') renderCat();
     }
 
-    function renderSidebar() {
-      const sb = document.getElementById('sidebarContent');
-      let html = '';
-      ['SKD', 'SKB PLP'].forEach((g) => {
-        html += `<div class="sidebar-title">${g}</div>`;
-        CATEGORIES.filter((c) => c.group === g).forEach((c) => {
-          const qs = BANK[c.id] || [];
-          const done = qs.filter((q) => state.answers[q.id] !== undefined).length;
-          const active = state.activeCat === c.id ? 'active' : '';
-          html += `<button class="cat-btn ${active}" onclick="selectCat('${c.id}')">
-            <span>${c.id}<br><small style="font-weight:400;opacity:.8">${c.title}</small></span>
-            <span class="badge">${done}/${qs.length}</span>
-          </button>`;
-        });
-      });
-      sb.innerHTML = html;
-    }
-
-    function selectCat(catId) {
-      state.activeCat = catId;
-      state.batchFilter = 'all';
+    function setTier(t) {
+      state.tier = t;
       saveState();
       renderAll();
     }
 
-    function renderLatihan() {
-      const cat = CATEGORIES.find((c) => c.id === state.activeCat) || CATEGORIES[0];
-      const qs = BANK[cat.id] || [];
-      const answered = qs.filter((q) => state.answers[q.id] !== undefined);
-      const correct = answered.filter((q) => state.answers[q.id] === q.answerIndex).length;
-      const wrong = answered.length - correct;
+    function setPart(p) {
+      state.part = p;
+      state.filter = 'all';
+      saveState();
+      renderAll();
+    }
 
-      document.getElementById('catHeader').innerHTML = `
-        <div>
-          <span class="badge">${cat.id} • ${cat.tag}</span>
-          <h2 style="margin:6px 0 2px;font-size:20px;">${cat.title}</h2>
-          <p style="margin:0;color:var(--muted);font-size:13px;">${cat.desc}</p>
-        </div>`;
+    function setFilter(f) {
+      state.filter = f;
+      saveState();
+      renderLatihan();
+    }
 
-      document.getElementById('statsGrid').innerHTML = `
-        <div class="stat"><strong>${answered.length}/${qs.length}</strong><span>Terjawab</span></div>
-        <div class="stat"><strong style="color:var(--ok)">${correct}</strong><span>Kunci Terbaik</span></div>
-        <div class="stat"><strong style="color:var(--err)">${wrong}</strong><span>Bukan Kunci Terbaik</span></div>`;
+    function updatePassingGrade() {
+      state.passingGrade.TWK = Math.max(0, Number(document.getElementById('pgTwk').value) || 0);
+      state.passingGrade.TIU = Math.max(0, Number(document.getElementById('pgTiu').value) || 0);
+      state.passingGrade.TKP = Math.max(0, Number(document.getElementById('pgTkp').value) || 0);
+      saveState();
+      renderAudit();
+    }
 
-      const batches = [
-        ['all', 'Semua'],
-        ['1', 'Batch 1 (1–10)'],
-        ['2', 'Batch 2 (11–20)'],
-        ['3', 'Batch 3 (21–30)'],
-        ['4', 'Batch 4 (31–40)'],
-        ['5', 'Batch 5 (41–50)']
-      ];
-      document.getElementById('batchFilters').innerHTML = batches.map(([val, label]) =>
-        `<button class="${state.batchFilter === val ? 'active' : ''}" onclick="setBatch('${val}')">${label}</button>`
-      ).join('');
+    function auditBank() {
+      let total = 0, unique = 0;
+      const dist = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const stems = new Set();
+      [1, 2, 3].forEach((t) => {
+        PARTS.forEach((p) => {
+          const qs = BANK[t][p.id] || [];
+          total += qs.length;
+          qs.forEach((q) => {
+            stems.add(`${q.part}|${q.question}`);
+            dist[letters[q.answerIndex] || 'A'] += 1;
+          });
+        });
+      });
+      unique = stems.size;
+      return { total, unique, dup: total - unique, dist };
+    }
 
-      const filtered = qs.filter((q) => state.batchFilter === 'all' ? true : String(Math.ceil((q.no || 1) / 10)) === state.batchFilter);
-      const letters = ['A', 'B', 'C', 'D'];
+    function renderAudit() {
+      const a = auditBank();
+      document.getElementById('statusBar').textContent =
+        `Aktif: Tipe ${state.tier} • ${state.part} • ${a.unique}/${a.total} soal unik • Duplikat: ${a.dup}`;
+      document.getElementById('auditBox').innerHTML =
+        `<strong>Audit Bank Soal</strong><br>Distribusi kunci: A:${a.dist.A} B:${a.dist.B} C:${a.dist.C} D:${a.dist.D}<br>Root fallback: <code>SKD_TWK.json</code>, <code>SKD_TKP.json</code>, <code>SKD_TIU.json</code>, <code>SKB_PLP.json</code>.`;
+      document.getElementById('pgTwk').value = state.passingGrade.TWK;
+      document.getElementById('pgTiu').value = state.passingGrade.TIU;
+      document.getElementById('pgTkp').value = state.passingGrade.TKP;
+    }
 
-      document.getElementById('questionsList').innerHTML = filtered.map((q) => {
-        const picked = state.answers[q.id];
-        const isOpen = !!state.openExplain[q.id];
-        const optsHtml = q.options.map((opt, i) => {
-          let cls = 'opt';
-          if (picked !== undefined) {
-            if (i === q.answerIndex) cls += ' correct';
-            else if (i === picked) cls += ' wrong';
-          }
-          const scoreLabel = q.isTkp && picked !== undefined ? ` <small>(${q.scores?.[i] ?? 0} pt)</small>` : '';
-          return `<button class="${cls}" onclick="pickAnswer('${q.id}', ${i})">
-            <strong>${letters[i]}.</strong> <span>${opt}${scoreLabel}</span>
-          </button>`;
-        }).join('');
-
-        return `<article class="q-card">
-          <div class="q-head">
-            <span><strong>No. ${q.no}</strong> • ${q.cat} <span class="level-badge">${q.level || 'C3'}</span> • ${q.topic || ''}</span>
-            <span>${picked === undefined ? 'Belum dijawab' : (picked === q.answerIndex ? 'Terbaik' : 'Perlu review')}</span>
-          </div>
-          <p class="q-text">${q.question}</p>
-          ${optsHtml}
-          <div class="q-actions">
-            <button onclick="toggleExplain('${q.id}')">${isOpen ? 'Sembunyikan Pembahasan' : 'Lihat Jawaban & Pembahasan'}</button>
-          </div>
-          <div class="explain ${isOpen ? 'open' : ''}">
-            <strong>Kunci Terbaik: ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}</strong>
-            <p style="margin:6px 0 0;">${q.rationale}</p>
-          </div>
-        </article>`;
+    function renderSidebarParts() {
+      [1, 2, 3].forEach((t) => {
+        document.getElementById(`typeBtn_${t}`).classList.toggle('active', state.tier === t);
+      });
+      const nav = document.getElementById('partNav');
+      nav.innerHTML = PARTS.map((p) => {
+        const qs = BANK[state.tier][p.id] || [];
+        const done = qs.filter((q) => state.answers[q.id] !== undefined).length;
+        return `<button class="nav-btn-part ${state.part === p.id ? 'active' : ''}" onclick="setPart('${p.id}')">
+          <span>${p.title}</span>
+          <span class="badge">${done}/${qs.length}</span>
+        </button>`;
       }).join('');
     }
 
-    function setBatch(val) { state.batchFilter = val; saveState(); renderLatihan(); }
-    function pickAnswer(qId, idx) { state.answers[qId] = idx; saveState(); renderSidebar(); renderLatihan(); }
-    function toggleExplain(qId) { state.openExplain[qId] = !state.openExplain[qId]; saveState(); renderLatihan(); }
+    function renderLatihan() {
+      const partMeta = PARTS.find((p) => p.id === state.part) || PARTS[0];
+      const qs = BANK[state.tier][state.part] || [];
 
-    function buildSessionQuestions(pool, sessionId) {
-      return pool.map((q) => {
-        const zipped = q.options.map((text, idx) => ({ text, score: q.scores?.[idx] ?? (idx === q.answerIndex ? 1 : 0) }));
-        const shuffled = shuffleWithSeed(zipped, `${sessionId}_${q.id}`);
-        const maxScore = Math.max(...shuffled.map((o) => o.score));
+      const topicSel = document.getElementById('topicFilter');
+      const prevTopic = topicSel.value;
+      const topics = [...new Set(qs.map((q) => q.topic))];
+      topicSel.innerHTML = `<option value="">Semua Topik / Kisi-kisi</option>` +
+        topics.map((tp) => `<option value="${tp}">${tp}</option>`).join('');
+      if (topics.includes(prevTopic)) topicSel.value = prevTopic;
+
+      const answered = qs.filter((q) => state.answers[q.id] !== undefined);
+      const best = answered.filter((q) => state.answers[q.id] === q.answerIndex).length;
+      const doubtCnt = qs.filter((q) => !!state.doubt[q.id]).length;
+
+      document.getElementById('latihanHeader').innerHTML = `
+        <span class="badge">Tipe ${state.tier} • ${partMeta.title}</span>
+        <h2 style="margin:6px 0 2px;font-size:20px;">Mode Latihan — ${partMeta.title}</h2>
+        <p style="margin:0;color:var(--muted);font-size:13px;">${partMeta.desc}</p>`;
+
+      document.getElementById('latihanStats').innerHTML = `
+        <div class="stat"><strong>${answered.length}/${qs.length}</strong><span>Terjawab</span></div>
+        <div class="stat"><strong style="color:var(--ok)">${best}</strong><span>Kunci Terbaik</span></div>
+        <div class="stat"><strong style="color:var(--warn)">${doubtCnt}</strong><span>Ragu-ragu</span></div>
+        <div class="stat"><strong>${qs.length}</strong><span>Total Unik</span></div>`;
+
+      ['all', 'unanswered', 'wrong', 'doubt'].forEach((f) => {
+        document.getElementById(`f_${f}`).classList.toggle('active', state.filter === f);
+      });
+
+      const activeTopic = topicSel.value;
+      const filtered = qs.filter((q) => {
+        const ans = state.answers[q.id];
+        if (activeTopic && q.topic !== activeTopic) return false;
+        if (state.filter === 'unanswered') return ans === undefined;
+        if (state.filter === 'wrong') return ans !== undefined && ans !== q.answerIndex;
+        if (state.filter === 'doubt') return !!state.doubt[q.id];
+        return true;
+      });
+
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      document.getElementById('questionsContainer').innerHTML = filtered.length ? filtered.map((q) => {
+        const picked = state.answers[q.id];
+        const keyOpen = !!state.showKey[q.id];
+        const expOpen = !!state.showExplain[q.id];
+        const isDoubt = !!state.doubt[q.id];
+
+        return `<article class="q-card">
+          <div class="q-head">
+            <span><strong>No. ${q.no}</strong> • ${q.reference}</span>
+            <span>${isDoubt ? '<span class="badge" style="background:var(--warn-bg);color:var(--warn)">Ragu-ragu</span>' : ''}</span>
+          </div>
+          <p class="q-text">${q.question}</p>
+          ${q.svg || ''}
+          ${q.options.map((opt, idx) => {
+            let cls = 'opt';
+            if (picked !== undefined) {
+              if (idx === q.answerIndex && keyOpen) cls += ' correct';
+              else if (idx === picked) cls += picked === q.answerIndex ? ' correct' : ' selected';
+            } else if (keyOpen && idx === q.answerIndex) {
+              cls += ' correct';
+            }
+            const scoreTxt = q.isTkp && (picked !== undefined || keyOpen) ? ` <small>(bobot ${q.scores[idx] ?? 0})</small>` : '';
+            return `<button class="${cls}" onclick="pickLatihan('${q.id}', ${idx})">
+              <strong>${letters[idx]}.</strong> <span>${opt}${scoreTxt}</span>
+            </button>`;
+          }).join('')}
+          <div class="q-actions">
+            <button onclick="toggleKey('${q.id}')">${keyOpen ? 'Sembunyikan Kunci Jawaban' : 'Kunci Jawaban'}</button>
+            <button onclick="toggleExplain('${q.id}')">${expOpen ? 'Sembunyikan Penjelasan Jawaban' : 'Penjelasan Jawaban'}</button>
+            <button onclick="toggleDoubtLatihan('${q.id}')">${isDoubt ? 'Hapus Ragu-ragu' : 'Tandai Ragu-ragu'}</button>
+          </div>
+          ${keyOpen ? `<div class="box-info"><strong>Kunci Jawaban:</strong> ${letters[q.answerIndex]}. ${q.options[q.answerIndex]} ${q.isTkp ? `(Skor maks: ${q.scores[q.answerIndex] ?? 5})` : '(Skor CAT: 5)'}</div>` : ''}
+          ${expOpen ? `<div class="box-info"><strong>Penjelasan Jawaban:</strong> ${q.rationale}</div>` : ''}
+        </article>`;
+      }).join('') : `<div class="box-info">Tidak ada soal yang cocok dengan filter saat ini.</div>`;
+    }
+
+    function pickLatihan(id, idx) { state.answers[id] = idx; saveState(); renderSidebarParts(); renderLatihan(); }
+    function toggleKey(id) { state.showKey[id] = !state.showKey[id]; saveState(); renderLatihan(); }
+    function toggleExplain(id) { state.showExplain[id] = !state.showExplain[id]; saveState(); renderLatihan(); }
+    function toggleDoubtLatihan(id) { state.doubt[id] = !state.doubt[id]; saveState(); renderLatihan(); }
+
+    function buildCatPool(pkg) {
+      let rawList = [];
+      if (pkg === 'tipe_1' || pkg === 'tipe_2' || pkg === 'tipe_3') {
+        const t = Number(pkg.split('_')[1]);
+        rawList = [
+          ...BANK[t].TWK.slice(0, 25),
+          ...BANK[t].TIU.slice(0, 25),
+          ...BANK[t].TKP.slice(0, 25),
+          ...BANK[t].SKB.slice(0, 25)
+        ];
+      } else {
+        rawList = [
+          ...BANK[1].TWK.slice(0, 30),
+          ...BANK[1].TIU.slice(0, 30),
+          ...BANK[1].TKP.slice(0, 40)
+        ];
+      }
+      const rng = mulberry32(Date.now() & 0xffffffff);
+      return rawList.map((q) => {
+        const paired = q.options.map((text, i) => ({ text, score: q.scores[i] ?? 0 }));
+        for (let i = paired.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [paired[i], paired[j]] = [paired[j], paired[i]];
+        }
+        const maxS = Math.max(...paired.map((x) => x.score));
         return {
           ...q,
-          options: shuffled.map((o) => o.text),
-          scores: shuffled.map((o) => o.score),
-          answerIndex: shuffled.findIndex((o) => o.score === maxScore)
+          options: paired.map((x) => x.text),
+          scores: paired.map((x) => x.score),
+          answerIndex: paired.findIndex((x) => x.score === maxS)
         };
       });
     }
 
     function startCat() {
       const pkg = document.getElementById('catPackage').value;
-      const sessionId = `CAT_${Date.now()}`;
-      let pool = [], seconds = 45 * 60;
-
-      if (pkg === 'skd_50') {
-        pool = [...BANK.SKD_TWK.slice(0, 17), ...BANK.SKD_TIU.slice(0, 17), ...BANK.SKD_TKP.slice(0, 16)];
-      } else if (pkg === 'skb_50') {
-        pool = ['SKB_1','SKB_2','SKB_3','SKB_4','SKB_5'].flatMap((k) => BANK[k].slice(0, 10));
-      } else {
-        pool = CATEGORIES.flatMap((c) => BANK[c.id].slice(0, 15));
-        seconds = 110 * 60;
-      }
-
-      state.catSession = {
-        id: sessionId, pkg, index: 0, secondsLeft: seconds,
-        answers: {}, doubt: {}, questions: buildSessionQuestions(pool, sessionId)
+      const questions = buildCatPool(pkg);
+      state.cat = {
+        pkg,
+        startedAt: Date.now(),
+        durationSec: 90 * 60,
+        remainingSec: 90 * 60,
+        index: 0,
+        answers: {},
+        doubt: {},
+        submitted: false,
+        questions
       };
       saveState();
-      startTimer();
+      runCatTimer();
       renderCat();
+      showToast('Simulasi CAT dimulai');
     }
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (!state.catSession) return;
-        state.catSession.secondsLeft -= 1;
-        if (state.catSession.secondsLeft <= 0) {
-          state.catSession.secondsLeft = 0;
-          finishCat();
-          return;
-        }
-        updateTimerLabel();
+    function runCatTimer() {
+      clearInterval(catTimerId);
+      if (!state.cat || state.cat.submitted) return;
+      catTimerId = setInterval(() => {
+        if (!state.cat || state.cat.submitted) { clearInterval(catTimerId); return; }
+        state.cat.remainingSec = Math.max(0, state.cat.remainingSec - 1);
+        updateCatTimerLabel();
+        if (state.cat.remainingSec <= 0) submitCat(true);
       }, 1000);
     }
 
-    function updateTimerLabel() {
+    function updateCatTimerLabel() {
       const el = document.getElementById('catTimer');
-      if (!state.catSession) { el.textContent = 'Waktu tersisa: --:--'; return; }
-      const s = state.catSession.secondsLeft;
+      if (!state.cat) { el.textContent = 'Waktu tersisa: --:--'; return; }
+      const s = state.cat.remainingSec;
       el.textContent = `Waktu tersisa: ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
     function renderCat() {
-      updateTimerLabel();
-      const s = state.catSession;
-      const nav = document.getElementById('catNav');
-      const box = document.getElementById('catQuestionBox');
-      document.getElementById('catResultBox').innerHTML = '';
-      document.getElementById('catReviewBox').innerHTML = '';
+      updateCatTimerLabel();
+      const cat = state.cat;
+      const numGrid = document.getElementById('catNumGrid');
+      const stage = document.getElementById('catStage');
+      const resultEl = document.getElementById('catResult');
 
-      if (!s) {
-        nav.innerHTML = '';
-        box.innerHTML = '<p style="color:var(--muted)">Klik <strong>Mulai Simulasi</strong> untuk memulai.</p>';
+      if (!cat) {
+        numGrid.innerHTML = '';
+        stage.innerHTML = '<div class="box-info">Pilih paket lalu klik <strong>Mulai Simulasi</strong>. Selama ujian, kunci &amp; penjelasan disembunyikan.</div>';
+        resultEl.innerHTML = '';
         renderCatHistory();
         return;
       }
 
-      nav.innerHTML = s.questions.map((q, i) => {
-        const cls = ['nav-btn'];
-        if (s.doubt[q.id]) cls.push('doubt');
-        else if (s.answers[q.id] !== undefined) cls.push('answered');
+      const answeredCount = Object.keys(cat.answers).length;
+      document.getElementById('catProgressText').textContent = `Terjawab: ${answeredCount}/${cat.questions.length}`;
+
+      numGrid.innerHTML = cat.questions.map((q, i) => {
+        const cls = ['num-btn'];
+        if (i === cat.index) cls.push('current');
+        if (cat.doubt[q.id]) cls.push('doubt');
+        else if (cat.answers[q.id] !== undefined) cls.push('done');
         return `<button class="${cls.join(' ')}" onclick="jumpCat(${i})">${i + 1}</button>`;
       }).join('');
 
-      const q = s.questions[s.index];
-      const letters = ['A', 'B', 'C', 'D'];
-      box.innerHTML = `<article class="q-card">
-        <div class="q-head"><span>Soal ${s.index + 1} / ${s.questions.length}</span><span>${q.cat} <span class="level-badge">${q.level || 'C3'}</span></span></div>
-        <p class="q-text">${q.question}</p>
-        ${q.options.map((opt, i) => `<button class="opt ${s.answers[q.id] === i ? 'selected' : ''}" onclick="pickCat('${q.id}', ${i})">
-          <strong>${letters[i]}.</strong> <span>${opt}</span>
-        </button>`).join('')}
-        <div class="q-actions">
-          <button onclick="toggleDoubt('${q.id}')">${s.doubt[q.id] ? 'Hapus Ragu-ragu' : 'Tandai Ragu-ragu'}</button>
-          <button onclick="jumpCat(${Math.max(0, s.index - 1)})">Sebelumnya</button>
-          <button onclick="jumpCat(${Math.min(s.questions.length - 1, s.index + 1)})">Berikutnya</button>
+      const q = cat.questions[cat.index];
+      const picked = cat.answers[q.id];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      stage.innerHTML = `<article class="q-card">
+        <div class="q-head">
+          <span><strong>Soal ${cat.index + 1} / ${cat.questions.length}</strong> • ${q.reference}</span>
+          <span>${cat.submitted ? 'Mode Review' : 'Sedang Berjalan'}</span>
         </div>
+        <p class="q-text">${q.question}</p>
+        ${q.svg || ''}
+        ${q.options.map((opt, idx) => {
+          let cls = 'opt';
+          if (cat.submitted) {
+            if (idx === q.answerIndex) cls += ' correct';
+            else if (picked === idx) cls += ' wrong';
+          } else if (picked === idx) {
+            cls += ' selected';
+          }
+          return `<button class="${cls}" onclick="pickCat('${q.id}', ${idx})">
+            <strong>${letters[idx]}.</strong> <span>${opt}</span>
+          </button>`;
+        }).join('')}
+        <div class="q-actions">
+          <button onclick="toggleDoubtCat('${q.id}')">${cat.doubt[q.id] ? 'Hapus Ragu-ragu' : 'Tandai Ragu-ragu'}</button>
+          <button onclick="jumpCat(${Math.max(0, cat.index - 1)})">Sebelumnya</button>
+          <button onclick="jumpCat(${Math.min(cat.questions.length - 1, cat.index + 1)})">Berikutnya</button>
+        </div>
+        ${cat.submitted ? `
+          <div class="box-info"><strong>Kunci Jawaban:</strong> ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}</div>
+          <div class="box-info"><strong>Penjelasan Jawaban:</strong> ${q.rationale}</div>
+        ` : ''}
       </article>`;
+
+      if (cat.submitted && cat.summary) renderCatResult(cat.summary, cat);
+      else resultEl.innerHTML = '';
       renderCatHistory();
     }
 
-    function jumpCat(i) { state.catSession.index = i; saveState(); renderCat(); }
-    function pickCat(qId, i) { state.catSession.answers[qId] = i; saveState(); renderCat(); }
-    function toggleDoubt(qId) { state.catSession.doubt[qId] = !state.catSession.doubt[qId]; saveState(); renderCat(); }
+    function jumpCat(i) { if (state.cat) { state.cat.index = i; saveState(); renderCat(); } }
+    function pickCat(qId, idx) {
+      if (!state.cat || state.cat.submitted) return;
+      state.cat.answers[qId] = idx;
+      saveState();
+      renderCat();
+    }
+    function toggleDoubtCat(qId) {
+      if (!state.cat) return;
+      state.cat.doubt[qId] = !state.cat.doubt[qId];
+      saveState();
+      renderCat();
+    }
 
-    function finishCat() {
-      clearInterval(timerInterval);
-      const s = state.catSession;
-      if (!s) return;
+    function submitCat(auto) {
+      const cat = state.cat;
+      if (!cat) return;
+      clearInterval(catTimerId);
 
-      let totalPoints = 0, maxPoints = 0;
-      const byCat = {}, needReview = [], letters = ['A', 'B', 'C', 'D'];
+      const scores = { TWK: 0, TIU: 0, TKP: 0, SKB: 0 };
+      const topicStats = {};
+      const reviewItems = [];
+      const letters = ['A', 'B', 'C', 'D', 'E'];
 
-      s.questions.forEach((q, idx) => {
-        const qMax = q.isTkp ? 5 : 1;
-        const picked = s.answers[q.id];
-        const pts = picked === undefined ? 0 : (q.scores?.[picked] ?? (picked === q.answerIndex ? 1 : 0));
-        totalPoints += pts;
-        maxPoints += qMax;
-        if (!byCat[q.cat]) byCat[q.cat] = { pts: 0, max: 0 };
-        byCat[q.cat].pts += pts;
-        byCat[q.cat].max += qMax;
-        if (picked !== q.answerIndex || s.doubt[q.id]) needReview.push({ idx: idx + 1, q, picked });
+      cat.questions.forEach((q, idx) => {
+        const picked = cat.answers[q.id];
+        let pts = 0;
+        if (picked !== undefined) {
+          pts = q.isTkp ? (Number(q.scores[picked]) || 0) : (picked === q.answerIndex ? 5 : 0);
+        }
+        scores[q.part] = (scores[q.part] || 0) + pts;
+        const maxPts = q.isTkp ? 5 : 5;
+        if (!topicStats[q.topic]) topicStats[q.topic] = { got: 0, max: 0 };
+        topicStats[q.topic].got += pts;
+        topicStats[q.topic].max += maxPts;
+
+        if (picked !== q.answerIndex || cat.doubt[q.id]) {
+          reviewItems.push({ idx: idx + 1, q, picked, pts });
+        }
       });
 
-      const pct = maxPoints > 0 ? ((totalPoints / maxPoints) * 100).toFixed(1) : '0.0';
-      state.catHistory = [{ date: new Date().toLocaleString('id-ID'), pkg: s.pkg, totalPoints, maxPoints, pct }, ...(state.catHistory || [])].slice(0, 15);
+      const elapsedSec = Math.max(1, cat.durationSec - cat.remainingSec);
+      const avgSec = (elapsedSec / cat.questions.length).toFixed(1);
+      const weakestTopics = Object.entries(topicStats)
+        .map(([topic, v]) => ({ topic, pct: v.max ? (v.got / v.max) * 100 : 0, got: v.got, max: v.max }))
+        .sort((a, b) => a.pct - b.pct)
+        .slice(0, 4);
+
+      const summary = {
+        date: new Date().toLocaleString('id-ID'),
+        pkg: cat.pkg,
+        scores,
+        total: scores.TWK + scores.TIU + scores.TKP + scores.SKB,
+        elapsedSec,
+        avgSec,
+        weakestTopics,
+        reviewCount: reviewItems.length
+      };
+
+      cat.submitted = true;
+      cat.summary = summary;
+      state.history = [summary, ...(state.history || [])].slice(0, 15);
       saveState();
+      renderCat();
+      showToast(auto ? 'Waktu habis — CAT otomatis disubmit' : 'CAT selesai dinilai');
+    }
 
-      document.getElementById('catResultBox').innerHTML = `
-        <div class="q-card" style="background:var(--primary-soft)">
-          <h3 style="margin:0 0 6px;">Hasil Simulasi CAT</h3>
-          <p style="margin:0 0 8px;">Skor: <strong>${totalPoints} / ${maxPoints}</strong> (${pct}%)</p>
-          <ul style="margin:0;padding-left:18px;font-size:13px;">${Object.entries(byCat).map(([k, v]) => `<li>${k}: <strong>${v.pts}/${v.max}</strong></li>`).join('')}</ul>
-        </div>`;
+    function renderCatResult(summary, cat) {
+      const pg = state.passingGrade;
+      const statusRow = (label, val, pass) =>
+        `<tr><td>${label}</td><td><strong>${val}</strong></td><td>${pass}</td><td><span class="badge ${val >= pass ? 'ok' : 'err'}">${val >= pass ? 'Memenuhi' : 'Belum Memenuhi'}</span></td></tr>`;
 
-      document.getElementById('catReviewBox').innerHTML = needReview.length
-        ? `<h3 style="margin:14px 0 6px;font-size:15px;">Review Soal Perlu Evaluasi (${needReview.length})</h3>` +
-          needReview.slice(0, 20).map(({ idx, q, picked }) => `
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const reviewList = cat.questions
+        .map((q, idx) => ({ q, idx: idx + 1, picked: cat.answers[q.id] }))
+        .filter((x) => x.picked !== x.q.answerIndex || cat.doubt[x.q.id])
+        .slice(0, 15);
+
+      document.getElementById('catResult').innerHTML = `
+        <div class="q-card" style="background:#f8fafc">
+          <h3 style="margin:0 0 6px;">Dashboard Hasil CAT (${summary.pkg})</h3>
+          <p style="margin:0 0 8px;">Total Skor: <strong>${summary.total}</strong> • Durasi: <strong>${summary.elapsedSec} dtk</strong> • Rata-rata: <strong>${summary.avgSec} dtk/soal</strong></p>
+          <table class="table-pg">
+            <thead><tr><th>Subtes</th><th>Skor</th><th>Passing Grade</th><th>Status</th></tr></thead>
+            <tbody>
+              ${statusRow('SKD TWK', summary.scores.TWK, pg.TWK)}
+              ${statusRow('SKD TIU', summary.scores.TIU, pg.TIU)}
+              ${statusRow('SKD TKP', summary.scores.TKP, pg.TKP)}
+              <tr><td>SKB PLP</td><td><strong>${summary.scores.SKB}</strong></td><td>-</td><td><span class="badge">Evaluasi</span></td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:10px;font-size:13px;">
+            <strong>Topik Terlemah:</strong> ${summary.weakestTopics.map((w) => `${w.topic} (${w.pct.toFixed(0)}%)`).join(' • ')}
+          </div>
+        </div>
+        ${reviewList.length ? `<h3 style="margin:12px 0 6px;font-size:15px;">Review Soal Salah / Ragu-ragu (maks. 15 ditampilkan)</h3>` +
+          reviewList.map(({ idx, q, picked }) => `
             <div class="q-card">
-              <div class="q-head"><span><strong>Sesi #${idx}</strong> • ${q.cat}</span><span>${picked === undefined ? 'Kosong' : `Jawabanmu: ${letters[picked]}`}</span></div>
+              <div class="q-head"><span><strong>No. ${idx}</strong> • ${q.reference}</span><span>${picked === undefined ? 'Kosong' : `Jawabanmu: ${letters[picked]}`}</span></div>
               <p class="q-text">${q.question}</p>
-              <div style="font-size:13px;"><strong>Kunci: ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}</strong><br>${q.rationale}</div>
+              <div class="box-info"><strong>Kunci:</strong> ${letters[q.answerIndex]}. ${q.options[q.answerIndex]}<br><strong>Penjelasan:</strong> ${q.rationale}</div>
             </div>
-          `).join('')
-        : '';
-
-      renderCatHistory();
+          `).join('') : ''}`;
     }
 
     function renderCatHistory() {
-      const box = document.getElementById('catHistoryBox');
-      const hist = state.catHistory || [];
+      const box = document.getElementById('catHistory');
+      const hist = state.history || [];
       if (!hist.length) { box.innerHTML = ''; return; }
-      box.innerHTML = `<h3 style="margin:18px 0 6px;font-size:15px;">Riwayat Skor CAT</h3>` +
+      box.innerHTML = `<h3 style="margin:16px 0 6px;font-size:15px;">Riwayat Simulasi CAT</h3>` +
         hist.map((h) => `<div class="history-item">
           <div><strong>${h.pkg}</strong> • <span style="color:var(--muted)">${h.date}</span></div>
-          <div><strong>${h.totalPoints}/${h.maxPoints}</strong> (${h.pct}%)</div>
+          <div>Total: <strong>${h.total}</strong> (TWK ${h.scores.TWK} | TIU ${h.scores.TIU} | TKP ${h.scores.TKP} | SKB ${h.scores.SKB})</div>
         </div>`).join('');
     }
 
-    function exportProgress() {
+    function exportState() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'progres_tryout_plp_cpns.json';
+      a.download = 'progres_tryout_plp_cat.json';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('Progres di-export');
     }
 
-    function importProgress(ev) {
+    function importState(ev) {
       const file = ev.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          state = { ...defaultState(), ...JSON.parse(String(reader.result)) };
+          const parsed = JSON.parse(String(reader.result));
+          state = { ...defaultState(), ...parsed, passingGrade: { ...defaultState().passingGrade, ...(parsed.passingGrade || {}) } };
           saveState();
           renderAll();
           renderCat();
           showToast('Progres berhasil di-import');
-        } catch { showToast('File JSON tidak valid'); }
+        } catch {
+          showToast('File JSON tidak valid');
+        }
       };
       reader.readAsText(file);
       ev.target.value = '';
     }
 
-    function resetAll() {
-      clearInterval(timerInterval);
+    function resetState() {
+      clearInterval(catTimerId);
       state = defaultState();
       saveState();
+      setMode('latihan');
       renderAll();
       renderCat();
-      showToast('Progres direset');
+      showToast('Seluruh progres direset');
     }
 
+    document.addEventListener('keydown', (e) => {
+      if (state.mode !== 'cat' || !state.cat) return;
+      const key = e.key.toUpperCase();
+      const q = state.cat.questions[state.cat.index];
+      const map = { A: 0, B: 1, C: 2, D: 3, E: 4, '1': 0, '2': 1, '3': 2, '4': 3, '5': 4 };
+      if (key in map && map[key] < q.options.length && !state.cat.submitted) {
+        pickCat(q.id, map[key]);
+      } else if (e.key === 'ArrowRight') {
+        jumpCat(Math.min(state.cat.questions.length - 1, state.cat.index + 1));
+      } else if (e.key === 'ArrowLeft') {
+        jumpCat(Math.max(0, state.cat.index - 1));
+      }
+    });
+
     function renderAll() {
-      const audit = auditBank();
-      document.getElementById('bankAuditText').textContent =
-        `8 Kategori (${audit.uniqueStems}/${audit.total} unik • ${audit.hotsCount} HOTS C4 • duplikat: ${audit.duplicates})`;
-      document.getElementById('auditDetail').innerHTML = `
-        <strong>Audit Kunci:</strong> A:${audit.keyDist.A} • B:${audit.keyDist.B} • C:${audit.keyDist.C} • D:${audit.keyDist.D}<br>
-        <span>Membaca <code>./SKD_TWK.json</code>, <code>./SKD_TKP.json</code>, <code>./SKB_PLP.json</code> (atau <code>./data/</code>) bila tersedia.</span>`;
-      renderSidebar();
+      renderAudit();
+      renderSidebarParts();
       renderLatihan();
     }
 
     renderAll();
-    tryLoadExternalBank();
+    if (state.mode === 'cat') {
+      setMode('cat');
+      runCatTimer();
+    }
+    loadExternalJson();
   </script>
 </body>
 </html>
